@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Diagrams to a Working Java Web Application</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbf8f0; --text:#26231e; --muted:#8a8378; --rule:#e8e2d4; --soft:#f3eee2;
+    --accent:#8a5a2b; --hl:#f3e3b5; --line:#cfc6b4; --arrow:#9a938a; --code-bg:#f3eee2; --code-text:#2e2a24;
+    --serif:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#1c1b19; --text:#e9e5dc; --muted:#9a948a; --rule:#33312d; --soft:#252420;
+      --accent:#d4a574; --hl:#4a3f26; --line:#4a463f; --arrow:#8a847a; --code-bg:#242320; --code-text:#e4dfd4; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"cv11","ss01"}
+  ::selection{background:var(--rule)}
+  a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-decoration-thickness:1px;text-underline-offset:4px}
+  a:hover{text-decoration-color:var(--text)}
+
+  header.top{max-width:640px;margin:0 auto;padding:40px 24px 0;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;letter-spacing:.02em;color:var(--muted)}
+  header.top a{text-decoration:none}
+  header.top a:hover{color:var(--text)}
+  .brand{font-family:var(--serif);font-size:17px;color:var(--text);font-weight:500}
+
+  main{max-width:640px;margin:0 auto;padding:112px 24px 160px;overflow-x:hidden}
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,7vw,60px);line-height:1.06;letter-spacing:-.02em;margin:20px 0 28px;font-variation-settings:"opsz" 144}
+  .subtitle{font-family:var(--serif);font-style:italic;font-weight:300;font-size:22px;line-height:1.5;color:var(--muted);margin:0 0 40px}
+  .byline{font-size:13px;color:var(--muted);letter-spacing:.02em;padding-bottom:56px;border-bottom:1px solid var(--rule)}
+
+  h2{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.2;letter-spacing:-.015em;margin:128px 0 24px;scroll-margin-top:40px;font-variation-settings:"opsz" 96}
+  h2 .num{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:var(--muted);margin-bottom:14px;font-weight:500}
+  h3{font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:-.005em;margin:64px 0 14px;scroll-margin-top:40px}
+  p{margin:0 0 24px}
+  .lead{font-size:19px;line-height:1.7;color:var(--text)}
+  ul,ol{padding-left:22px;margin:0 0 28px}
+  li{margin:8px 0;padding-left:4px}
+  li::marker{color:var(--muted)}
+  strong{font-weight:600}
+  em{font-family:var(--serif);font-style:italic}
+
+  code{font-family:var(--mono);font-size:.84em;color:var(--code-text);overflow-wrap:anywhere}
+  p code,li code,.callout code,.ans code,summary code{background:var(--code-bg);padding:1px 5px;border-radius:3px}
+  pre{position:relative;background:var(--code-bg);color:var(--code-text);border-radius:4px;padding:24px 24px;overflow-x:auto;font-size:13.5px;line-height:1.7;margin:8px 0 36px}
+  pre code{font-size:inherit;overflow-wrap:normal}
+  .copy{position:absolute;top:10px;right:12px;font-family:var(--sans);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:0;background:none;color:var(--muted);cursor:pointer;padding:4px}
+  .copy:hover{color:var(--text)}
+  .c{color:var(--muted);font-style:italic} .k{color:#9b4d2e} .s{color:#5b7a3a} .t{color:#6b5590}
+  @media (prefers-color-scheme: dark){ .k{color:#e0957a} .s{color:#a8c487} .t{color:#b9a3db} }
+
+  .table-wrap{overflow-x:auto;margin:8px 0 40px}
+  table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.55}
+  th,td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);border-bottom:1px solid var(--text)}
+  td code{font-size:.86em;white-space:nowrap;overflow-wrap:normal}
+  @media (max-width:640px){table{min-width:540px} .figure svg{min-width:600px}}
+  *{scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+  ::-webkit-scrollbar{height:6px;width:6px} ::-webkit-scrollbar-thumb{background:var(--rule);border-radius:3px} ::-webkit-scrollbar-track{background:transparent}
+
+  .callout{border-left:1px solid var(--text);padding:2px 0 2px 24px;margin:40px 0}
+  .callout p{font-family:var(--serif);font-size:20px;line-height:1.6;font-weight:300}
+  .callout p:last-child{margin:0}
+  .callout strong{font-weight:500}
+  .pull{font-family:var(--serif);font-weight:300;font-style:italic;font-size:30px;line-height:1.35;text-align:center;margin:64px 0;color:var(--text)}
+
+  .toc{margin:72px 0 0;font-size:15px}
+  .toc b{display:block;margin-bottom:20px;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+  .toc ol{margin:0;padding-left:0;list-style:none;counter-reset:t}
+  .toc li{counter-increment:t;margin:0;padding:10px 0;border-bottom:1px solid var(--rule);display:flex;gap:20px}
+  .toc li::before{content:counter(t,decimal-leading-zero);color:var(--muted);font-size:12px;padding-top:3px;font-variant-numeric:tabular-nums}
+  .toc a{text-decoration:none}
+  .toc a:hover{text-decoration:underline;text-decoration-color:var(--muted)}
+
+  .figure{margin:56px 0}
+  .fig-scroll{overflow-x:auto}
+  .figure svg{width:100%;height:auto;display:block;color:var(--text)}
+  .figure svg .box{stroke:var(--rule)} .figure svg .key{stroke:var(--text)} .figure svg .line{stroke:var(--muted)} .figure svg .lab{fill:var(--muted)} .figure svg .arrowhead{fill:var(--muted)}
+  .figcap{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--muted);text-align:center;margin-top:16px}
+
+  .checklist{list-style:none;padding-left:0}
+  .checklist li{padding:10px 0 10px 34px;position:relative;margin:0;border-bottom:1px solid var(--rule)}
+  .checklist input{position:absolute;left:0;top:16px;width:16px;height:16px;accent-color:var(--text)}
+
+  details{border-bottom:1px solid var(--rule)}
+  details:first-of-type{border-top:1px solid var(--rule)}
+  h3 + details{border-top:1px solid var(--rule)}
+  summary{cursor:pointer;padding:18px 0;font-size:16px;font-weight:500;list-style:none;display:flex;gap:20px;align-items:baseline}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";margin-left:auto;color:var(--muted);font-weight:300;font-size:20px;line-height:1}
+  details[open] summary::after{content:"–"}
+  summary .q{color:var(--muted);font-size:12px;font-weight:400;min-width:22px;font-variant-numeric:tabular-nums}
+  details .ans{padding:0 0 22px 42px;color:var(--text);font-family:var(--serif);font-size:18px;font-weight:300}
+
+  .tag{display:block;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:8px;font-family:var(--sans)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin:16px 0 40px}
+  @media (max-width:640px){.grid2{grid-template-columns:1fr;gap:28px}}
+  .card{border-top:1px solid var(--text);padding-top:16px;font-size:15px;line-height:1.65}
+  .card h4{margin:0 0 8px;font-family:var(--serif);font-weight:500;font-size:19px}
+
+  hr.sep{border:0;text-align:center;margin:120px 0 0}
+  hr.sep::after{content:"∗";font-family:var(--serif);color:var(--muted);font-size:22px}
+  footer{max-width:640px;margin:0 auto;padding:40px 24px 64px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted);text-align:center}
+  .totop{position:fixed;right:24px;bottom:24px;border:0;background:none;color:var(--muted);font-family:var(--sans);font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+  .totop:hover{color:var(--text)}
+  .totop.show{opacity:1;pointer-events:auto}
+  @media (max-width:640px){ body{font-size:16.5px} main{padding:72px 22px 120px} h2{margin-top:96px;font-size:30px} header.top{padding-top:28px} }
+
+  /* subtle highlighter */
+  mark{background:linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%);color:inherit;padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .callout mark{background:linear-gradient(transparent 62%, var(--hl) 62%, var(--hl) 94%, transparent 94%)}
+
+  /* box diagrams */
+  figure.dia{margin:48px 0 12px}
+  .dia svg{width:100%;height:auto;display:block}
+  .dia-narrow{display:none}
+  @media (max-width:560px){ .dia-wide{display:none} .dia-narrow{display:block;max-width:380px;margin:0 auto} }
+  .d-box{fill:var(--bg);stroke:var(--line)}
+  .d-box.key{stroke:var(--text);fill:var(--hl)}
+  .d-box.db{fill:var(--soft)}
+  .d-line{stroke:var(--arrow)} .d-head{fill:var(--arrow)}
+  .d-title{fill:var(--text)} .d-sub,.d-label,.d-step{fill:var(--muted)}
+  .diagram-key{font-size:13px;color:var(--muted);text-align:center;margin:20px auto 0;max-width:480px;line-height:1.6}
+  .flow-note{font-family:var(--serif);font-style:italic;font-weight:300;font-size:16px;color:var(--muted);margin:28px 0 56px;padding-top:20px;border-top:1px solid var(--rule)}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#">SE3 Notes</a>
+  <a href="#practice">Questions →</a>
+</header>
+
+<main>
+  <div class="kicker">Software Engineering III</div>
+  <h1>From Diagrams to a Working Java Web Application</h1>
+  <p class="subtitle">How a layered Java EE application is structured, how UML designs translate into code, and the patterns and principles that hold it all together.</p>
+  <div class="byline">Notes &nbsp;·&nbsp; CMPU3038 &nbsp;·&nbsp; 25 min read</div>
+
+  <nav class="toc">
+    <b>Contents</b>
+    <ol>
+      <li><a href="#s1">The architecture of a layered web application</a></li>
+      <li><a href="#s2">Reading a design as code</a></li>
+      <li><a href="#s3">Each layer in code</a></li>
+      <li><a href="#s4">Associations and the Law of Demeter</a></li>
+      <li><a href="#s5">The development environment</a></li>
+      <li><a href="#s6">Common modelling mistakes</a></li>
+      <li><a href="#s7">Patterns, principles and theory</a></li>
+      <li><a href="#practice">Review questions and an exercise</a></li>
+    </ol>
+  </nav>
+
+  <!-- ================= 1 ================= -->
+  <h2 id="s1"><span class="num">01</span>The architecture of a layered web application</h2>
+  <p class="lead">A Java EE web application of this kind is built in layers, each with a single, well-defined job. Pages present information, a controller receives requests, commands decide what each request means, services carry out the application's operations, and data access objects talk to the database. Because every layer only speaks to the one beneath it, any of them can change without disturbing the rest.</p>
+  <p>Each layer has its own Java package, and each is shaped by one or more design patterns. Seen together, they form a map that applies to almost any application built in this style:</p>
+
+  <div class="table-wrap"><table>
+    <tr><th>Layer</th><th>Package</th><th>Pattern(s)</th><th>Example</th></tr>
+    <tr><td>View</td><td><code>src/main/webapp</code></td><td>MVC – View (JSP)</td><td><code>login.html</code>, <code>listUsers.jsp</code></td></tr>
+    <tr><td>Controller</td><td><code>com.example.controller</code></td><td>Front Controller</td><td><code>FrontController</code></td></tr>
+    <tr><td>Command</td><td><code>com.example.command</code></td><td>Command, Simple Factory, Singleton</td><td><code>CommandFactory</code>, <code>ListUsersCommand</code></td></tr>
+    <tr><td>Service</td><td><code>com.example.service</code></td><td>Service layer</td><td><code>UserService</code></td></tr>
+    <tr><td>Data access</td><td><code>com.example.dao</code></td><td>DAO</td><td><code>Dao</code>, <code>UserDao</code></td></tr>
+    <tr><td>Business</td><td><code>com.example.business</code></td><td>Transfer / business object</td><td><code>User</code></td></tr>
+    <tr><td>Exceptions</td><td><code>com.example.exceptions</code></td><td>–</td><td><code>DaoException</code>, <code>CommandCreationException</code></td></tr>
+  </table></div>
+
+  <p>The clearest way to see the layers cooperate is to follow a single request from start to finish, such as a logged-in user asking for a list of all users:</p>
+  <figure class="dia"><div class="dia-wide"><svg class="diagram" viewBox="0 0 640 540" role="img" aria-label="How one request travels through the application" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="flow1-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M1 1.5L9 5L1 8.5z"/></marker></defs><path class="d-line" d="M150 79.0 L150 135.0" fill="none" stroke-width="1.2" marker-end="url(#flow1-d)"/><path class="d-line" d="M268.0 174 L352.0 174" fill="none" stroke-width="1.2" marker-end="url(#flow1-d)"/><path class="d-line" d="M268.0 150 L310.0 150 L310.0 52 L352.0 52" fill="none" stroke-width="1.2" marker-end="url(#flow1-d)"/><path class="d-line" d="M470 189.0 L470 272 L268.0 272" fill="none" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#flow1-d)"/><path class="d-line" d="M150 189.0 L150 245.0" fill="none" stroke-width="1.2" marker-end="url(#flow1-d)"/><path class="d-line" d="M150 299.0 L150 355.0" fill="none" stroke-width="1.2" marker-end="url(#flow1-d)"/><path class="d-line" d="M150 409.0 L150 465.0" fill="none" stroke-width="1.2" marker-end="url(#flow1-d)"/><path class="d-line" d="M268.0 492 L352.0 492" fill="none" stroke-width="1.2" marker-end="url(#flow1-d)"/><rect class="d-box" x="32.0" y="25.0" width="236" height="54" rx="6"/><text class="d-step" x="46.0" y="49" font-size="11">1</text><text class="d-title" x="150" y="49" text-anchor="middle" font-size="13.5" font-weight="600">Browser</text><text class="d-sub" x="150" y="67" text-anchor="middle" font-size="11.5">User clicks “List Users”</text><rect class="d-box" x="352.0" y="25.0" width="236" height="54" rx="6"/><text class="d-step" x="366.0" y="49" font-size="11">7</text><text class="d-title" x="470" y="49" text-anchor="middle" font-size="13.5" font-weight="600">listUsers.jsp</text><text class="d-sub" x="470" y="67" text-anchor="middle" font-size="11.5">Shows the list of users</text><rect class="d-box key" x="32.0" y="135.0" width="236" height="54" rx="6"/><text class="d-step" x="46.0" y="159" font-size="11">2</text><text class="d-title" x="150" y="159" text-anchor="middle" font-size="13.5" font-weight="600">FrontController</text><text class="d-sub" x="150" y="177" text-anchor="middle" font-size="11.5">Receives every request</text><rect class="d-box" x="352.0" y="135.0" width="236" height="54" rx="6"/><text class="d-step" x="366.0" y="159" font-size="11">3</text><text class="d-title" x="470" y="159" text-anchor="middle" font-size="13.5" font-weight="600">CommandFactory</text><text class="d-sub" x="470" y="177" text-anchor="middle" font-size="11.5">Picks the right command</text><rect class="d-box" x="32.0" y="245.0" width="236" height="54" rx="6"/><text class="d-step" x="46.0" y="269" font-size="11">4</text><text class="d-title" x="150" y="269" text-anchor="middle" font-size="13.5" font-weight="600">ListUsersCommand</text><text class="d-sub" x="150" y="287" text-anchor="middle" font-size="11.5">Handles this one request</text><rect class="d-box" x="32.0" y="355.0" width="236" height="54" rx="6"/><text class="d-step" x="46.0" y="379" font-size="11">5</text><text class="d-title" x="150" y="379" text-anchor="middle" font-size="13.5" font-weight="600">UserService</text><text class="d-sub" x="150" y="397" text-anchor="middle" font-size="11.5">Gets all users</text><rect class="d-box" x="32.0" y="465.0" width="236" height="54" rx="6"/><text class="d-step" x="46.0" y="489" font-size="11">6</text><text class="d-title" x="150" y="489" text-anchor="middle" font-size="13.5" font-weight="600">UserDao</text><text class="d-sub" x="150" y="507" text-anchor="middle" font-size="11.5">Reads users from the table</text><rect class="d-box db" x="352.0" y="465.0" width="236" height="54" rx="6"/><text class="d-title" x="470" y="489" text-anchor="middle" font-size="13.5" font-weight="600">MySQL database</text><text class="d-sub" x="470" y="507" text-anchor="middle" font-size="11.5">Stores the user table</text><text class="d-label" x="162" y="111.0" text-anchor="start" font-size="11.5">sends the request</text><text class="d-label" x="318.0" y="192" text-anchor="middle" font-size="11.5">asks</text><text class="d-label" x="320.0" y="111.0" text-anchor="start" font-size="11.5">shows the page</text><text class="d-label" x="482" y="234.5" text-anchor="start" font-size="11.5">creates</text><text class="d-label" x="162" y="221.0" text-anchor="start" font-size="11.5">runs it</text><text class="d-label" x="162" y="331.0" text-anchor="start" font-size="11.5">getAllUsers()</text><text class="d-label" x="162" y="441.0" text-anchor="start" font-size="11.5">findAllUsers()</text><text class="d-label" x="310.0" y="484" text-anchor="middle" font-size="11.5">SQL</text></svg></div><div class="dia-narrow"><svg class="diagram" viewBox="0 0 360 799.0" role="img" aria-label="How one request travels through the application" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="flow1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M1 1.5L9 5L1 8.5z"/></marker></defs><path class="d-line" d="M148 67.0 L148 113.0" fill="none" stroke-width="1.2" marker-end="url(#flow1-m)"/><path class="d-line" d="M148 167.0 L148 213.0" fill="none" stroke-width="1.2" marker-end="url(#flow1-m)"/><path class="d-line" d="M148 267.0 L148 313.0" fill="none" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#flow1-m)"/><path class="d-line" d="M148 367.0 L148 413.0" fill="none" stroke-width="1.2" marker-end="url(#flow1-m)"/><path class="d-line" d="M148 467.0 L148 513.0" fill="none" stroke-width="1.2" marker-end="url(#flow1-m)"/><path class="d-line" d="M148 567.0 L148 613.0" fill="none" stroke-width="1.2" marker-end="url(#flow1-m)"/><path class="d-line" d="M266.0 140 L306.0 140 L306.0 756 L266.0 756" fill="none" stroke-width="1.2" marker-end="url(#flow1-m)"/><rect class="d-box" x="30.0" y="13.0" width="236" height="54" rx="6"/><text class="d-step" x="44.0" y="37" font-size="11">1</text><text class="d-title" x="148" y="37" text-anchor="middle" font-size="13.5" font-weight="600">Browser</text><text class="d-sub" x="148" y="55" text-anchor="middle" font-size="11.5">User clicks “List Users”</text><rect class="d-box key" x="30.0" y="113.0" width="236" height="54" rx="6"/><text class="d-step" x="44.0" y="137" font-size="11">2</text><text class="d-title" x="148" y="137" text-anchor="middle" font-size="13.5" font-weight="600">FrontController</text><text class="d-sub" x="148" y="155" text-anchor="middle" font-size="11.5">Receives every request</text><rect class="d-box" x="30.0" y="213.0" width="236" height="54" rx="6"/><text class="d-step" x="44.0" y="237" font-size="11">3</text><text class="d-title" x="148" y="237" text-anchor="middle" font-size="13.5" font-weight="600">CommandFactory</text><text class="d-sub" x="148" y="255" text-anchor="middle" font-size="11.5">Picks the right command</text><rect class="d-box" x="30.0" y="313.0" width="236" height="54" rx="6"/><text class="d-step" x="44.0" y="337" font-size="11">4</text><text class="d-title" x="148" y="337" text-anchor="middle" font-size="13.5" font-weight="600">ListUsersCommand</text><text class="d-sub" x="148" y="355" text-anchor="middle" font-size="11.5">Handles this one request</text><rect class="d-box" x="30.0" y="413.0" width="236" height="54" rx="6"/><text class="d-step" x="44.0" y="437" font-size="11">5</text><text class="d-title" x="148" y="437" text-anchor="middle" font-size="13.5" font-weight="600">UserService</text><text class="d-sub" x="148" y="455" text-anchor="middle" font-size="11.5">Gets all users</text><rect class="d-box" x="30.0" y="513.0" width="236" height="54" rx="6"/><text class="d-step" x="44.0" y="537" font-size="11">6</text><text class="d-title" x="148" y="537" text-anchor="middle" font-size="13.5" font-weight="600">UserDao</text><text class="d-sub" x="148" y="555" text-anchor="middle" font-size="11.5">Reads users from the table</text><rect class="d-box db" x="30.0" y="613.0" width="236" height="54" rx="6"/><text class="d-title" x="148" y="637" text-anchor="middle" font-size="13.5" font-weight="600">MySQL database</text><text class="d-sub" x="148" y="655" text-anchor="middle" font-size="11.5">Stores the user table</text><rect class="d-box" x="30.0" y="729.0" width="236" height="54" rx="6"/><text class="d-step" x="44.0" y="753" font-size="11">7</text><text class="d-title" x="148" y="753" text-anchor="middle" font-size="13.5" font-weight="600">listUsers.jsp</text><text class="d-sub" x="148" y="771" text-anchor="middle" font-size="11.5">Shows the list of users</text><text class="d-label" x="160" y="94.0" text-anchor="start" font-size="11.5">sends the request</text><text class="d-label" x="160" y="194.0" text-anchor="start" font-size="11.5">asks for a command</text><text class="d-label" x="160" y="286.0" text-anchor="start" font-size="11.5">creates it, and the</text><text class="d-label" x="160" y="303.0" text-anchor="start" font-size="11.5">controller runs it</text><text class="d-label" x="160" y="394.0" text-anchor="start" font-size="11.5">getAllUsers()</text><text class="d-label" x="160" y="494.0" text-anchor="start" font-size="11.5">findAllUsers()</text><text class="d-label" x="160" y="594.0" text-anchor="start" font-size="11.5">SQL</text><text class="d-label" x="298.0" y="717.0" text-anchor="end" font-size="11.5">shows the page</text></svg></div><p class="diagram-key">Numbers show the order of events. A solid arrow means one class calls another; the dashed arrow means a new object is created.</p></figure>
+  <p class="flow-note">The command never forwards anywhere itself. It only returns the name of a page; the controller performs the forward, and the DAO is the only class that ever touches the database.</p>
+
+  <!-- ================= 2 ================= -->
+  <h2 id="s2"><span class="num">02</span>Reading a design as code</h2>
+  <p class="lead">A design for an object-oriented system is usually expressed in two complementary diagrams. The class diagram describes structure: which classes exist, what they hold, and how they are related. The sequence diagram describes behaviour: which objects send which messages, and in what order. Read together, <mark>each arrow in a sequence diagram corresponds to a line of code</mark>, and the class diagram says which class that line belongs to.</p>
+  <p>Consider a single message labelled <code>getAllStudents()</code>, sent from a <code>studentService</code> lifeline to a <code>studentDao</code> lifeline. It implies three things at once. <code>StudentService</code> must hold a reference to a <code>StudentDao</code>, <code>StudentDao</code> must offer a public method called <code>getAllStudents()</code>, and the call <code>dao.getAllStudents()</code> must appear inside one of <code>StudentService</code>'s methods. Almost every element of a diagram translates as directly as this.</p>
+
+  <h3>Notation and its meaning in Java</h3>
+  <p>The most common UML elements map onto Java constructs as follows. Once the mapping becomes familiar, a diagram reads almost like pseudocode.</p>
+  <div class="table-wrap"><table>
+    <tr><th>In the diagram</th><th>In Java</th></tr>
+    <tr><td>Attribute <code>-name : String</code></td><td><code>private String name;</code> (getter/setter only if used)</td></tr>
+    <tr><td>Operation <code>+addStudent(s : Student) : boolean</code></td><td><code>public boolean addStudent(Student s)</code>, exact name, params and return type</td></tr>
+    <tr><td>Association A → B, <code>1</code> or <code>0..1</code></td><td><code>private B b;</code> in A</td></tr>
+    <tr><td>Association A → B, <code>*</code> / <code>0..*</code> / <code>1..*</code></td><td><code>private List&lt;B&gt; bs = new ArrayList&lt;B&gt;();</code></td></tr>
+    <tr><td>Dashed dependency <code>&lt;&lt;local&gt;&gt;</code> / <code>&lt;&lt;parameter&gt;&gt;</code></td><td>Local variable / method parameter, not a field</td></tr>
+    <tr><td>Hollow triangle to a class</td><td><code>extends</code></td></tr>
+    <tr><td>Dashed hollow triangle to an interface</td><td><code>implements</code></td></tr>
+    <tr><td>Synchronous message <code>doX(a)</code> to <code>b</code></td><td><code>b.doX(a);</code> inside the calling method</td></tr>
+    <tr><td>Dashed return arrow</td><td><code>return value;</code> or assign the result</td></tr>
+    <tr><td>Create message <code>&lt;&lt;create&gt;&gt;</code></td><td><code>new B(...)</code></td></tr>
+    <tr><td>Self message</td><td><code>this.helper()</code></td></tr>
+    <tr><td><code>loop</code> / <code>opt</code> / <code>alt</code> frame</td><td><code>for</code> / <code>if</code> / <code>if…else</code></td></tr>
+    <tr><td><code>getInstance()</code> on the factory lifeline</td><td><code>CommandFactory.getInstance()</code></td></tr>
+  </table></div>
+
+  <h3>Building a use case from the bottom up</h3>
+  <p>A new feature, such as adding a student, touches every layer. It is most naturally built from the bottom up, so that each layer is written against code that already exists beneath it.</p>
+  <ol>
+    <li><strong>The database table</strong> comes first. A <code>student</code> table with a few sample rows gives the rest of the code something real to work against, and its column names fix the names the DAO will later read.</li>
+    <li><strong>The business class</strong> follows. <code>Student</code> holds its fields, a constructor, the accessors that are actually needed, and any association fields from the class diagram. It implements <code>Serializable</code> because instances are stored in the HTTP session.</li>
+    <li><strong>The DAO</strong> gains one method for each database message in the sequence diagram. <code>StudentDao</code> extends <code>Dao</code>, uses a <code>PreparedStatement</code>, turns rows into objects, and releases its resources in a <code>finally</code> block.</li>
+    <li><strong>The service</strong> holds a <code>StudentDao</code>, calls it, and absorbs any <code>DaoException</code>, so the layers above never deal with database errors directly.</li>
+    <li><strong>The command</strong>, <code>AddStudentCommand</code>, implements <code>Command</code>. Its <code>execute</code> method reads the submitted form, calls the service, stores whatever the next page needs in the session, and returns the name of that page.</li>
+    <li><strong>The factory</strong> usually needs no change at all, since it locates commands by name.</li>
+    <li><strong>The views</strong> complete the feature: a form that posts to <code>FrontController</code> with a hidden <code>action</code> field, and a results page that reads from the session.</li>
+  </ol>
+
+  <h3>Principles that keep the layers honest</h3>
+  <p>Names in the code should match the names in the design exactly, capitalisation included. A design that specifies <code>getAllStudents</code> is not satisfied by <code>getStudents</code>, because the diagram and the code are meant to describe the same system.</p>
+  <p>Each layer should also stay within its responsibility. Commands never use JDBC, JSPs never call services or DAOs, the controller contains no business logic, and <mark>business objects never hold a reference to a DAO</mark>. A <code>Student</code> describes a student; it should not know how or where it is stored.</p>
+  <p>Finally, messages should only travel along paths the class diagram allows. If A sends a message directly to C, but the structure only connects A to B and B to C, the design breaks the Law of Demeter. The usual remedy is a small wrapper method on B, which is discussed in section four.</p>
+
+  <!-- ================= 3 ================= -->
+  <h2 id="s3"><span class="num">03</span>Each layer in code</h2>
+  <p class="lead">Every layer follows a recognisable shape. The examples below come from a course management application with students and modules, and they compile and run as part of a complete project.</p>
+
+  <h3>The business class</h3>
+  <p>A business class is mostly data, with a little behaviour that belongs naturally to it. Here the one-to-many association with <code>Module</code> becomes a list that is initialised immediately, and <code>addModule</code> quietly ignores duplicates.</p>
+  <pre><code><span class="k">public class</span> <span class="t">Student</span> <span class="k">implements</span> Serializable {
+    <span class="k">private static final long</span> serialVersionUID = 1L;
+    <span class="k">private int</span> id;
+    <span class="k">private</span> String firstName;
+    <span class="k">private</span> List&lt;Module&gt; modules = <span class="k">new</span> ArrayList&lt;Module&gt;(); <span class="c">// association 0..*</span>
+
+    <span class="k">public</span> Student(<span class="k">int</span> id, String firstName) { <span class="k">this</span>.id = id; <span class="k">this</span>.firstName = firstName; }
+
+    <span class="k">public void</span> addModule(Module m) { <span class="k">if</span> (m != <span class="k">null</span> &amp;&amp; !modules.contains(m)) modules.add(m); }
+    <span class="k">public</span> List&lt;Module&gt; getModules() { <span class="k">return</span> modules; }
+    <span class="k">public int</span> getId() { <span class="k">return</span> id; }
+    <span class="k">public</span> String getFirstName() { <span class="k">return</span> firstName; }
+}</code></pre>
+
+  <h3>The data access object</h3>
+  <p>A DAO method has a steady five-step rhythm: obtain a connection, prepare the SQL, execute it, map each row to an object, and close every resource in a <code>finally</code> block so that nothing leaks even when an error occurs.</p>
+  <pre><code><span class="k">public class</span> <span class="t">StudentDao</span> <span class="k">extends</span> Dao {
+
+    <span class="k">public</span> List&lt;Student&gt; findAllStudents() <span class="k">throws</span> DaoException {
+        Connection con = <span class="k">null</span>;
+        PreparedStatement ps = <span class="k">null</span>;
+        ResultSet rs = <span class="k">null</span>;
+        List&lt;Student&gt; students = <span class="k">new</span> ArrayList&lt;Student&gt;();
+        <span class="k">try</span> {
+            con = <span class="k">this</span>.getConnection();                             <span class="c">// 1 connect</span>
+            ps = con.prepareStatement(<span class="s">"SELECT * FROM STUDENT"</span>);     <span class="c">// 2 prepare</span>
+            rs = ps.executeQuery();                                 <span class="c">// 3 execute</span>
+            <span class="k">while</span> (rs.next()) {                                     <span class="c">// 4 map rows</span>
+                students.add(<span class="k">new</span> Student(rs.getInt(<span class="s">"ID"</span>), rs.getString(<span class="s">"FIRST_NAME"</span>)));
+            }
+        } <span class="k">catch</span> (SQLException e) {
+            <span class="k">throw new</span> DaoException(<span class="s">"findAllStudents() "</span> + e.getMessage());
+        } <span class="k">finally</span> {                                                 <span class="c">// 5 close</span>
+            <span class="k">try</span> {
+                <span class="k">if</span> (rs != <span class="k">null</span>) rs.close();
+                <span class="k">if</span> (ps != <span class="k">null</span>) ps.close();
+                <span class="k">if</span> (con != <span class="k">null</span>) freeConnection(con);
+            } <span class="k">catch</span> (SQLException e) {
+                <span class="k">throw new</span> DaoException(<span class="s">"findAllStudents() "</span> + e.getMessage());
+            }
+        }
+        <span class="k">return</span> students;
+    }
+
+    <span class="c">// INSERT: same shape, then
+    // ps = con.prepareStatement("INSERT INTO STUDENT (FIRST_NAME) VALUES (?)");
+    // ps.setString(1, s.getFirstName());
+    // int rows = ps.executeUpdate();   // INSERT / UPDATE / DELETE
+    // return rows &gt; 0;</span>
+}</code></pre>
+  <p>A few variations recur. A query expected to return a single row, such as <code>findStudentById</code>, replaces the <code>while</code> loop with <code>if (rs.next())</code> and returns either the object or <code>null</code>. Parameters are numbered from one, so the first <code>?</code> is filled by <code>ps.setString(1, ...)</code>. SELECT statements run through <code>executeQuery()</code>, while INSERT, UPDATE and DELETE use <code>executeUpdate()</code>, which returns the number of rows affected.</p>
+
+  <h3>The service</h3>
+  <p>The service layer is often the thinnest in the application. It calls through to the DAO and handles the exception, which means the command above it can stay entirely unaware that a database exists.</p>
+  <pre><code><span class="k">public class</span> <span class="t">StudentService</span> {
+    StudentDao dao = <span class="k">new</span> StudentDao();
+
+    <span class="k">public</span> List&lt;Student&gt; getAllStudents() {
+        List&lt;Student&gt; students = <span class="k">null</span>;
+        <span class="k">try</span> {
+            students = dao.findAllStudents();
+        } <span class="k">catch</span> (DaoException e) {
+            e.printStackTrace();
+        }
+        <span class="k">return</span> students;
+    }
+}</code></pre>
+
+  <h3>The command</h3>
+  <p>A command interprets one kind of request. It reads what the user submitted, asks the service to do the work, and chooses the page that comes next. The “Add Student” command sends the user back to the form if a field is missing, and on to the student list once the insert succeeds:</p>
+  <pre><code><span class="k">public class</span> <span class="t">AddStudentCommand</span> <span class="k">implements</span> Command {
+    @Override
+    <span class="k">public</span> String execute(HttpServletRequest request, HttpServletResponse response) {
+        StudentService studentService = <span class="k">new</span> StudentService();
+        String firstName = request.getParameter(<span class="s">"firstName"</span>);  <span class="c">// = &lt;input name="firstName"&gt;</span>
+        <span class="k">if</span> (firstName == <span class="k">null</span> || firstName.isEmpty()) {
+            <span class="k">return</span> <span class="s">"/addStudent.jsp"</span>;
+        }
+        <span class="k">boolean</span> added = studentService.addStudent(firstName);
+        <span class="k">if</span> (added) {
+            request.getSession().setAttribute(<span class="s">"students"</span>, studentService.getAllStudents());
+            <span class="k">return</span> <span class="s">"/listStudents.jsp"</span>;
+        }
+        <span class="k">return</span> <span class="s">"/errorPage.jsp"</span>;
+    }
+}</code></pre>
+  <p>Numeric parameters, such as a student ID carried in a link, are parsed with <code>Integer.parseInt(request.getParameter("studentId"))</code>. Wrapping that call in a try/catch for <code>NumberFormatException</code> keeps a missing or malformed value from crashing the request.</p>
+
+  <h3>How the factory finds a command</h3>
+  <div class="callout"><p>The command factory builds commands by name, using <code>Class.forName("com.example.command." + action + "Command")</code>. A form that sends <code>action=ViewStudentModules</code> therefore requires <mark>a public class named <code>com.example.command.ViewStudentModulesCommand</code></mark> with a no-argument constructor. The lookup is case-sensitive, and any mismatch ends on the error page.</p></div>
+  <p>An older style of factory replaces reflection with a chain of <code>if</code> statements. That version needs a new branch for every command it should recognise:</p>
+  <pre><code><span class="k">if</span> (commandStr.equals(<span class="s">"AddStudent"</span>)) { command = <span class="k">new</span> AddStudentCommand(); }</code></pre>
+
+  <h3>The views</h3>
+  <p>Forms send their data to <code>FrontController</code>, and the hidden <code>action</code> field identifies the command to run. Links can do the same through the query string, which suits actions tied to a single row, like viewing the modules of one particular student:</p>
+  <pre><code>&lt;form action=<span class="s">"FrontController"</span> method=<span class="s">"post"</span>&gt;
+    First name: &lt;input type=<span class="s">"text"</span> name=<span class="s">"firstName"</span> /&gt;
+    &lt;input type=<span class="s">"hidden"</span> name=<span class="s">"action"</span> value=<span class="s">"AddStudent"</span> /&gt;
+    &lt;input type=<span class="s">"submit"</span> value=<span class="s">"Add Student"</span> /&gt;
+&lt;/form&gt;
+
+&lt;a href=<span class="s">"FrontController?action=ViewStudentModules&amp;studentId=&lt;%= s.getId() %&gt;"</span>&gt;Modules&lt;/a&gt;</code></pre>
+  <p>A results page reads whatever the command placed in the session and loops over it to build the output:</p>
+  <pre><code>&lt;%@ page import=<span class="s">"java.util.*"</span> %&gt;
+&lt;%@ page import=<span class="s">"com.example.business.Student"</span> %&gt;
+&lt;%
+  List&lt;Student&gt; students = (List&lt;Student&gt;) session.getAttribute(<span class="s">"students"</span>);
+  <span class="k">if</span> (students != <span class="k">null</span>) {
+    <span class="k">for</span> (Student s : students) {
+%&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;%= s.getId() %&gt;&lt;/td&gt;&lt;td&gt;&lt;%= s.getFirstName() %&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;%  }
+  }
+%&gt;</code></pre>
+  <p>JSP has three tags that are easily confused. A scriptlet, <code>&lt;% code %&gt;</code>, runs Java but <mark>prints nothing</mark> to the page. An expression, <code>&lt;%= expr %&gt;</code>, evaluates a value and writes it into the HTML. A directive, <code>&lt;%@ page import %&gt;</code>, brings classes into scope. The <code>session</code> and <code>request</code> objects are always available without being declared.</p>
+
+  <h3>The tables</h3>
+  <p>Underneath it all sit the tables. A simple entity has an auto-incrementing key, while a many-to-many relationship, such as students enrolling on modules, needs its own link table containing a pair of foreign keys:</p>
+  <pre><code><span class="k">CREATE TABLE</span> student (
+  ID <span class="t">int</span>(11) NOT NULL AUTO_INCREMENT,
+  FIRST_NAME <span class="t">varchar</span>(50) NOT NULL,
+  <span class="k">PRIMARY KEY</span> (ID)
+);
+<span class="k">INSERT INTO</span> student <span class="k">VALUES</span> (null, <span class="s">'Aoife'</span>), (null, <span class="s">'Cian'</span>);
+
+<span class="c">-- many-to-many = link table with two foreign keys</span>
+<span class="k">CREATE TABLE</span> enrolment (
+  STUDENT_ID <span class="t">int</span>(11) NOT NULL,
+  MODULE_CODE <span class="t">varchar</span>(10) NOT NULL,
+  <span class="k">PRIMARY KEY</span> (STUDENT_ID, MODULE_CODE)
+);</code></pre>
+
+  <!-- ================= 4 ================= -->
+  <h2 id="s4"><span class="num">04</span>Associations and the Law of Demeter</h2>
+  <p class="lead">In code, an association is simply a field that refers to another object. The diagram supplies the details: the multiplicity determines whether the field holds a single object or a collection, and the arrowhead shows which class owns the reference.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Diagram</th><th>Implementation</th><th>Note</th></tr>
+    <tr><td>A → B <code>0..1</code></td><td><code>private B b;</code></td><td>null means no link</td></tr>
+    <tr><td>A → B <code>1</code></td><td>set in the constructor</td><td>throw if passed null</td></tr>
+    <tr><td>A → B <code>*</code></td><td><code>List&lt;B&gt;</code> + add/remove</td><td>no duplicates; initialise first</td></tr>
+    <tr><td>A ↔ B</td><td>reference on both sides</td><td>keep referential integrity</td></tr>
+    <tr><td><code>&lt;&lt;parameter&gt;&gt;</code></td><td>method parameter</td><td>not a field</td></tr>
+    <tr><td><code>&lt;&lt;local&gt;&gt;</code></td><td>local variable created in the method</td><td>not a field</td></tr>
+  </table></div>
+
+  <h3>Bidirectional links and referential integrity</h3>
+  <p>When an association can be navigated in both directions, each object holds a reference to the other, and the two references must always agree. A library makes the idea concrete. When a member borrows a book, the member adds the book to their collection and the book records its borrower. Because each side updates the other, a guard at the start of each method is what prevents an endless loop of calls.</p>
+  <pre><code><span class="c">// Member side (collection)</span>
+<span class="k">public void</span> borrowBook(Book b) {
+    <span class="k">if</span> (b == <span class="k">null</span> || books.contains(b)) <span class="k">return</span>;   <span class="c">// stops infinite recursion</span>
+    books.add(b);
+    b.setMember(<span class="k">this</span>);
+}
+<span class="c">// Book side (single reference)</span>
+<span class="k">public void</span> setMember(Member m) {
+    <span class="k">if</span> (m == <span class="k">null</span> || <span class="k">this</span>.member != <span class="k">null</span>) <span class="k">return</span>;
+    <span class="k">this</span>.member = m;
+    m.borrowBook(<span class="k">this</span>);
+}</code></pre>
+
+  <h3>The Law of Demeter</h3>
+  <p class="pull">“Only talk to your immediate friends.”</p>
+  <p>The Law of Demeter, also called the Principle of Least Knowledge, states that an object responding to a message should only send messages to <mark>itself, the arguments of that message, objects it creates while handling it, and its own attributes</mark>. Any other object is a stranger, and talking to strangers couples together classes that the design intended to keep apart.</p>
+  <p>A letting company illustrates the point well. The company owns properties, and each property contains apartments. A straightforward way to compute the total monthly rent is for the company to reach into every property and add up the rent of each occupied apartment. The result is correct, but the company now depends on the internal details of <code>Apartment</code>, a class the structural model never connected it to.</p>
+  <div class="grid2">
+    <div class="card"><span class="tag">Reaching through</span><h4>The company counts every apartment</h4>LettingCompany loops over <code>p.getApartments()</code> and calls <code>a.getRent()</code> directly, depending on a class it was never meant to know.</div>
+    <div class="card"><span class="tag">Asking a neighbour</span><h4>Each property totals its own</h4>LettingCompany asks each property for <code>computeMonthlyRent()</code>, and each property sums its own apartments.</div>
+  </div>
+  <pre><code><span class="k">public double</span> computeTotalMonthlyRent() {        <span class="c">// LettingCompany</span>
+    <span class="k">double</span> total = 0;
+    <span class="k">for</span> (Property p : properties) total += p.computeMonthlyRent();
+    <span class="k">return</span> total;
+}
+<span class="k">public double</span> computeMonthlyRent() {             <span class="c">// Property</span>
+    <span class="k">double</span> total = 0;
+    <span class="k">for</span> (Apartment a : apartments)
+        <span class="k">if</span> (a.isOccupied()) total += a.getMonthlyRent(); <span class="c">// loop + opt frames</span>
+    <span class="k">return</span> total;
+}</code></pre>
+  <p>The same remedy appears in other classic examples. A Person who needs an answer from Knowledge asks an Oracle, which gains an <code>answerToLife()</code> method to relay the question. A Department that needs an employee's hours asks the Employee, which gains <code>getTotalHours()</code> to add up its own jobs.</p>
+
+  <!-- ================= 5 ================= -->
+  <h2 id="s5"><span class="num">05</span>The development environment</h2>
+  <p class="lead">The application runs inside Apache Tomcat, a servlet container, with MySQL providing the database and Eclipse for Java EE as the development environment. Getting these three to cooperate involves a handful of steps, each of which is easy to miss.</p>
+  <ul class="checklist">
+    <li><input type="checkbox">MySQL is started from the XAMPP control panel. XAMPP's own Tomcat stays stopped, since Eclipse launches a separate instance.</li>
+    <li><input type="checkbox">The project is created in the Java EE perspective as a <strong>Dynamic Web Project</strong>, rather than a plain Java project, with Apache Tomcat v8.5 at <code>xampp\tomcat</code> as its runtime.</li>
+    <li><input type="checkbox">Java packages live under <code>src/main/java</code>, and JSP and HTML files under <code>src/main/webapp</code>.</li>
+    <li><input type="checkbox">The MySQL connector jar is added to the Build Path <mark>and copied into <code>xampp\tomcat\lib</code></mark>. Eclipse needs the first to compile the code, and Tomcat needs the second to run it.</li>
+    <li><input type="checkbox">The SQL scripts are run against the <code>test</code> database.</li>
+    <li><input type="checkbox"><code>Dao.java</code> connects to <code>jdbc:mysql://localhost:3306/test</code> as <code>root</code> with an empty password.</li>
+    <li><input type="checkbox">The application starts by running <code>login.html</code> on the server. Every action except logging in is refused until a user has <mark>logged in</mark>.</li>
+    <li><input type="checkbox">A finished project is exported through Export → General → Archive File.</li>
+  </ul>
+
+  <h3>Diagnosing common problems</h3>
+  <p>Most failures produce a recognisable symptom. The Console view is the first place to look, because the stack trace names the class and the line where things went wrong.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
+    <tr><td><code>errorPage.jsp</code> straight away</td><td>No class <code>&lt;action&gt;Command</code></td><td>Match the hidden action value to the class name, case included</td></tr>
+    <tr><td>Always <code>loginFailure.jsp</code></td><td>New session after a restart</td><td>Log in via <code>login.html</code> first</td></tr>
+    <tr><td><code>No suitable driver found</code></td><td>Jar missing at runtime</td><td>Copy jar to <code>tomcat\lib</code>, restart</td></tr>
+    <tr><td>Server dies on click</td><td><code>Dao</code> calls <code>System.exit(2)</code></td><td>Start MySQL; check DB name and password</td></tr>
+    <tr><td><code>Unknown column</code></td><td>Column name mismatch</td><td>Match <code>rs.getX("…")</code> to the table</td></tr>
+    <tr><td>Empty table in JSP</td><td>Attribute names differ</td><td>Same key in <code>setAttribute</code> and <code>getAttribute</code></td></tr>
+    <tr><td>Value doesn't print</td><td><code>&lt;% %&gt;</code> used</td><td>Use <code>&lt;%= %&gt;</code></td></tr>
+    <tr><td><code>reference to Module is ambiguous</code></td><td>Wildcard import clashes with <code>java.lang.Module</code></td><td><code>import com.example.business.Module;</code></td></tr>
+    <tr><td>404 on <code>FrontController</code></td><td>URL misspelled</td><td>Match <code>@WebServlet</code> pattern</td></tr>
+    <tr><td>Port 8080 in use</td><td>XAMPP Tomcat running</td><td>Stop it in XAMPP</td></tr>
+    <tr><td>NPE in <code>processRequest</code></td><td>No <code>action</code> parameter</td><td>Every form needs the hidden field</td></tr>
+    <tr><td>Changes not showing</td><td>Not republished</td><td>Servers view → Clean / Restart</td></tr>
+  </table></div>
+
+  <!-- ================= 6 ================= -->
+  <h2 id="s6"><span class="num">06</span>Common modelling mistakes</h2>
+  <p class="lead">A design can contain every right ingredient, a front controller, a command factory, commands, a service and a DAO, and still be wired in a way that would never run. The mistakes below come from a real course management model, and each one reveals something about how the architecture is meant to work.</p>
+  <div class="table-wrap"><table>
+    <tr><th>In the model</th><th>Why it's wrong</th><th>Should be</th></tr>
+    <tr><td><code>Command</code> as both class and interface</td><td>One concept, two elements</td><td>Only <code>&lt;&lt;interface&gt;&gt; Command</code></td></tr>
+    <tr><td>Interface with attributes</td><td>Interfaces have no state</td><td>Just <code>execute(req, resp) : String</code></td></tr>
+    <tr><td>Administrator/Lecturer as classes</td><td>Actors are outside the system</td><td>Actor as the first lifeline</td></tr>
+    <tr><td><code>FrontController.addStudent()</code></td><td>Front controller is generic</td><td><code>processRequest()</code> reading <code>action</code></td></tr>
+    <tr><td><code>createCommandAddStudent()</code></td><td>Defeats the Simple Factory</td><td><code>createCommand(action) : Command</code></td></tr>
+    <tr><td>Controller calls <code>addStudent()</code> on the command</td><td>Controller should only know the interface</td><td><code>command.execute(...)</code></td></tr>
+    <tr><td>Form data stored as command fields</td><td>Commands are stateless</td><td>Locals from <code>getParameter</code></td></tr>
+    <tr><td>Service <em>realises</em> the DAO</td><td>Realisation means implements</td><td>Association Service → DAO</td></tr>
+    <tr><td>Student/Module hold a DAO</td><td>Layer violation</td><td>Only the service has a DAO</td></tr>
+    <tr><td>Reply sent before the work is done</td><td>Wrong ordering</td><td>Replies after inner calls finish</td></tr>
+    <tr><td>DAO creates Student on insert</td><td>Object is built above, passed down</td><td>Service creates it, calls <code>dao.addStudent(s)</code></td></tr>
+    <tr><td>No view in the flow</td><td>The flow ends at a JSP</td><td>Return <code>"/listStudents.jsp"</code></td></tr>
+    <tr><td>Names like <code>universityDAO</code>, <code>Actor1</code></td><td>Untidy, confusing</td><td><code>UniversityDao</code>, real names</td></tr>
+  </table></div>
+
+  <p>Most of these share a single root cause. The front controller and the factory are meant to be entirely generic: the controller has no idea that “adding a student” exists, because it only ever calls <code>execute()</code> on whichever command the factory returns. Viewed that way, the corrected “Add Student” interaction looks like this:</p>
+  <h3>The corrected “Add Student” interaction</h3>
+  <figure class="dia"><div class="dia-wide"><svg class="diagram" viewBox="0 0 640 540" role="img" aria-label="How the Add Student request travels through the application" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="flow2-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M1 1.5L9 5L1 8.5z"/></marker></defs><path class="d-line" d="M150 79.0 L150 135.0" fill="none" stroke-width="1.2" marker-end="url(#flow2-d)"/><path class="d-line" d="M268.0 174 L352.0 174" fill="none" stroke-width="1.2" marker-end="url(#flow2-d)"/><path class="d-line" d="M268.0 150 L310.0 150 L310.0 52 L352.0 52" fill="none" stroke-width="1.2" marker-end="url(#flow2-d)"/><path class="d-line" d="M470 189.0 L470 272 L268.0 272" fill="none" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#flow2-d)"/><path class="d-line" d="M150 189.0 L150 245.0" fill="none" stroke-width="1.2" marker-end="url(#flow2-d)"/><path class="d-line" d="M150 299.0 L150 355.0" fill="none" stroke-width="1.2" marker-end="url(#flow2-d)"/><path class="d-line" d="M150 409.0 L150 465.0" fill="none" stroke-width="1.2" marker-end="url(#flow2-d)"/><path class="d-line" d="M268.0 492 L352.0 492" fill="none" stroke-width="1.2" marker-end="url(#flow2-d)"/><rect class="d-box" x="32.0" y="25.0" width="236" height="54" rx="6"/><text class="d-step" x="46.0" y="49" font-size="11">1</text><text class="d-title" x="150" y="49" text-anchor="middle" font-size="13.5" font-weight="600">addStudent.jsp</text><text class="d-sub" x="150" y="67" text-anchor="middle" font-size="11.5">User submits the form</text><rect class="d-box" x="352.0" y="25.0" width="236" height="54" rx="6"/><text class="d-step" x="366.0" y="49" font-size="11">7</text><text class="d-title" x="470" y="49" text-anchor="middle" font-size="13.5" font-weight="600">listStudents.jsp</text><text class="d-sub" x="470" y="67" text-anchor="middle" font-size="11.5">Shows the updated list</text><rect class="d-box key" x="32.0" y="135.0" width="236" height="54" rx="6"/><text class="d-step" x="46.0" y="159" font-size="11">2</text><text class="d-title" x="150" y="159" text-anchor="middle" font-size="13.5" font-weight="600">FrontController</text><text class="d-sub" x="150" y="177" text-anchor="middle" font-size="11.5">Receives every request</text><rect class="d-box" x="352.0" y="135.0" width="236" height="54" rx="6"/><text class="d-step" x="366.0" y="159" font-size="11">3</text><text class="d-title" x="470" y="159" text-anchor="middle" font-size="13.5" font-weight="600">CommandFactory</text><text class="d-sub" x="470" y="177" text-anchor="middle" font-size="11.5">Picks the right command</text><rect class="d-box" x="32.0" y="245.0" width="236" height="54" rx="6"/><text class="d-step" x="46.0" y="269" font-size="11">4</text><text class="d-title" x="150" y="269" text-anchor="middle" font-size="13.5" font-weight="600">AddStudentCommand</text><text class="d-sub" x="150" y="287" text-anchor="middle" font-size="11.5">Reads the form fields</text><rect class="d-box" x="32.0" y="355.0" width="236" height="54" rx="6"/><text class="d-step" x="46.0" y="379" font-size="11">5</text><text class="d-title" x="150" y="379" text-anchor="middle" font-size="13.5" font-weight="600">StudentService</text><text class="d-sub" x="150" y="397" text-anchor="middle" font-size="11.5">Creates the Student object</text><rect class="d-box" x="32.0" y="465.0" width="236" height="54" rx="6"/><text class="d-step" x="46.0" y="489" font-size="11">6</text><text class="d-title" x="150" y="489" text-anchor="middle" font-size="13.5" font-weight="600">StudentDao</text><text class="d-sub" x="150" y="507" text-anchor="middle" font-size="11.5">Inserts the new row</text><rect class="d-box db" x="352.0" y="465.0" width="236" height="54" rx="6"/><text class="d-title" x="470" y="489" text-anchor="middle" font-size="13.5" font-weight="600">MySQL database</text><text class="d-sub" x="470" y="507" text-anchor="middle" font-size="11.5">Stores the student table</text><text class="d-label" x="162" y="111.0" text-anchor="start" font-size="11.5">sends the request</text><text class="d-label" x="318.0" y="192" text-anchor="middle" font-size="11.5">asks</text><text class="d-label" x="320.0" y="111.0" text-anchor="start" font-size="11.5">shows the page</text><text class="d-label" x="482" y="234.5" text-anchor="start" font-size="11.5">creates</text><text class="d-label" x="162" y="221.0" text-anchor="start" font-size="11.5">runs it</text><text class="d-label" x="162" y="331.0" text-anchor="start" font-size="11.5">addStudent(first, last, email)</text><text class="d-label" x="162" y="441.0" text-anchor="start" font-size="11.5">addStudent(student)</text><text class="d-label" x="310.0" y="484" text-anchor="middle" font-size="11.5">SQL</text></svg></div><div class="dia-narrow"><svg class="diagram" viewBox="0 0 360 799.0" role="img" aria-label="How the Add Student request travels through the application" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="flow2-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M1 1.5L9 5L1 8.5z"/></marker></defs><path class="d-line" d="M148 67.0 L148 113.0" fill="none" stroke-width="1.2" marker-end="url(#flow2-m)"/><path class="d-line" d="M148 167.0 L148 213.0" fill="none" stroke-width="1.2" marker-end="url(#flow2-m)"/><path class="d-line" d="M148 267.0 L148 313.0" fill="none" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#flow2-m)"/><path class="d-line" d="M148 367.0 L148 413.0" fill="none" stroke-width="1.2" marker-end="url(#flow2-m)"/><path class="d-line" d="M148 467.0 L148 513.0" fill="none" stroke-width="1.2" marker-end="url(#flow2-m)"/><path class="d-line" d="M148 567.0 L148 613.0" fill="none" stroke-width="1.2" marker-end="url(#flow2-m)"/><path class="d-line" d="M266.0 140 L306.0 140 L306.0 756 L266.0 756" fill="none" stroke-width="1.2" marker-end="url(#flow2-m)"/><rect class="d-box" x="30.0" y="13.0" width="236" height="54" rx="6"/><text class="d-step" x="44.0" y="37" font-size="11">1</text><text class="d-title" x="148" y="37" text-anchor="middle" font-size="13.5" font-weight="600">addStudent.jsp</text><text class="d-sub" x="148" y="55" text-anchor="middle" font-size="11.5">User submits the form</text><rect class="d-box key" x="30.0" y="113.0" width="236" height="54" rx="6"/><text class="d-step" x="44.0" y="137" font-size="11">2</text><text class="d-title" x="148" y="137" text-anchor="middle" font-size="13.5" font-weight="600">FrontController</text><text class="d-sub" x="148" y="155" text-anchor="middle" font-size="11.5">Receives every request</text><rect class="d-box" x="30.0" y="213.0" width="236" height="54" rx="6"/><text class="d-step" x="44.0" y="237" font-size="11">3</text><text class="d-title" x="148" y="237" text-anchor="middle" font-size="13.5" font-weight="600">CommandFactory</text><text class="d-sub" x="148" y="255" text-anchor="middle" font-size="11.5">Picks the right command</text><rect class="d-box" x="30.0" y="313.0" width="236" height="54" rx="6"/><text class="d-step" x="44.0" y="337" font-size="11">4</text><text class="d-title" x="148" y="337" text-anchor="middle" font-size="13.5" font-weight="600">AddStudentCommand</text><text class="d-sub" x="148" y="355" text-anchor="middle" font-size="11.5">Reads the form fields</text><rect class="d-box" x="30.0" y="413.0" width="236" height="54" rx="6"/><text class="d-step" x="44.0" y="437" font-size="11">5</text><text class="d-title" x="148" y="437" text-anchor="middle" font-size="13.5" font-weight="600">StudentService</text><text class="d-sub" x="148" y="455" text-anchor="middle" font-size="11.5">Creates the Student object</text><rect class="d-box" x="30.0" y="513.0" width="236" height="54" rx="6"/><text class="d-step" x="44.0" y="537" font-size="11">6</text><text class="d-title" x="148" y="537" text-anchor="middle" font-size="13.5" font-weight="600">StudentDao</text><text class="d-sub" x="148" y="555" text-anchor="middle" font-size="11.5">Inserts the new row</text><rect class="d-box db" x="30.0" y="613.0" width="236" height="54" rx="6"/><text class="d-title" x="148" y="637" text-anchor="middle" font-size="13.5" font-weight="600">MySQL database</text><text class="d-sub" x="148" y="655" text-anchor="middle" font-size="11.5">Stores the student table</text><rect class="d-box" x="30.0" y="729.0" width="236" height="54" rx="6"/><text class="d-step" x="44.0" y="753" font-size="11">7</text><text class="d-title" x="148" y="753" text-anchor="middle" font-size="13.5" font-weight="600">listStudents.jsp</text><text class="d-sub" x="148" y="771" text-anchor="middle" font-size="11.5">Shows the updated list</text><text class="d-label" x="160" y="94.0" text-anchor="start" font-size="11.5">sends the request</text><text class="d-label" x="160" y="194.0" text-anchor="start" font-size="11.5">asks for a command</text><text class="d-label" x="160" y="286.0" text-anchor="start" font-size="11.5">creates it, and the</text><text class="d-label" x="160" y="303.0" text-anchor="start" font-size="11.5">controller runs it</text><text class="d-label" x="160" y="394.0" text-anchor="start" font-size="11.5">addStudent(…)</text><text class="d-label" x="160" y="494.0" text-anchor="start" font-size="11.5">addStudent(student)</text><text class="d-label" x="160" y="594.0" text-anchor="start" font-size="11.5">SQL</text><text class="d-label" x="298.0" y="717.0" text-anchor="end" font-size="11.5">shows the page</text></svg></div><p class="diagram-key">Numbers show the order of events. A solid arrow means one class calls another; the dashed arrow means a new object is created.</p></figure>
+
+  <!-- ================= 7 ================= -->
+  <h2 id="s7"><span class="num">07</span>Patterns, principles and theory</h2>
+  <p class="lead">A design pattern is a named, reusable solution to a problem that recurs in a particular context. Each pattern below can be summed up by its intent in a single sentence, and each has a concrete home somewhere in the application described above.</p>
+
+  <h3>Design patterns</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Pattern</th><th>Type</th><th>Intent</th><th>In the application</th></tr>
+    <tr><td><strong>Singleton</strong></td><td>Creational</td><td>One instance, global access point</td><td><code>CommandFactory.getInstance()</code></td></tr>
+    <tr><td><strong>Simple Factory</strong></td><td>Creational</td><td>Create one of several classes from input data</td><td><code>createCommand(String)</code></td></tr>
+    <tr><td><strong>Command</strong></td><td>Behavioural</td><td>Encapsulate a request as an object</td><td><code>ListUsersCommand</code></td></tr>
+    <tr><td><strong>Front Controller</strong></td><td>Web</td><td>Central point for handling requests</td><td><code>FrontController</code></td></tr>
+    <tr><td><strong>MVC</strong></td><td>Architectural</td><td>Separate application logic from UI logic</td><td>JSP / servlet+commands / service+DAO</td></tr>
+    <tr><td><strong>DAO</strong></td><td>Data</td><td>Isolate business from persistence behind an API</td><td><code>UserDao</code></td></tr>
+    <tr><td><strong>Service layer</strong></td><td>Architectural</td><td>Application operations; holds a DAO</td><td><code>UserService</code></td></tr>
+    <tr><td><strong>Context Object</strong></td><td>Web</td><td>Keep protocol-specific info in its context</td><td><code>execute(Map)</code>, testable without Tomcat</td></tr>
+    <tr><td><strong>Adapter</strong></td><td>Structural</td><td>Convert an interface to the one clients expect</td><td>Wrapper delegating calls</td></tr>
+    <tr><td><strong>Decorator</strong></td><td>Structural</td><td>Add responsibilities dynamically</td><td>Window decorators</td></tr>
+    <tr><td><strong>Proxy</strong></td><td>Structural</td><td>Placeholder controlling access</td><td>Lazy, remote, access control</td></tr>
+    <tr><td><strong>Bridge</strong></td><td>Structural</td><td>Decouple abstraction from implementation</td><td>Abstraction holds an implementor</td></tr>
+  </table></div>
+  <div class="callout"><p>The four wrapper patterns are easily confused, particularly Adapter and Decorator. An Adapter <mark>changes the interface</mark> so that two incompatible classes can work together, without adding anything new. A Decorator keeps the interface exactly as it was and <mark>adds behaviour</mark> on top, much as a scrollbar decorator adds a scrollbar to an ordinary window.</p></div>
+  <p>A pattern expresses a relationship between a context, a problem and a solution, and is conventionally documented under a standard set of headings: name, intent, problem, motivation, context, forces, solution, collaborations, consequences, implementation, known uses and related patterns. A framework is a different thing, a reusable skeleton with plug points into which problem-specific classes are inserted. Patterns tend to go wrong in predictable ways: one is chosen before the problem and its forces are properly understood, an ill-fitting choice is forced to work, or a pattern is applied so literally that it is never adapted to the situation at hand.</p>
+
+  <h3>Object types and architecture</h3>
+  <p>An interface class consists only of public operations, with no attributes and no implementation. It serves two distinct purposes. Sometimes a single class needs to present different faces to different clients, as when an <code>Advert</code> realises a read-only <code>Viewable</code> interface for customers alongside a fuller one for staff. In other cases many classes share one interface, which is precisely how JDBC works: application code talks to <code>Connection</code> and <code>Statement</code>, while MySQL, Oracle and PostgreSQL each supply their own implementations behind them.</p>
+  <p>The three-tier architecture separates boundary classes, which face users and other systems, from control classes, which coordinate the application's logic, and entity classes, which hold the domain's data and rules. This separation allows the presentation to change without touching the business rules, and allows classes from any tier to be reused elsewhere.</p>
+
+  <h3>Object-oriented foundations</h3>
+  <p>Every object has state, behaviour and identity. Encapsulation keeps that state private and exposes only a public interface, which is why accessors should not be generated for every field by default. A bank account, for instance, should not offer a <code>setBalance()</code> method that bypasses its deposit and withdrawal logic.</p>
+  <p>Inheritance models an “is-a” relationship, with the superclass as the generalisation and the subclass as the specialisation; a <code>GradStudent</code> is a <code>Student</code> who also has a thesis. Polymorphism takes four forms: subtype polymorphism through overriding and dynamic binding, where an <code>Animal</code> that is really a <code>Dog</code> barks when asked to <code>speak()</code>; parametric polymorphism through generics; overloading; and coercion. In terms of typing, Java and C# are static and strong, Python is dynamic and strong, C++ is static and weak, and JavaScript is dynamic and weak.</p>
+  <p>At runtime, a program is a network of objects joined by links, and a link is simply a reference. Associations are the design-time description of which links may exist. A collaboration is a set of classes that work together to realise a use case, and sequence diagrams show that collaboration in motion through synchronous, asynchronous, return, lost, found and self messages, framed where needed by <code>loop</code>, <code>alt</code> and <code>opt</code>.</p>
+
+  <h3>The web and JDBC</h3>
+  <p>A servlet is a Java class that an HTTP client can invoke directly, handling requests in its <code>doGet</code> and <code>doPost</code> methods. A JSP is a servlet in disguise: on its first request, the server translates the page into a Java class and compiles it, which is why a JSP is noticeably slower the very first time it loads.</p>
+  <p>On the database side, a <code>PreparedStatement</code> is sent to the database and compiled once, so it can be reused cheaply, and its <code>?</code> placeholders <mark>prevent SQL injection</mark> by treating input purely as data. A query assembled as <code>"... LIKE '%" + name + "%'"</code> offers no such protection, since a carefully crafted name could rewrite the query itself. Older code often contains <code>Class.forName("com.mysql.jdbc.Driver")</code>, which has been unnecessary since JDBC 4, when drivers began registering themselves.</p>
+
+  <h3>Testing object-oriented systems</h3>
+  <p>Traditional top-down and bottom-up testing assume a hierarchy of modules, which object-oriented systems do not have. Testing instead happens at several levels: individual classes, clusters of collaborating classes, threads of messages drawn from sequence diagrams, and complete use cases. Even before any code exists, the analysis and design models can be reviewed for syntactic correctness, semantic correctness and consistency with one another.</p>
+  <p>Inheritance introduces a subtle obligation. If <code>Derived</code> overrides <code>redefined()</code>, then any inherited method that calls <code>redefined()</code> must be retested in <code>Derived</code>, because its behaviour has changed beneath it. Test-driven development reverses the usual order: a failing test is written first, then just enough code to pass it, and finally the code is refactored. Mock objects make this practical, for example by standing in for a real DAO so that a service can be tested without a database.</p>
+
+  <h3>Object–relational mapping</h3>
+  <p>Objects and relational tables organise data in fundamentally different ways, a gap known as the object–relational impedance mismatch. ORM tools such as Hibernate and EclipseLink bridge it by mapping objects to tables automatically, which removes a great deal of repetitive code and brings further benefits such as lazy loading, caching and independence from any single database vendor.</p>
+  <p>Inheritance is the hardest part to map, and there are three common strategies, each with its own trade-off:</p>
+  <div class="table-wrap"><table>
+    <tr><th>Inheritance mapping</th><th>Pros</th><th>Cons</th></tr>
+    <tr><td>One table + type column</td><td>Simple, no joins</td><td>Nulls, not normalised</td></tr>
+    <tr><td>Table per concrete class</td><td>Fast single-object reads</td><td>Repeated columns</td></tr>
+    <tr><td>Table per class</td><td>Easy to change, clear 1:1</td><td>More joins, slower</td></tr>
+  </table></div>
+  <p>Associations are more straightforward. A one-to-many relationship becomes a foreign key on the “many” side, so each employee row records its department, while a many-to-many relationship requires a separate join table, like the <code>enrolment</code> table shown earlier.</p>
+
+  <h3>REST</h3>
+  <p>REST is an architectural style built on HTTP, first described by Roy Fielding in 2000. Everything is treated as a resource with its own URI, and a resource may be delivered in different representations such as JSON, XML or plain text. The HTTP methods carry the meaning: GET reads without side effects, POST creates, PUT updates or creates, and DELETE removes.</p>
+  <p>In Java, JAX-RS, with Jersey as its reference implementation, maps URLs to methods through annotations such as <code>@Path</code>, <code>@GET</code>, <code>@Produces</code>, <code>@Consumes</code>, <code>@PathParam</code> and <code>@FormParam</code>. In idiomatic REST, a parameter forms part of the path, as in <code>/hello/tom</code>, rather than a query string such as <code>?name=tom</code>.</p>
+
+  <hr class="sep">
+
+  <!-- ================= 8 ================= -->
+  <h2 id="practice"><span class="num">08</span>Review questions and an exercise</h2>
+  <p class="lead">The questions below revisit the main ideas. Each answer is hidden until opened.</p>
+
+  <h3>Concepts</h3>
+  <details><summary><span class="q">01</span>Why is CommandFactory's constructor private?</summary><div class="ans">Because the factory is a Singleton. A private constructor means no other class can call <code>new CommandFactory()</code>, which makes the static <code>getInstance()</code> method the only way to obtain one, and it always returns the same object.</div></details>
+  <details><summary><span class="q">02</span>Why is getInstance() static and synchronized?</summary><div class="ans">It must be static because it is called before any instance exists. It is synchronized because a web server handles many requests concurrently, and without it two requests could both find the field <code>null</code> at the same moment and each create a factory of their own.</div></details>
+  <details><summary><span class="q">03</span>How does the factory create a command without knowing its class?</summary><div class="ans">Through reflection. It builds the full class name from the action, turning <code>"ListUsers"</code> into <code>com.example.command.ListUsersCommand</code>, loads that class with <code>Class.forName</code>, instantiates it through its no-argument constructor, and casts the result to <code>Command</code>.</div></details>
+  <details><summary><span class="q">04</span>What does the FrontController do that a command does not?</summary><div class="ans">It is the single entry point for every request. It checks that the user is logged in, obtains the appropriate command from the factory, calls <code>execute</code>, and forwards to whichever page the command returns. It deliberately knows nothing about the business itself.</div></details>
+  <details><summary><span class="q">05</span>Why is the Command interface difficult to unit test?</summary><div class="ans">Because <code>execute</code> takes an <code>HttpServletRequest</code> and an <code>HttpServletResponse</code>, which are only readily available inside a running servlet container. The Context Object pattern removes the dependency by passing a plain <code>Map</code> instead, so a test can populate a map and call the command directly.</div></details>
+  <details><summary><span class="q">06</span>What does getParameterMap() return?</summary><div class="ans">A <code>Map&lt;String, String[]&gt;</code>. The values are arrays because a single parameter name can appear several times, as it does with a group of checkboxes.</div></details>
+  <details><summary><span class="q">07</span>Why is a PreparedStatement preferred over a Statement?</summary><div class="ans">A prepared statement is precompiled and reusable and, more importantly, its <code>?</code> placeholders treat user input purely as data. That makes SQL injection impossible, whereas joining strings together with <code>+</code> allows a malicious value to change the query itself.</div></details>
+  <details><summary><span class="q">08</span>Where should a new Student object be created when a student is added?</summary><div class="ans">In the command or the service, built from the submitted form data, and then passed to <code>dao.addStudent(student)</code>. The DAO only creates objects when reading rows back from the database.</div></details>
+  <details><summary><span class="q">09</span>Why does a service hold a DAO while a business class does not?</summary><div class="ans">Because of layering. A <code>Student</code> describes a student and nothing more, so it remains the same whether the data lives in MySQL, in a file or nowhere at all. Coordinating persistence is the responsibility of the service.</div></details>
+  <details><summary><span class="q">10</span>Which objects may an object talk to under the Law of Demeter?</summary><div class="ans">An object handling a message may talk to itself, to the arguments it was given, to objects it creates while handling the message, and to its own attributes. Anything reached through a chain such as <code>a.getB().getC().doX()</code> lies outside those bounds.</div></details>
+  <details><summary><span class="q">11</span>A class diagram connects A–B–C, but a sequence diagram shows A calling C. What is wrong?</summary><div class="ans">The behaviour no longer matches the structure, and A is talking to a stranger. The remedy is a wrapper method on B: A asks B, and B talks to C on its behalf, just as a letting company asks a property rather than an apartment.</div></details>
+  <details><summary><span class="q">12</span>What is referential integrity in a bidirectional association?</summary><div class="ans">It means both sides always agree. When a member returns a book, the book must also forget its member, and the reverse. Guard checks at the start of each method stop the two sides from calling one another indefinitely.</div></details>
+  <details><summary><span class="q">13</span>How does a &lt;&lt;local&gt;&gt; dependency differ from an association?</summary><div class="ans">A <code>&lt;&lt;local&gt;&gt;</code> dependency is an object created and used within a single method as a local variable, whereas an association is a field the object keeps for its whole lifetime.</div></details>
+  <details><summary><span class="q">14</span>How do Adapter, Decorator and Proxy differ?</summary><div class="ans">An Adapter changes an interface so that two classes can work together. A Decorator keeps the same interface and adds behaviour. A Proxy also keeps the same interface, but controls access to the real object, perhaps by loading it lazily, calling it remotely or checking permissions first.</div></details>
+  <details><summary><span class="q">15</span>What is a JSP at runtime?</summary><div class="ans">A servlet. The server translates the JSP into a Java class and compiles it on the first request, after which it runs like any other servlet.</div></details>
+  <details><summary><span class="q">16</span>What are the three ways of mapping inheritance to tables?</summary><div class="ans">The whole hierarchy can share one table with a column recording each row's type, each concrete class can have its own table, or every class, abstract ones included, can have a table of its own.</div></details>
+  <details><summary><span class="q">17</span>How is a many-to-many relationship stored?</summary><div class="ans">In a separate join table whose rows each hold two foreign keys, such as an <code>enrolment</code> table pairing a student ID with a module code.</div></details>
+  <details><summary><span class="q">18</span>What is the cycle of test-driven development?</summary><div class="ans">A failing test is written first, then just enough code to make it pass, and finally the code is refactored before the next test begins.</div></details>
+  <details><summary><span class="q">19</span>Which inherited methods must be retested in a subclass?</summary><div class="ans">Any inherited method that calls a method the subclass overrides, since its behaviour has changed even though its own code has not.</div></details>
+  <details><summary><span class="q">20</span>How do @PathParam and @FormParam differ?</summary><div class="ans"><code>@PathParam</code> extracts a value from the URL itself, such as <code>tom</code> in <code>/hello/tom</code>, while <code>@FormParam</code> reads a value from posted form data.</div></details>
+
+  <h3>Spot the bug</h3>
+  <p>Each snippet below comes from a working example application, yet each hides a flaw.</p>
+  <details><summary><span class="q">B1</span><code>if (session.getId() != session.getAttribute("loggedSessionId"))</code></summary><div class="ans">This compares the two strings by reference rather than by content, so it only works by coincidence. The correct form is <code>!session.getId().equals(session.getAttribute("loggedSessionId"))</code>.</div></details>
+  <details><summary><span class="q">B2</span><code>&lt;b&gt;Hello &lt;% user.getFirstName(); %&gt;&lt;/b&gt;</code></summary><div class="ans">A scriptlet runs code but never prints anything, so the page simply reads “Hello ,”. The expression tag <code>&lt;%= user.getFirstName() %&gt;</code> is what writes the name.</div></details>
+  <details><summary><span class="q">B3</span><code>if (!action.equalsIgnoreCase(LOGIN_ACTION))</code></summary><div class="ans">A request that arrives without an <code>action</code> parameter, perhaps from a URL typed by hand, leaves <code>action</code> as <code>null</code>, and this line throws a NullPointerException. A null check must come first.</div></details>
+  <details><summary><span class="q">B4</span><code>"... LIKE '%" + name + "%'"</code></summary><div class="ans">Building SQL by concatenation exposes the query to SQL injection. The safe equivalent is <code>LIKE ?</code> combined with <code>ps.setString(1, "%" + name + "%")</code>.</div></details>
+  <details><summary><span class="q">B5</span><code>Dao.getConnection()</code> calls <code>System.exit(2)</code></summary><div class="ans">If the database is unavailable, this terminates the entire Java process, Tomcat included, instead of failing a single request. Throwing a <code>DaoException</code> would allow the application to report the problem gracefully.</div></details>
+
+  <h3>Exercise: rebuilding three use cases</h3>
+  <p>The course management example offers a good exercise in moving from design to code. Starting from a project with the framework classes in place but without <code>StudentDao</code>, <code>StudentService</code> or the three Student commands, the task is to rebuild them from the design below alone.</p>
+  <p>Structurally, <code>StudentService</code> holds a <code>StudentDao</code> in a field named <code>dao</code>, <code>StudentDao</code> extends <code>Dao</code>, each <code>Student</code> is linked to zero or more <code>Module</code> objects, and every command implements <code>Command</code>.</p>
+  <p><strong>Listing students</strong> follows the familiar path. The factory creates the command, <code>execute</code> calls <code>getAllStudents()</code> on the service, the DAO's <code>findAllStudents()</code> creates a <code>Student</code> for each row, and the command returns <code>"/listStudents.jsp"</code>.</p>
+  <p><strong>Adding a student</strong> reads three form parameters and calls <code>addStudent(first, last, email)</code>, which creates a <code>Student</code> and passes it to <code>dao.addStudent(s)</code>. The boolean that comes back decides whether the user sees the student list or the error page.</p>
+  <p><strong>Viewing a student's modules</strong> calls <code>getStudentWithModules(id)</code>, which finds the student, fetches their modules and attaches each with <code>addModule(m)</code>, so that the page can display the student's total credits through <code>getTotalCredits()</code>.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Minute</th><th>Milestone</th></tr>
+    <tr><td>15</td><td>Project set up, login working</td></tr>
+    <tr><td>35</td><td>Listing students</td></tr>
+    <tr><td>55</td><td>Adding a student</td></tr>
+    <tr><td>75</td><td>Viewing a student's modules</td></tr>
+  </table></div>
+  <p>A natural extension is a <code>RemoveStudentCommand</code>, followed by a Context Object version of <code>ListStudentsCommand</code> that can be tested from a plain <code>main</code> method without starting Tomcat at all.</p>
+</main>
+
+
+
+<footer>Software Engineering III &nbsp;·&nbsp; CMPU3038</footer>
+<button class="totop" id="totop" aria-label="Back to top">Top ↑</button>
+
+<script>
+  // back-to-top
+  const toTopBtn = document.getElementById("totop");
+  addEventListener('scroll', () => {
+    const h = document.documentElement;
+    toTopBtn.classList.toggle('show', h.scrollTop > 600);
+  }, {passive:true});
+  toTopBtn.addEventListener('click', () => scrollTo({top:0, behavior:'smooth'}));
+  // copy buttons on code blocks
+  document.querySelectorAll('pre').forEach(pre => {
+    const b = document.createElement('button');
+    b.className = 'copy'; b.textContent = 'Copy';
+    b.addEventListener('click', () => {
+      navigator.clipboard.writeText(pre.querySelector('code').innerText).then(() => {
+        b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500);
+      }).catch(() => { b.textContent = 'Select & copy'; });
+    });
+    pre.appendChild(b);
+  });
+</script>
+</body>
+</html>

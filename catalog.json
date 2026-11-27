@@ -419,6 +419,19 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Software Engineering 3",
+      "id": "software-engineering-3",
+      "type": "folder",
+      "children": [
+        {
+          "name": "From Diagrams to a Working Java Web Application",
+          "type": "file",
+          "href": "content/software-engineering-3/se3-study-guide/",
+          "meta": "SE3 01"
+        }
+      ]
     }
   ]
 }
