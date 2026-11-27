@@ -1,25 +1,5 @@
 [
  {
- "output": "index.html",
- "body": "templates/pages/index.html",
- "basePath": "./",
- "title": "Tutor Notes Index",
- "description": "A minimal tutor notes index with expandable subjects and note links.",
- "loaderMicro": "Tutor / Notes Index",
- "loaderMarkLabel": "TN mark",
- "loaderMarkA": "T",
- "loaderMarkB": "N",
- "mainCssVersion": "20260505-1",
- "componentStyles": [
- "styles/components/dashboard.css?v=20260511-1"
- ],
- "feedbackCssVersion": "20260423-4",
- "pageTransitionsVersion": "20260423-4",
- "audioVersion": "20260505-1",
- "trailsVersion": "20260423-4",
- "mainJsVersion": "20260511-1"
- },
- {
  "output": "content/programming/functions.html",
  "body": "templates/pages/content/programming/functions.html",
  "basePath": "../../",
