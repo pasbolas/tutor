@@ -21,6 +21,10 @@ const applyTokens = (template, tokens) => {
 pages.forEach((page) => {
   const bodyPath = path.join(root, page.body);
   const body = fs.readFileSync(bodyPath, "utf8").trimEnd();
+  // Markdown note pages are built by build-articles.js in the minimal article style.
+  if (body.includes("data-markdown-page")) {
+    return;
+  }
   const loader = applyTokens(loaderTemplate, {
     basePath: "/",
     loaderMicro: page.loaderMicro,

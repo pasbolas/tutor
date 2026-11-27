@@ -1,0 +1,56 @@
+/* Minimal article look for the PDF reader pages: same tokens as styles/article.css, flat hairline controls. */
+:root{
+  --bg:#fbf8f0; --text:#26231e; --head:#26231e; --muted:#615a50; --rule:#e8e2d4; --soft:#f3eee2; --line:#cfc6b4; --edge:#e8e2d4; --paper-edge:#e1d9c8;
+  --serif:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#1c1b19; --text:#e2ddd3; --head:#f4efe5; --muted:#b8b2a7; --rule:#33312d; --soft:#252420; --line:#4a463f; --edge:#2e2b27; --paper-edge:#2e2b27; color-scheme:dark; }
+}
+:root[data-theme="dark"]{ --bg:#1c1b19; --text:#e2ddd3; --head:#f4efe5; --muted:#b8b2a7; --rule:#33312d; --soft:#252420; --line:#4a463f; --edge:#2e2b27; --paper-edge:#2e2b27; color-scheme:dark; }
+
+html,body{background:var(--bg) !important;color:var(--text)}
+body .pdf-reader{background:var(--bg) !important;color:var(--text);font-family:var(--sans) !important}
+body .pdf-reader *{font-family:inherit}
+body .pdf-reader .pdf-reader__stage,body .pdf-reader .pdf-reader__scroll{background:var(--bg) !important}
+
+/* toolbar: a single hairline bar, no glass, no shadow */
+body .pdf-reader .pdf-reader__dock{background:var(--bg) !important;border:0 !important;border-bottom:1px solid var(--rule) !important;border-radius:0 !important;box-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;color:var(--text)}
+body .pdf-reader .pdf-reader__dock-group{background:none !important;box-shadow:none !important;border:0 !important}
+body .pdf-reader .pdf-reader__dock-group.is-floating{background:var(--bg) !important;border:1px solid var(--rule) !important;box-shadow:none !important;backdrop-filter:none !important}
+body .pdf-reader .pdf-reader__mobile-controls,body .pdf-reader .pdf-reader__mobile-controls-row{background:var(--bg) !important;box-shadow:none !important;border-color:var(--rule) !important;backdrop-filter:none !important}
+body .pdf-reader .pdf-reader__icon-button,
+body .pdf-reader .pdf-reader__text-button,
+body .pdf-reader .pdf-reader__pill-button{background:none !important;border:1px solid transparent !important;box-shadow:none !important;color:var(--muted) !important;border-radius:6px !important;font-family:var(--sans) !important;text-transform:none !important;letter-spacing:0 !important}
+body .pdf-reader .pdf-reader__icon-button:hover:not(:disabled),
+body .pdf-reader .pdf-reader__text-button:hover:not(:disabled),
+body .pdf-reader .pdf-reader__pill-button:hover:not(:disabled){color:var(--text) !important;background:var(--soft) !important}
+body .pdf-reader .pdf-reader__pill-button.is-active{color:var(--text) !important;border-color:var(--line) !important}
+body .pdf-reader .pdf-reader__icon-button img{filter:none;opacity:.7}
+:root[data-theme="dark"] body .pdf-reader .pdf-reader__icon-button img{filter:invert(1)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) body .pdf-reader .pdf-reader__icon-button img{filter:invert(1)} }
+body .pdf-reader .pdf-reader__dock svg{stroke:currentColor}
+
+body .pdf-reader .pdf-reader__title{font-family:var(--serif) !important;font-weight:400;color:var(--head)}
+body .pdf-reader .pdf-reader__name{font-family:var(--serif) !important;font-size:17px;font-weight:400;color:var(--head);letter-spacing:-.005em;text-transform:none}
+body .pdf-reader .pdf-reader__code{display:none}
+body .pdf-reader .pdf-reader__badge,
+body .pdf-reader .pdf-reader__count,
+body .pdf-reader .pdf-reader__page-label,
+body .pdf-reader .pdf-reader__zoom{background:none !important;box-shadow:none !important;border:0 !important;color:var(--muted) !important;font-family:var(--sans) !important;font-variant-numeric:tabular-nums;letter-spacing:0;text-transform:none}
+body .pdf-reader .pdf-reader__page-input{background:var(--bg) !important;border:1px solid var(--line) !important;box-shadow:none !important;color:var(--text) !important;border-radius:4px !important;font-family:var(--sans) !important}
+
+/* pages: paper on the background, hairline edge instead of a shadow */
+body .pdf-reader .pdf-reader__page{background:#fff !important;box-shadow:none !important;border:1px solid var(--paper-edge) !important;border-radius:2px !important}
+
+/* loading / error states */
+body .pdf-reader .pdf-reader__state{background:var(--bg) !important;color:var(--muted) !important;font-family:var(--serif) !important;font-style:italic;text-transform:none !important;letter-spacing:0 !important;font-size:16px}
+body .pdf-reader .pdf-reader__state--error button{background:none !important;border:1px solid var(--line) !important;color:var(--text) !important;box-shadow:none !important;border-radius:6px !important;font-style:normal}
+
+body a{color:inherit}
+
+/* "All notes" link added by scripts/global-navigation.js: plain text, no pill */
+body .global-notes-nav{background:var(--bg) !important;color:var(--muted) !important;border:1px solid var(--rule) !important;box-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;font-family:var(--sans) !important;font-size:13px !important;font-weight:500 !important;letter-spacing:0 !important;text-transform:none !important;border-radius:6px !important}
+body .global-notes-nav:hover{color:var(--text) !important;border-color:var(--line) !important}

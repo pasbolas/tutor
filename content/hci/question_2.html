@@ -1,102 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HCI Question 2 Study Notes</title>
-  <link rel="stylesheet" href="/styles/components/hci-question.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HCI Question 2 Study Notes · Notes</title>
+<meta name="description" content="From CMPU2008 Human Computer Interaction revision material.">
+<meta name="theme-color" content="#fbf8f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1b19" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles/article.css?v=20261127-1">
+<script type="module" src="/scripts/article.js?v=20261127-1"></script>
 </head>
 <body>
-  <header class="mobile-wiki-header" aria-label="Study notes site header">
-    <button class="mobile-menu-button" type="button" aria-label="Open notes menu" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-    <a class="mobile-wordmark" href="../../../" aria-label="Tutor notes home">
-      <span class="mobile-wordmark__main">HCI Notes</span>
-    </a>
-    <form class="mobile-search" role="search" action="../../../">
-      <span class="mobile-search__icon" aria-hidden="true"></span>
-      <input type="search" name="q" placeholder="Search notes" aria-label="Search notes" />
-    </form>
-    <button class="theme-toggle theme-toggle--mobile" type="button" aria-pressed="false">Dark mode</button>
-    <button class="mobile-search-button" type="button" aria-label="Search">
-      <span class="mobile-search__icon" aria-hidden="true"></span>
-    </button>
+<header class="a-top">
+  <a class="a-brand" href="/">Notes</a>
+  <span>HCI</span>
+</header>
+
+<main class="a-main" id="top">
+  <header>
+    <div class="a-kicker">HCI</div>
+    <h1>HCI Question 2 Study Notes</h1>
+    <p class="a-subtitle">From CMPU2008 Human Computer Interaction revision material.</p>
+    <div class="a-byline">5 sections &nbsp;·&nbsp; 4 min read</div>
   </header>
-  <div class="wiki-shell">
-    <aside class="sidebar">
-      <div class="logo">
-        <div class="logo-main">HCI</div>
-        <div class="logo-sub">Q2 study article</div>
-      </div>
 
-      <a class="back-button" href="../../../">Back to catalog</a>
+  <div class="a-toc"><b>Contents</b><nav aria-label="Contents">
+    <a class="study-outline__link" href="#aging"><span>01</span><span>Q2(a). Accessibility and usability for aging users</span></a>
+    <a class="study-outline__link" href="#personas"><span>02</span><span>Q2(b).Personas</span></a>
+    <a class="study-outline__link" href="#design"><span>03</span><span>Q2(c). Personas in design</span></a>
+    <a class="study-outline__link" href="#empathy"><span>04</span><span>Q2(d). Empathy map</span></a>
+    <a class="study-outline__link" href="#summary"><span>05</span><span>Summary</span></a>
+  </nav></div>
 
-      <h3>Contents</h3>
-      <ul>
-        <li><a href="#aging">Aging users</a></li>
-        <li><a href="#personas">Personas</a></li>
-        <li><a href="#design">Personas in design</a></li>
-        <li><a href="#empathy">Empathy map</a></li>
-        <li><a href="#summary">Summary</a></li>
-      </ul>
-
-      <h3>Exam use</h3>
-      <ul>
-        <li><a href="#aging">4 marks</a></li>
-        <li><a href="#personas">8 marks</a></li>
-        <li><a href="#design">10 marks</a></li>
-        <li><a href="#empathy">8 marks</a></li>
-      </ul>
-
-      <h3>HCI questions</h3>
-      <ul>
-        <li><a href="../question-1/">Question 1 notes</a></li>
-        <li><a href="./">Question 2 notes</a></li>
-        <li><a href="../question-3/">Question 3 notes</a></li>
-        <li><a href="../question-4/">Question 4 notes</a></li>
-      </ul>
-    </aside>
-
-    <main class="content" id="top">
-      <div class="top-tabs">
-        <div>
-          <a class="is-active" href="#top">Article</a>
-          <a href="#summary">Study notes</a>
-        </div>
-        <div>
-          <span>Read</span>
-          <button class="theme-toggle" type="button" id="themeToggle" aria-pressed="false">Dark mode</button>
-        </div>
-      </div>
-
-      <h1>HCI Question 2 Study Notes</h1>
-      <p class="site-note">From CMPU2008 Human Computer Interaction revision material.</p>
-      <details class="mobile-contents" id="contents" data-mobile-contents>
-        <summary>
-          <span class="mobile-contents__icon" aria-hidden="true"></span>
-          <span>Contents</span>
-        </summary>
-        <nav aria-label="Mobile contents"></nav>
-      </details>
-
-      <div class="article-layout">
-        <article>
-          <p>
-            This page covers only the expected Question 2 topics: accessibility and usability for aging users, personas, personas in design, and empathy maps.
-          </p>
-
-          <section id="aging">
-            <h2>Q2(a). Accessibility and usability for aging users</h2>
-            <p class="hatnote">Main idea: aging can affect vision, hearing, movement, memory, and confidence when using digital interfaces.</p>
+  <article class="study-markdown">
+<section class="study-markdown__section" id="aging">
+  <header class="study-markdown__section-header"><span class="study-markdown__section-index">01</span><h2>Q2(a). Accessibility and usability for aging users</h2></header>
+  <div class="study-markdown__section-body"><p class="hatnote">Main idea: aging can affect vision, hearing, movement, memory, and confidence when using digital interfaces.</p>
 
             <div class="definition">
               <strong>Definition:</strong> Accessibility means designing interfaces so older users can access and use them despite age-related changes. Usability means making the interface easy, efficient, and comfortable for them to use.
             </div>
 
-            <table class="wikitable">
+            <div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Age-related factor</th>
@@ -126,24 +78,23 @@
                   <td>Use simple navigation, clear labels, step-by-step guidance, and consistent layouts.</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
 
             <div class="answer">
               <div class="answer-title">Exam answer</div>
               Two age-related factors that affect accessibility and usability are reduced vision and reduced motor control. Reduced vision can make small text or low contrast difficult to read, so interfaces should use larger text and strong contrast. Reduced motor control can make small buttons and precise gestures difficult, so interfaces should use larger clickable areas and simple interaction methods.
-            </div>
-          </section>
-
-          <section id="personas">
-            <h2>Q2(b).Personas</h2>
-            <p class="hatnote">Main idea: a persona is a realistic user profile based on user research.</p>
+            </div></div>
+</section>
+<section class="study-markdown__section" id="personas">
+  <header class="study-markdown__section-header"><span class="study-markdown__section-index">02</span><h2>Q2(b).Personas</h2></header>
+  <div class="study-markdown__section-body"><p class="hatnote">Main idea: a persona is a realistic user profile based on user research.</p>
 
             <div class="definition">
               <strong>Definition:</strong> A persona is a fictional but realistic representation of a target user group. It is based on research and describes the user’s goals, needs, behaviours, and challenges.
             </div>
 
             <h3>Information included in a persona</h3>
-            <table class="wikitable">
+            <div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Information</th>
@@ -160,20 +111,19 @@
                 <tr><td>Technology experience</td><td>Shows whether the user is novice, average, or expert.</td></tr>
                 <tr><td>Accessibility needs</td><td>Shows barriers related to vision, hearing, motor control, or cognition.</td></tr>
               </tbody>
-            </table>
+            </table></div>
 
             <div class="answer">
               <div class="answer-title">Exam answer</div>
               A persona is a fictional but realistic profile of a target user based on user research. A persona may include a name, age, background, goals, tasks, needs, frustrations, technology experience, and accessibility needs.
-            </div>
-          </section>
-
-          <section id="design">
-            <h2>Q2(c). Personas in design</h2>
-            <p class="hatnote">Main idea: personas help designers focus on real user needs instead of designing for themselves.</p>
+            </div></div>
+</section>
+<section class="study-markdown__section" id="design">
+  <header class="study-markdown__section-header"><span class="study-markdown__section-index">03</span><h2>Q2(c). Personas in design</h2></header>
+  <div class="study-markdown__section-body"><p class="hatnote">Main idea: personas help designers focus on real user needs instead of designing for themselves.</p>
 
             <h3>How personas are used in design</h3>
-            <table class="wikitable">
+            <div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Use</th>
@@ -187,10 +137,10 @@
                 <tr><td>Identify requirements</td><td>Personas help identify what the system must do for different user groups.</td></tr>
                 <tr><td>Support testing scenarios</td><td>Personas help create realistic tasks for usability testing.</td></tr>
               </tbody>
-            </table>
+            </table></div>
 
             <h3>Pros and cons of personas</h3>
-            <table class="wikitable">
+            <div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Pros</th>
@@ -219,17 +169,16 @@
                   <td>May be ignored if the team does not use them properly.</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
 
             <div class="answer">
               <div class="answer-title">Exam answer</div>
               Personas help design teams understand target users and make user-focused decisions. They can guide features, requirements, and usability testing scenarios. Their advantages include clearer user focus, better communication, and more realistic design decisions. Their disadvantages are that they can become inaccurate, outdated, oversimplified, or stereotyped if they are not based on real research.
-            </div>
-          </section>
-
-          <section id="empathy">
-            <h2>Q2(d). Empathy map</h2>
-            <p class="hatnote">Main idea: an empathy map organises user research into four areas to understand the user better.</p>
+            </div></div>
+</section>
+<section class="study-markdown__section" id="empathy">
+  <header class="study-markdown__section-header"><span class="study-markdown__section-index">04</span><h2>Q2(d). Empathy map</h2></header>
+  <div class="study-markdown__section-body"><p class="hatnote">Main idea: an empathy map organises user research into four areas to understand the user better.</p>
 
             <div class="definition">
               <strong>Definition:</strong> An empathy map is a user research tool that helps designers organise what users say, think, do, and feel. It helps translate research findings into design ideas.
@@ -259,7 +208,7 @@
             </div>
 
             <h3>How empathy maps help design</h3>
-            <table class="wikitable">
+            <div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Research finding</th>
@@ -272,17 +221,16 @@
                 <tr><td>User repeatedly makes the same mistake.</td><td>Add clearer instructions, feedback, or error prevention.</td></tr>
                 <tr><td>User feels anxious or unsure.</td><td>Use confirmation messages, progress indicators, and reassuring wording.</td></tr>
               </tbody>
-            </table>
+            </table></div>
 
             <div class="answer">
               <div class="answer-title">Exam answer</div>
               An empathy map has four quadrants: says, thinks, does, and feels. It helps designers organise user research by showing what users say, what they think, what actions they take, and how they feel. This can be used to translate research into design ideas, such as clearer navigation, simpler steps, better feedback, and improved error prevention.
-            </div>
-          </section>
-
-          <section id="summary">
-            <h2>Summary</h2>
-            <table class="wikitable">
+            </div></div>
+</section>
+<section class="study-markdown__section" id="summary">
+  <header class="study-markdown__section-header"><span class="study-markdown__section-index">05</span><h2>Summary</h2></header>
+  <div class="study-markdown__section-body"><div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Topic</th>
@@ -297,29 +245,11 @@
                 <tr><td>Cons of personas</td><td>Can be inaccurate, outdated, oversimplified, or stereotyped if not based on research.</td></tr>
                 <tr><td>Empathy map</td><td>Four quadrants: says, thinks, does, feels. Used to turn research into design improvements.</td></tr>
               </tbody>
-            </table>
-          </section>
+            </table></div></div>
+</section>
+  </article>
+</main>
 
-          <div class="reference-box">
-            This study article is limited to the listed Question 2 topics only.
-          </div>
-        </article>
-
-        <aside>
-          <div class="infobox">
-            <div class="infobox-title">HCI Question 2</div>
-            <table>
-              <tr><th>Module</th><td>Human Computer Interaction</td></tr>
-              <tr><th>Code</th><td>CMPU2008</td></tr>
-              <tr><th>Focus</th><td>User research and user representation</td></tr>
-              <tr><th>Topics</th><td>4</td></tr>
-              <tr><th>Best use</th><td>Definitions, examples, pros and cons</td></tr>
-            </table>
-          </div>
-        </aside>
-      </div>
-    </main>
-  </div>
-  <script src="/scripts/modules/hci-question.js"></script>
+<footer class="a-foot"><a href="/">Notes</a> &nbsp;·&nbsp; HCI</footer>
 </body>
 </html>

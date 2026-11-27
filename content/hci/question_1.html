@@ -1,99 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HCI Question 1 Study Notes</title>
-  <link rel="stylesheet" href="/styles/components/hci-question.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HCI Question 1 Study Notes · Notes</title>
+<meta name="description" content="From CMPU2008 Human Computer Interaction revision material.">
+<meta name="theme-color" content="#fbf8f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1b19" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles/article.css?v=20261127-1">
+<script type="module" src="/scripts/article.js?v=20261127-1"></script>
 </head>
 <body>
-  <header class="mobile-wiki-header" aria-label="Study notes site header">
-    <button class="mobile-menu-button" type="button" aria-label="Open notes menu" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-    <a class="mobile-wordmark" href="../../../" aria-label="Tutor notes home">
-      <span class="mobile-wordmark__main">HCI Notes</span>
-    </a>
-    <form class="mobile-search" role="search" action="../../../">
-      <span class="mobile-search__icon" aria-hidden="true"></span>
-      <input type="search" name="q" placeholder="Search notes" aria-label="Search notes" />
-    </form>
-    <button class="theme-toggle theme-toggle--mobile" type="button" aria-pressed="false">Dark mode</button>
-    <button class="mobile-search-button" type="button" aria-label="Search">
-      <span class="mobile-search__icon" aria-hidden="true"></span>
-    </button>
+<header class="a-top">
+  <a class="a-brand" href="/">Notes</a>
+  <span>HCI</span>
+</header>
+
+<main class="a-main" id="top">
+  <header>
+    <div class="a-kicker">HCI</div>
+    <h1>HCI Question 1 Study Notes</h1>
+    <p class="a-subtitle">From CMPU2008 Human Computer Interaction revision material.</p>
+    <div class="a-byline">7 sections &nbsp;·&nbsp; 5 min read</div>
   </header>
-  <div class="wiki-shell">
-    <aside class="sidebar">
-      <div class="logo">
-        <div class="logo-main">HCI</div>
-        <div class="logo-sub">study article</div>
-      </div>
 
-      <a class="back-button" href="../../../">Back to catalog</a>
+  <div class="a-toc"><b>Contents</b><nav aria-label="Contents">
+    <a class="study-outline__link" href="#disciplines"><span>01</span><span>Q1 (a) Disciplines associated with HCI</span></a>
+    <a class="study-outline__link" href="#senses"><span>02</span><span>Q1 (b) Human senses and input/output</span></a>
+    <a class="study-outline__link" href="#prototypes"><span>03</span><span>Q1 (c) Prototypes and types of prototypes</span></a>
+    <a class="study-outline__link" href="#hcd"><span>04</span><span>Q1 (d) Human Centred Design</span></a>
+    <a class="study-outline__link" href="#universal"><span>05</span><span>Q1 (e) Universal Design and Irish equality legislation</span></a>
+    <a class="study-outline__link" href="#usability"><span>06</span><span>Q1 (f) Usability</span></a>
+    <a class="study-outline__link" href="#summary"><span>07</span><span>Summary</span></a>
+  </nav></div>
 
-      <h3>Contents</h3>
-      <ul>
-        <li><a href="#disciplines">Disciplines</a></li>
-        <li><a href="#senses">Human senses and I/O</a></li>
-        <li><a href="#prototypes">Prototypes</a></li>
-        <li><a href="#hcd">Human Centred Design</a></li>
-        <li><a href="#universal">Universal Design</a></li>
-        <li><a href="#usability">Usability</a></li>
-        <li><a href="#summary">Summary</a></li>
-      </ul>
-
-      <h3>Exam use</h3>
-      <ul>
-        <li><a href="#summary">Quick revision</a></li>
-        <li><a href="#prototypes">Prototype types</a></li>
-        <li><a href="#universal">Irish legislation</a></li>
-      </ul>
-
-      <h3>HCI questions</h3>
-      <ul>
-        <li><a href="./">Question 1 notes</a></li>
-        <li><a href="../question-2/">Question 2 notes</a></li>
-        <li><a href="../question-3/">Question 3 notes</a></li>
-        <li><a href="../question-4/">Question 4 notes</a></li>
-      </ul>
-    </aside>
-
-    <main class="content" id="top">
-      <div class="top-tabs">
-        <div>
-          <a class="is-active" href="#top">Article</a>
-          <a href="#summary">Study notes</a>
-        </div>
-        <div>
-          <span>Read</span>
-          <button class="theme-toggle" type="button" id="themeToggle" aria-pressed="false">Dark mode</button>
-        </div>
-      </div>
-
-      <h1>HCI Question 1 Study Notes</h1>
-      <p class="site-note">From CMPU2008 Human Computer Interaction revision material.</p>
-      <details class="mobile-contents" id="contents" data-mobile-contents>
-        <summary>
-          <span class="mobile-contents__icon" aria-hidden="true"></span>
-          <span>Contents</span>
-        </summary>
-        <nav aria-label="Mobile contents"></nav>
-      </details>
-
-      <div class="article-layout">
-        <article>
-          <section id="disciplines">
-            <h2>Q1 (a) Disciplines associated with HCI</h2>
-            <p class="hatnote">Main idea: HCI is interdisciplinary.</p>
+  <article class="study-markdown">
+<section class="study-markdown__section" id="disciplines">
+  <header class="study-markdown__section-header"><span class="study-markdown__section-index">01</span><h2>Q1 (a) Disciplines associated with HCI</h2></header>
+  <div class="study-markdown__section-body"><p class="hatnote">Main idea: HCI is interdisciplinary.</p>
 
             <div class="definition">
               <strong>Definition:</strong> Human Computer Interaction is interdisciplinary because it combines knowledge from different fields to improve how people interact with computers and digital systems.
             </div>
 
-            <table class="wikitable">
+            <div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Discipline</th>
@@ -110,24 +67,23 @@
                 <tr><td>Anthropology</td><td>Studies human culture, habits, and behaviour in real-world contexts.</td></tr>
                 <tr><td>Linguistics</td><td>Supports clear communication, labels, commands, and language-based interaction.</td></tr>
               </tbody>
-            </table>
+            </table></div>
 
             <div class="answer">
               <div class="answer-title">Exam answer</div>
               HCI is interdisciplinary because it combines fields such as computer science, psychology, cognitive science, sociology, ergonomics, graphic design, anthropology, and linguistics. These fields help designers understand both the human user and the technical system.
-            </div>
-          </section>
-
-          <section id="senses">
-            <h2>Q1 (b) Human senses and input/output</h2>
-            <p class="hatnote">Main idea: users provide input to the system and receive output from it.</p>
+            </div></div>
+</section>
+<section class="study-markdown__section" id="senses">
+  <header class="study-markdown__section-header"><span class="study-markdown__section-index">02</span><h2>Q1 (b) Human senses and input/output</h2></header>
+  <div class="study-markdown__section-body"><p class="hatnote">Main idea: users provide input to the system and receive output from it.</p>
 
             <div class="definition">
               <strong>Definition:</strong> Users interact with computers by providing input to the system and receiving output from the system. Human senses help users receive and interpret information.
             </div>
 
             <h3>Input and output</h3>
-            <table class="wikitable">
+            <div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Type</th>
@@ -139,10 +95,10 @@
                 <tr><td>Input</td><td>Information sent from the user to the computer.</td><td>Keyboard, mouse, touchscreen, microphone, scanner.</td></tr>
                 <tr><td>Output</td><td>Information sent from the computer to the user.</td><td>Monitor, speakers, vibration, printer, notifications.</td></tr>
               </tbody>
-            </table>
+            </table></div>
 
             <h3>Human senses in HCI</h3>
-            <table class="wikitable">
+            <div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Sense</th>
@@ -156,17 +112,16 @@
                 <tr><td>Smell</td><td>Rarely used, but possible in specialist simulations or virtual reality systems.</td></tr>
                 <tr><td>Taste</td><td>Very rarely used in HCI. Mostly experimental or specialist research.</td></tr>
               </tbody>
-            </table>
+            </table></div>
 
             <div class="answer">
               <div class="answer-title">Exam answer</div>
               A user may use sight to read text or view icons on a screen, hearing to receive alerts or speech output, and touch to use a keyboard, mouse, or touchscreen. Input devices allow users to send information to the computer, while output devices return information from the computer to the user.
-            </div>
-          </section>
-
-          <section id="prototypes">
-            <h2>Q1 (c) Prototypes and types of prototypes</h2>
-            <p class="hatnote">Main idea: prototypes are early test versions of a system.</p>
+            </div></div>
+</section>
+<section class="study-markdown__section" id="prototypes">
+  <header class="study-markdown__section-header"><span class="study-markdown__section-index">03</span><h2>Q1 (c) Prototypes and types of prototypes</h2></header>
+  <div class="study-markdown__section-body"><p class="hatnote">Main idea: prototypes are early test versions of a system.</p>
 
             <div class="definition">
               <strong>Definition:</strong> A prototype is an early version or model of a system used to test design ideas, functionality, and user interaction before final development.
@@ -181,7 +136,7 @@
               <li>Improve the final system before full implementation.</li>
             </ul>
 
-            <table class="wikitable">
+            <div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Type</th>
@@ -214,23 +169,22 @@
                   <td>More expensive and time-consuming.</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
 
             <div class="answer">
               <div class="answer-title">Exam answer</div>
               A prototype is an early model of a system used to test and evaluate design ideas. Low-fidelity prototypes are simple sketches, medium-fidelity prototypes include more detail and some interaction, and high-fidelity prototypes closely resemble the final system.
-            </div>
-          </section>
-
-          <section id="hcd">
-            <h2>Q1 (d) Human Centred Design</h2>
-            <p class="hatnote">Main idea: design should focus on real users throughout the process.</p>
+            </div></div>
+</section>
+<section class="study-markdown__section" id="hcd">
+  <header class="study-markdown__section-header"><span class="study-markdown__section-index">04</span><h2>Q1 (d) Human Centred Design</h2></header>
+  <div class="study-markdown__section-body"><p class="hatnote">Main idea: design should focus on real users throughout the process.</p>
 
             <div class="definition">
               <strong>Definition:</strong> Human Centred Design is a design approach that focuses on users’ needs, abilities, limitations, and feedback throughout the design process.
             </div>
 
-            <table class="wikitable">
+            <div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Principle</th>
@@ -245,7 +199,7 @@
                 <tr><td>Usability focus</td><td>The system should be easy, effective, efficient, and satisfying to use.</td></tr>
                 <tr><td>Evaluation</td><td>The design should be tested to check whether it works for users.</td></tr>
               </tbody>
-            </table>
+            </table></div>
 
             <h3>Benefits</h3>
             <ul>
@@ -259,19 +213,18 @@
             <div class="answer">
               <div class="answer-title">Exam answer</div>
               Human Centred Design focuses on designing systems around users’ needs, abilities, and limitations. Key principles include user involvement, understanding user needs, iterative design, accessibility, usability, and evaluation.
-            </div>
-          </section>
-
-          <section id="universal">
-            <h2>Q1 (e) Universal Design and Irish equality legislation</h2>
-            <p class="hatnote">Main idea: design should support the widest possible range of users.</p>
+            </div></div>
+</section>
+<section class="study-markdown__section" id="universal">
+  <header class="study-markdown__section-header"><span class="study-markdown__section-index">05</span><h2>Q1 (e) Universal Design and Irish equality legislation</h2></header>
+  <div class="study-markdown__section-body"><p class="hatnote">Main idea: design should support the widest possible range of users.</p>
 
             <div class="definition">
               <strong>Definition:</strong> Universal Design means designing products, services, environments, and systems so they can be used by as many people as possible, regardless of age, size, ability, or disability.
             </div>
 
             <h3>Main factors influencing Universal Design</h3>
-            <table class="wikitable">
+            <div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Factor</th>
@@ -283,10 +236,10 @@
                 <tr><td>Usability</td><td>Systems should be easy to learn, efficient, understandable, and comfortable to use.</td></tr>
                 <tr><td>Inclusivity</td><td>Systems should consider users with different ages, abilities, backgrounds, and contexts.</td></tr>
               </tbody>
-            </table>
+            </table></div>
 
             <h3>Irish equality legislation</h3>
-            <table class="wikitable">
+            <div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Legislation / framework</th>
@@ -298,7 +251,7 @@
                 <tr><td>Disability Act 2005</td><td>Supports accessibility and participation for people with disabilities.</td></tr>
                 <tr><td>Public sector accessibility expectations</td><td>Encourage accessible public information, digital systems, and services.</td></tr>
               </tbody>
-            </table>
+            </table></div>
 
             <h3>Examples</h3>
             <ul>
@@ -312,18 +265,17 @@
             <div class="answer">
               <div class="answer-title">Exam answer</div>
               Universal Design is the design of products and systems that can be used by the widest possible range of people, regardless of age, ability, or disability. In Ireland, equality and disability legislation support accessible and inclusive services. The main factors influencing Universal Design are accessibility, usability, and inclusivity.
-            </div>
-          </section>
-
-          <section id="usability">
-            <h2>Q1 (f) Usability</h2>
-            <p class="hatnote">Main idea: usability measures how easy and successful a system is to use.</p>
+            </div></div>
+</section>
+<section class="study-markdown__section" id="usability">
+  <header class="study-markdown__section-header"><span class="study-markdown__section-index">06</span><h2>Q1 (f) Usability</h2></header>
+  <div class="study-markdown__section-body"><p class="hatnote">Main idea: usability measures how easy and successful a system is to use.</p>
 
             <div class="definition">
               <strong>Definition:</strong> Usability refers to how easy, effective, efficient, and satisfying a system is to use.
             </div>
 
-            <table class="wikitable">
+            <div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Aspect</th>
@@ -338,10 +290,10 @@
                 <tr><td>Error prevention and recovery</td><td>The system prevents mistakes and helps users recover from errors.</td></tr>
                 <tr><td>Satisfaction</td><td>Users find the system pleasant and comfortable to use.</td></tr>
               </tbody>
-            </table>
+            </table></div>
 
             <h3>Examples</h3>
-            <table class="wikitable">
+            <div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Good usability</th>
@@ -354,17 +306,16 @@
                   <td>Confusing menus, unclear icons, small text, hidden actions, poor feedback.</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
 
             <div class="answer">
               <div class="answer-title">Exam answer</div>
               Usability is the measure of how easy and effective a system is to use. A usable system should be learnable, efficient, effective, memorable, tolerant of errors, and satisfying for the user.
-            </div>
-          </section>
-
-          <section id="summary">
-            <h2>Summary</h2>
-            <table class="wikitable">
+            </div></div>
+</section>
+<section class="study-markdown__section" id="summary">
+  <header class="study-markdown__section-header"><span class="study-markdown__section-index">07</span><h2>Summary</h2></header>
+  <div class="study-markdown__section-body"><div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Topic</th>
@@ -379,29 +330,11 @@
                 <tr><td>Universal Design</td><td>Design for the widest possible range of users. Accessibility, usability, and inclusivity.</td></tr>
                 <tr><td>Usability</td><td>Easy, effective, efficient, memorable, low-error, and satisfying use.</td></tr>
               </tbody>
-            </table>
-          </section>
+            </table></div></div>
+</section>
+  </article>
+</main>
 
-          <div class="reference-box">
-            This study article is limited to the listed Question 1 topics only.
-          </div>
-        </article>
-
-        <aside>
-          <div class="infobox">
-            <div class="infobox-title">HCI Question 1</div>
-            <table>
-              <tr><th>Module</th><td>Human Computer Interaction</td></tr>
-              <tr><th>Code</th><td>CMPU2008</td></tr>
-              <tr><th>Focus</th><td>Compulsory short-answer theory</td></tr>
-              <tr><th>Topics</th><td>6</td></tr>
-              <tr><th>Best use</th><td>Definitions, lists, short examples</td></tr>
-            </table>
-          </div>
-        </aside>
-      </div>
-    </main>
-  </div>
-  <script src="/scripts/modules/hci-question.js"></script>
+<footer class="a-foot"><a href="/">Notes</a> &nbsp;·&nbsp; HCI</footer>
 </body>
 </html>

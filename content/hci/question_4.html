@@ -1,102 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HCI Question 4 Study Notes</title>
-  <link rel="stylesheet" href="/styles/components/hci-question.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HCI Question 4 Study Notes · Notes</title>
+<meta name="description" content="From CMPU2008 Human Computer Interaction revision material.">
+<meta name="theme-color" content="#fbf8f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1b19" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles/article.css?v=20261127-1">
+<script type="module" src="/scripts/article.js?v=20261127-1"></script>
 </head>
 <body>
-  <header class="mobile-wiki-header" aria-label="Study notes site header">
-    <button class="mobile-menu-button" type="button" aria-label="Open notes menu" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-    <a class="mobile-wordmark" href="../../../" aria-label="Tutor notes home">
-      <span class="mobile-wordmark__main">HCI Notes</span>
-    </a>
-    <form class="mobile-search" role="search" action="../../../">
-      <span class="mobile-search__icon" aria-hidden="true"></span>
-      <input type="search" name="q" placeholder="Search notes" aria-label="Search notes" />
-    </form>
-    <button class="theme-toggle theme-toggle--mobile" type="button" aria-pressed="false">Dark mode</button>
-    <button class="mobile-search-button" type="button" aria-label="Search">
-      <span class="mobile-search__icon" aria-hidden="true"></span>
-    </button>
+<header class="a-top">
+  <a class="a-brand" href="/">Notes</a>
+  <span>HCI</span>
+</header>
+
+<main class="a-main" id="top">
+  <header>
+    <div class="a-kicker">HCI</div>
+    <h1>HCI Question 4 Study Notes</h1>
+    <p class="a-subtitle">From CMPU2008 Human Computer Interaction revision material.</p>
+    <div class="a-byline">5 sections &nbsp;·&nbsp; 5 min read</div>
   </header>
-  <div class="wiki-shell">
-    <aside class="sidebar">
-      <div class="logo">
-        <div class="logo-main">HCI</div>
-        <div class="logo-sub">Q4 study article</div>
-      </div>
 
-      <a class="back-button" href="../../../">Back to catalog</a>
+  <div class="a-toc"><b>Contents</b><nav aria-label="Contents">
+    <a class="study-outline__link" href="#affordance"><span>01</span><span>Q4(a) Affordance</span></a>
+    <a class="study-outline__link" href="#mental-models"><span>02</span><span>Q4(b) Mental models</span></a>
+    <a class="study-outline__link" href="#gestalt"><span>03</span><span>Q4(c) Gestalt Laws with examples</span></a>
+    <a class="study-outline__link" href="#heuristics"><span>04</span><span>Q4(d) Nielsen&#x27;s 10 heuristics with examples</span></a>
+    <a class="study-outline__link" href="#summary"><span>05</span><span>Summary</span></a>
+  </nav></div>
 
-      <h3>Contents</h3>
-      <ul>
-        <li><a href="#affordance">Affordance</a></li>
-        <li><a href="#mental-models">Mental models</a></li>
-        <li><a href="#gestalt">Gestalt Laws</a></li>
-        <li><a href="#heuristics">Nielsen's heuristics</a></li>
-        <li><a href="#summary">Summary</a></li>
-      </ul>
-
-      <h3>Exam use</h3>
-      <ul>
-        <li><a href="#affordance">5 marks</a></li>
-        <li><a href="#mental-models">7 to 10 marks</a></li>
-        <li><a href="#gestalt">10 marks</a></li>
-        <li><a href="#heuristics">Examples</a></li>
-      </ul>
-
-      <h3>HCI questions</h3>
-      <ul>
-        <li><a href="../question-1/">Question 1 notes</a></li>
-        <li><a href="../question-2/">Question 2 notes</a></li>
-        <li><a href="../question-3/">Question 3 notes</a></li>
-        <li><a href="./">Question 4 notes</a></li>
-      </ul>
-    </aside>
-
-    <main class="content" id="top">
-      <div class="top-tabs">
-        <div>
-          <a class="is-active" href="#top">Article</a>
-          <a href="#summary">Study notes</a>
-        </div>
-        <div>
-          <span>Read</span>
-          <button class="theme-toggle" type="button" id="themeToggle" aria-pressed="false">Dark mode</button>
-        </div>
-      </div>
-
-      <h1>HCI Question 4 Study Notes</h1>
-      <p class="site-note">From CMPU2008 Human Computer Interaction revision material.</p>
-      <details class="mobile-contents" id="contents" data-mobile-contents>
-        <summary>
-          <span class="mobile-contents__icon" aria-hidden="true"></span>
-          <span>Contents</span>
-        </summary>
-        <nav aria-label="Mobile contents"></nav>
-      </details>
-
-      <div class="article-layout">
-        <article>
-          <p>
-            This page covers only the expected Question 4 topics: affordance, mental models, Gestalt Laws, and Nielsen's 10 usability heuristics.
-          </p>
-
-          <section id="affordance">
-            <h2>Q4(a) Affordance</h2>
-            <p class="hatnote">Main idea: affordance suggests how an object or interface element can be used.</p>
+  <article class="study-markdown">
+<section class="study-markdown__section" id="affordance">
+  <header class="study-markdown__section-header"><span class="study-markdown__section-index">01</span><h2>Q4(a) Affordance</h2></header>
+  <div class="study-markdown__section-body"><p class="hatnote">Main idea: affordance suggests how an object or interface element can be used.</p>
 
             <div class="definition">
               <strong>Definition:</strong> An affordance is a property of an object or interface element that suggests how it can be used. In HCI, affordances help users understand possible actions without needing detailed instructions.
             </div>
 
-            <table class="wikitable">
+            <div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Example</th>
@@ -111,10 +63,10 @@
                 <tr><td>Slider</td><td>Movable handle suggests adjustment.</td><td>User expects to drag it to change a value.</td></tr>
                 <tr><td>Trash icon</td><td>Suggests deleting or removing something.</td><td>User expects it to remove an item.</td></tr>
               </tbody>
-            </table>
+            </table></div>
 
             <h3>Good and poor affordance</h3>
-            <table class="wikitable">
+            <div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Type</th>
@@ -126,23 +78,22 @@
                 <tr><td>Good affordance</td><td>The user can easily understand what action is possible.</td><td>A raised button labelled Submit.</td></tr>
                 <tr><td>Poor affordance</td><td>The user cannot tell what is clickable, draggable, or usable.</td><td>Plain text used as a button with no visual clue.</td></tr>
               </tbody>
-            </table>
+            </table></div>
 
             <div class="answer">
               <div class="answer-title">Exam answer</div>
               An affordance is a feature of an object or interface that suggests how it should be used. For example, a button affords clicking, a scrollbar affords scrolling, and a text box affords typing. Good affordances make interfaces easier to understand because users can see what actions are possible.
-            </div>
-          </section>
-
-          <section id="mental-models">
-            <h2>Q4(b) Mental models</h2>
-            <p class="hatnote">Main idea: users carry expectations about how systems work.</p>
+            </div></div>
+</section>
+<section class="study-markdown__section" id="mental-models">
+  <header class="study-markdown__section-header"><span class="study-markdown__section-index">02</span><h2>Q4(b) Mental models</h2></header>
+  <div class="study-markdown__section-body"><p class="hatnote">Main idea: users carry expectations about how systems work.</p>
 
             <div class="definition">
               <strong>Definition:</strong> A mental model is a user's internal understanding or expectation of how a system works. Users rely on mental models to predict what will happen when they interact with an interface.
             </div>
 
-            <table class="wikitable">
+            <div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Example</th>
@@ -156,7 +107,7 @@
                 <tr><td>Back button</td><td>Returns to the previous screen.</td><td>Back navigation should behave consistently.</td></tr>
                 <tr><td>Magnifying glass</td><td>Search function.</td><td>Use common icons for common actions.</td></tr>
               </tbody>
-            </table>
+            </table></div>
 
             <h3>Why mental models matter</h3>
             <ul>
@@ -168,7 +119,7 @@
             </ul>
 
             <h3>Erroneous mental model examples</h3>
-            <table class="wikitable">
+            <div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Erroneous mental model</th>
@@ -182,23 +133,22 @@
                 <tr><td>User thinks pressing Back cancels a payment.</td><td>User may accidentally leave a process or duplicate actions.</td><td>Show confirmation and transaction status clearly.</td></tr>
                 <tr><td>User thinks saving is automatic when it is manual.</td><td>Work may be lost.</td><td>Use autosave indicators or visible save controls.</td></tr>
               </tbody>
-            </table>
+            </table></div>
 
             <div class="answer">
               <div class="answer-title">Exam answer</div>
               A mental model is a user's understanding of how a system works. Mental models are important because users rely on them to predict what actions will do. For example, users expect a shopping cart icon to store items before checkout and a back button to return to the previous page. If the interface does not match the user's mental model, errors and confusion can occur.
-            </div>
-          </section>
-
-          <section id="gestalt">
-            <h2>Q4(c) Gestalt Laws with examples</h2>
-            <p class="hatnote">Main idea: Gestalt Laws explain how people visually group and organise information.</p>
+            </div></div>
+</section>
+<section class="study-markdown__section" id="gestalt">
+  <header class="study-markdown__section-header"><span class="study-markdown__section-index">03</span><h2>Q4(c) Gestalt Laws with examples</h2></header>
+  <div class="study-markdown__section-body"><p class="hatnote">Main idea: Gestalt Laws explain how people visually group and organise information.</p>
 
             <div class="definition">
               <strong>Definition:</strong> Gestalt Laws are principles of visual perception that describe how users naturally organise visual elements into patterns, groups, and meaningful structures.
             </div>
 
-            <table class="wikitable">
+            <div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Gestalt Law</th>
@@ -233,7 +183,7 @@
                   <td>Use contrast so a popup, button, or warning message stands out from the page.</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
 
             <h3>How Gestalt Laws help interface design</h3>
             <ul>
@@ -247,18 +197,17 @@
             <div class="answer">
               <div class="answer-title">Exam answer</div>
               Gestalt Laws explain how users organise visual information. Proximity means items close together are seen as related. Similarity means items that look alike are grouped together. Continuity means users follow smooth visual paths. Closure means users complete incomplete shapes mentally. Figure-ground means users separate the main object from the background. These laws help designers create clearer layouts and better visual grouping.
-            </div>
-          </section>
-
-          <section id="heuristics">
-            <h2>Q4(d) Nielsen's 10 heuristics with examples</h2>
-            <p class="hatnote">Main idea: Nielsen's heuristics are usability principles used to evaluate interface design.</p>
+            </div></div>
+</section>
+<section class="study-markdown__section" id="heuristics">
+  <header class="study-markdown__section-header"><span class="study-markdown__section-index">04</span><h2>Q4(d) Nielsen&#x27;s 10 heuristics with examples</h2></header>
+  <div class="study-markdown__section-body"><p class="hatnote">Main idea: Nielsen's heuristics are usability principles used to evaluate interface design.</p>
 
             <div class="definition">
               <strong>Definition:</strong> Nielsen's 10 heuristics are general usability guidelines used to identify problems in user interface design.
             </div>
 
-            <table class="wikitable">
+            <div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Heuristic</th>
@@ -318,7 +267,7 @@
                   <td>Include FAQs, tooltips, onboarding screens, or searchable help pages.</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
 
             <h3>Using heuristics in an evaluation</h3>
             <ol>
@@ -332,12 +281,11 @@
             <div class="answer">
               <div class="answer-title">Exam answer</div>
               Nielsen's heuristics are usability principles used to evaluate interfaces. Examples include visibility of system status, such as showing a progress bar; consistency and standards, such as using the same button style throughout; error prevention, such as disabling submit until required fields are complete; and help users recover from errors, such as giving clear error messages that explain how to fix the problem.
-            </div>
-          </section>
-
-          <section id="summary">
-            <h2>Summary</h2>
-            <table class="wikitable">
+            </div></div>
+</section>
+<section class="study-markdown__section" id="summary">
+  <header class="study-markdown__section-header"><span class="study-markdown__section-index">05</span><h2>Summary</h2></header>
+  <div class="study-markdown__section-body"><div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Topic</th>
@@ -352,29 +300,11 @@
                 <tr><td>Nielsen's heuristics</td><td>10 usability principles for evaluating interfaces and identifying usability problems.</td></tr>
                 <tr><td>Heuristic evaluation</td><td>Inspect the interface, identify problems, link them to heuristics, rate severity, and suggest improvements.</td></tr>
               </tbody>
-            </table>
-          </section>
+            </table></div></div>
+</section>
+  </article>
+</main>
 
-          <div class="reference-box">
-            This study article is limited to the listed Question 4 topics only.
-          </div>
-        </article>
-
-        <aside>
-          <div class="infobox">
-            <div class="infobox-title">HCI Question 4</div>
-            <table>
-              <tr><th>Module</th><td>Human Computer Interaction</td></tr>
-              <tr><th>Code</th><td>CMPU2008</td></tr>
-              <tr><th>Focus</th><td>Interface design principles</td></tr>
-              <tr><th>Topics</th><td>4</td></tr>
-              <tr><th>Best use</th><td>Definitions, examples, evaluations</td></tr>
-            </table>
-          </div>
-        </aside>
-      </div>
-    </main>
-  </div>
-  <script src="/scripts/modules/hci-question.js"></script>
+<footer class="a-foot"><a href="/">Notes</a> &nbsp;·&nbsp; HCI</footer>
 </body>
 </html>

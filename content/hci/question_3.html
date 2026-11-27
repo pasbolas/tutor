@@ -1,102 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HCI Question 3 Study Notes</title>
-  <link rel="stylesheet" href="/styles/components/hci-question.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HCI Question 3 Study Notes · Notes</title>
+<meta name="description" content="From CMPU2008 Human Computer Interaction revision material.">
+<meta name="theme-color" content="#fbf8f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1b19" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles/article.css?v=20261127-1">
+<script type="module" src="/scripts/article.js?v=20261127-1"></script>
 </head>
 <body>
-  <header class="mobile-wiki-header" aria-label="Study notes site header">
-    <button class="mobile-menu-button" type="button" aria-label="Open notes menu" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-    <a class="mobile-wordmark" href="../../../" aria-label="Tutor notes home">
-      <span class="mobile-wordmark__main">HCI Notes</span>
-    </a>
-    <form class="mobile-search" role="search" action="../../../">
-      <span class="mobile-search__icon" aria-hidden="true"></span>
-      <input type="search" name="q" placeholder="Search notes" aria-label="Search notes" />
-    </form>
-    <button class="theme-toggle theme-toggle--mobile" type="button" aria-pressed="false">Dark mode</button>
-    <button class="mobile-search-button" type="button" aria-label="Search">
-      <span class="mobile-search__icon" aria-hidden="true"></span>
-    </button>
+<header class="a-top">
+  <a class="a-brand" href="/">Notes</a>
+  <span>HCI</span>
+</header>
+
+<main class="a-main" id="top">
+  <header>
+    <div class="a-kicker">HCI</div>
+    <h1>HCI Question 3 Study Notes</h1>
+    <p class="a-subtitle">From CMPU2008 Human Computer Interaction revision material.</p>
+    <div class="a-byline">5 sections &nbsp;·&nbsp; 5 min read</div>
   </header>
-  <div class="wiki-shell">
-    <aside class="sidebar">
-      <div class="logo">
-        <div class="logo-main">HCI</div>
-        <div class="logo-sub">Q3 study article</div>
-      </div>
 
-      <a class="back-button" href="../../../">Back to catalog</a>
+  <div class="a-toc"><b>Contents</b><nav aria-label="Contents">
+    <a class="study-outline__link" href="#digital-accessibility"><span>01</span><span>Q3(a) Digital accessibility</span></a>
+    <a class="study-outline__link" href="#participatory-design"><span>02</span><span>Q3(b) Participatory Design</span></a>
+    <a class="study-outline__link" href="#think-aloud"><span>03</span><span>Q3(c) Think Aloud evaluation</span></a>
+    <a class="study-outline__link" href="#user-research"><span>04</span><span>Q3(d) Types of user research for a mobile app</span></a>
+    <a class="study-outline__link" href="#summary"><span>05</span><span>Summary</span></a>
+  </nav></div>
 
-      <h3>Contents</h3>
-      <ul>
-        <li><a href="#digital-accessibility">Digital accessibility</a></li>
-        <li><a href="#participatory-design">Participatory Design</a></li>
-        <li><a href="#think-aloud">Think Aloud evaluation</a></li>
-        <li><a href="#user-research">User research methods</a></li>
-        <li><a href="#summary">Summary</a></li>
-      </ul>
-
-      <h3>Exam use</h3>
-      <ul>
-        <li><a href="#digital-accessibility">5 marks</a></li>
-        <li><a href="#participatory-design">8 marks</a></li>
-        <li><a href="#think-aloud">8 marks</a></li>
-        <li><a href="#user-research">9 marks</a></li>
-      </ul>
-
-      <h3>HCI questions</h3>
-      <ul>
-        <li><a href="../question-1/">Question 1 notes</a></li>
-        <li><a href="../question-2/">Question 2 notes</a></li>
-        <li><a href="./">Question 3 notes</a></li>
-        <li><a href="../question-4/">Question 4 notes</a></li>
-      </ul>
-    </aside>
-
-    <main class="content" id="top">
-      <div class="top-tabs">
-        <div>
-          <a class="is-active" href="#top">Article</a>
-          <a href="#summary">Study notes</a>
-        </div>
-        <div>
-          <span>Read</span>
-          <button class="theme-toggle" type="button" id="themeToggle" aria-pressed="false">Dark mode</button>
-        </div>
-      </div>
-
-      <h1>HCI Question 3 Study Notes</h1>
-      <p class="site-note">From CMPU2008 Human Computer Interaction revision material.</p>
-      <details class="mobile-contents" id="contents" data-mobile-contents>
-        <summary>
-          <span class="mobile-contents__icon" aria-hidden="true"></span>
-          <span>Contents</span>
-        </summary>
-        <nav aria-label="Mobile contents"></nav>
-      </details>
-
-      <div class="article-layout">
-        <article>
-          <p>
-            This page covers only the expected Question 3 topics: digital accessibility, participatory design, Think Aloud evaluation, and user research methods for evaluating a mobile app.
-          </p>
-
-          <section id="digital-accessibility">
-            <h2>Q3(a) Digital accessibility</h2>
-            <p class="hatnote">Main idea: digital systems should be usable by people with different abilities and assistive needs.</p>
+  <article class="study-markdown">
+<section class="study-markdown__section" id="digital-accessibility">
+  <header class="study-markdown__section-header"><span class="study-markdown__section-index">01</span><h2>Q3(a) Digital accessibility</h2></header>
+  <div class="study-markdown__section-body"><p class="hatnote">Main idea: digital systems should be usable by people with different abilities and assistive needs.</p>
 
             <div class="definition">
               <strong>Definition:</strong> Digital accessibility means designing digital products, websites, apps, and systems so that people with disabilities can perceive, understand, navigate, and interact with them.
             </div>
 
-            <table class="wikitable">
+            <div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Accessibility need</th>
@@ -126,7 +78,7 @@
                   <td>Use plain language, consistent layouts, clear labels, and step-by-step guidance.</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
 
             <h3>Key accessibility principles</h3>
             <ul>
@@ -139,18 +91,17 @@
             <div class="answer">
               <div class="answer-title">Exam answer</div>
               Digital accessibility means designing digital systems so that people with disabilities can access, understand, and use them. This includes supporting users with visual, hearing, motor, and cognitive impairments through features such as alt text, captions, keyboard access, readable layouts, clear labels, and compatibility with assistive technologies.
-            </div>
-          </section>
-
-          <section id="participatory-design">
-            <h2>Q3(b) Participatory Design</h2>
-            <p class="hatnote">Main idea: users are directly involved in the design process.</p>
+            </div></div>
+</section>
+<section class="study-markdown__section" id="participatory-design">
+  <header class="study-markdown__section-header"><span class="study-markdown__section-index">02</span><h2>Q3(b) Participatory Design</h2></header>
+  <div class="study-markdown__section-body"><p class="hatnote">Main idea: users are directly involved in the design process.</p>
 
             <div class="definition">
               <strong>Definition:</strong> Participatory Design is a design approach where users and stakeholders actively take part in the design process, rather than only being studied or tested at the end.
             </div>
 
-            <table class="wikitable">
+            <div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Feature</th>
@@ -163,10 +114,10 @@
                 <tr><td>Real user experience</td><td>The design is informed by people who actually use or need the system.</td></tr>
                 <tr><td>Iterative improvement</td><td>Users give feedback during repeated design and testing stages.</td></tr>
               </tbody>
-            </table>
+            </table></div>
 
             <h3>How it improves digital accessibility</h3>
-            <table class="wikitable">
+            <div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Benefit</th>
@@ -180,17 +131,16 @@
                 <tr><td>Reduces assumptions</td><td>Designers avoid guessing what users need.</td></tr>
                 <tr><td>Improves inclusion</td><td>The final design better reflects diverse user needs.</td></tr>
               </tbody>
-            </table>
+            </table></div>
 
             <div class="answer">
               <div class="answer-title">Exam answer</div>
               Participatory Design involves users directly in the design process. It can improve digital accessibility because users with disabilities can identify real barriers, explain their needs, test designs with assistive technologies, and give feedback throughout development. This helps designers create systems that are more inclusive and usable.
-            </div>
-          </section>
-
-          <section id="think-aloud">
-            <h2>Q3(c) Think Aloud evaluation</h2>
-            <p class="hatnote">Main idea: users say what they are thinking while completing tasks.</p>
+            </div></div>
+</section>
+<section class="study-markdown__section" id="think-aloud">
+  <header class="study-markdown__section-header"><span class="study-markdown__section-index">03</span><h2>Q3(c) Think Aloud evaluation</h2></header>
+  <div class="study-markdown__section-body"><p class="hatnote">Main idea: users say what they are thinking while completing tasks.</p>
 
             <div class="definition">
               <strong>Definition:</strong> Think Aloud is a usability testing method where participants complete tasks while verbalising their thoughts, expectations, confusion, and decisions.
@@ -205,7 +155,7 @@
               <li>Use the findings to improve the interface.</li>
             </ol>
 
-            <table class="wikitable">
+            <div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>What it reveals</th>
@@ -218,10 +168,10 @@
                 <tr><td>Navigation issues</td><td>Where the user cannot find the next step.</td></tr>
                 <tr><td>Error causes</td><td>Why the user makes mistakes.</td></tr>
               </tbody>
-            </table>
+            </table></div>
 
             <h3>Challenge for screen reader users</h3>
-            <table class="wikitable">
+            <div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Issue</th>
@@ -234,17 +184,16 @@
                 <tr><td>Interruptions</td><td>Speaking aloud may interrupt concentration or screen reader flow.</td></tr>
                 <tr><td>Timing issues</td><td>It may slow down the task and affect natural behaviour.</td></tr>
               </tbody>
-            </table>
+            </table></div>
 
             <div class="answer">
               <div class="answer-title">Exam answer</div>
               Think Aloud is a usability testing method where users complete tasks while saying what they are thinking. It helps reveal confusion, expectations, navigation problems, and causes of errors. It can be challenging for screen reader users because they must listen to the screen reader while also speaking aloud, which increases cognitive load and may interrupt their normal interaction flow.
-            </div>
-          </section>
-
-          <section id="user-research">
-            <h2>Q3(d) Types of user research for a mobile app</h2>
-            <p class="hatnote">Main idea: use practical methods to identify barriers and challenges users face when using the mobile app.</p>
+            </div></div>
+</section>
+<section class="study-markdown__section" id="user-research">
+  <header class="study-markdown__section-header"><span class="study-markdown__section-index">04</span><h2>Q3(d) Types of user research for a mobile app</h2></header>
+  <div class="study-markdown__section-body"><p class="hatnote">Main idea: use practical methods to identify barriers and challenges users face when using the mobile app.</p>
 
             <div class="definition">
               <strong>Scenario focus:</strong> A mobile app is being evaluated with older users to identify barriers or challenges. The study has one month and a limited travel budget.
@@ -286,7 +235,7 @@
             </div>
 
             <h3>Good study plan for the exam scenario</h3>
-            <table class="wikitable">
+            <div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Step</th>
@@ -301,17 +250,16 @@
                 <tr><td>5</td><td>Follow up with short interviews or questionnaires.</td></tr>
                 <tr><td>6</td><td>Analyse common barriers and suggest design improvements.</td></tr>
               </tbody>
-            </table>
+            </table></div>
 
             <div class="answer">
               <div class="answer-title">Exam answer</div>
               I would use usability testing and interviews. In usability testing, older users would complete realistic mobile app tasks while I observe task success, errors, confusion, and comments. This method is suitable because it shows the actual barriers users face. I would record data using notes, a task checklist, and screen or audio recording with consent. I would also use interviews to ask users about their experience, difficulties, and expectations. This provides qualitative data explaining why problems occurred. Ethical measures include informed consent, anonymity, secure data storage, and allowing participants to withdraw.
-            </div>
-          </section>
-
-          <section id="summary">
-            <h2>Summary</h2>
-            <table class="wikitable">
+            </div></div>
+</section>
+<section class="study-markdown__section" id="summary">
+  <header class="study-markdown__section-header"><span class="study-markdown__section-index">05</span><h2>Summary</h2></header>
+  <div class="study-markdown__section-body"><div class="study-table-wrap"><table class="study-table">
               <thead>
                 <tr>
                   <th>Topic</th>
@@ -326,29 +274,11 @@
                 <tr><td>User research methods</td><td>Use usability testing, interviews, and questionnaires to evaluate mobile app barriers.</td></tr>
                 <tr><td>Ethics</td><td>Use consent, anonymity, privacy, secure storage, and the right to withdraw.</td></tr>
               </tbody>
-            </table>
-          </section>
+            </table></div></div>
+</section>
+  </article>
+</main>
 
-          <div class="reference-box">
-            This study article is limited to the listed Question 3 topics only.
-          </div>
-        </article>
-
-        <aside>
-          <div class="infobox">
-            <div class="infobox-title">HCI Question 3</div>
-            <table>
-              <tr><th>Module</th><td>Human Computer Interaction</td></tr>
-              <tr><th>Code</th><td>CMPU2008</td></tr>
-              <tr><th>Focus</th><td>Accessibility and user research</td></tr>
-              <tr><th>Topics</th><td>4</td></tr>
-              <tr><th>Best use</th><td>Definitions, methods, examples, ethics</td></tr>
-            </table>
-          </div>
-        </aside>
-      </div>
-    </main>
-  </div>
-  <script src="/scripts/modules/hci-question.js"></script>
+<footer class="a-foot"><a href="/">Notes</a> &nbsp;·&nbsp; HCI</footer>
 </body>
 </html>
