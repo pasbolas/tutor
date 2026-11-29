@@ -45,7 +45,7 @@
     var btn = document.createElement('button');
     btn.className = 'db-totop';
     btn.setAttribute('aria-label', 'Back to top');
-    btn.textContent = 'Top ↑';
+    btn.innerHTML = 'Top<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3.5M3.5 7.5L8 3l4.5 4.5"/></svg>';
     document.body.appendChild(btn);
     window.addEventListener('scroll', function(){ btn.classList.toggle('show', document.documentElement.scrollTop > 600); }, {passive:true});
     btn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });

@@ -1,27 +1,27 @@
 /* Minimal article look for revision.html (loaded after its own <style>). Same tokens as the rest of the site. */
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root{
-  --bg:#fbf8f0; --ink:#26231e; --head:#26231e; --muted:#615a50; --line:#e8e2d4; --soft:#f3eee2; --hl:#f3e3b5; --rule2:#cfc6b4; --edge:#e8e2d4;
-  --a-accent:#26231e; --a-accent-soft:#f3eee2; --a-tint:transparent;
+  --bg:#fbf8f0; --ink:#1c1915; --head:#1c1915; --muted:#4f483f; --line:#cdc2ab; --soft:#f3eee2; --hl:#f3e3b5; --rule2:#8c806a; --edge:#cdc2ab;
+  --a-accent:#1c1915; --a-accent-soft:#f3eee2; --a-tint:transparent;
   --b-accent:#8a5a2b; --b-accent-soft:#f3eee2; --b-tint:transparent;
-  --c-accent:#26231e; --c-accent-soft:#f3eee2; --c-tint:transparent;
-  --d-accent:#26231e; --d-accent-soft:#f3eee2; --d-tint:transparent;
-  --green-accent:#26231e; --green-soft:#f3eee2; --green-tint:transparent;
-  --code-bg:#f3eee2; --code-border:transparent; --key-color:#9b4d2e;
+  --c-accent:#1c1915; --c-accent-soft:#f3eee2; --c-tint:transparent;
+  --d-accent:#1c1915; --d-accent-soft:#f3eee2; --d-tint:transparent;
+  --green-accent:#1c1915; --green-soft:#f3eee2; --green-tint:transparent;
+  --code-bg:#f0eadc; --code-border:transparent; --key-color:#9b4d2e;
   --serif:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;
-  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,"Segoe UI",Helvetica,Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){ --bg:#1c1b19; --ink:#e2ddd3; --head:#f4efe5; --muted:#b8b2a7; --line:#33312d; --soft:#252420; --hl:#56432a; --rule2:#4a463f; --edge:#2e2b27;
-    --a-accent:#e2ddd3; --a-accent-soft:#252420; --b-accent:#d9a86f; --b-accent-soft:#252420; --c-accent:#e2ddd3; --c-accent-soft:#252420; --d-accent:#e2ddd3; --d-accent-soft:#252420; --green-accent:#e2ddd3; --green-soft:#252420;
-    --code-bg:#242320; --key-color:#e0957a; color-scheme:dark; }
+  :root:not([data-theme="light"]){ --bg:#1c1b19; --ink:#eeeae2; --head:#faf6ee; --muted:#cdc7bc; --line:#4f4a43; --soft:#252420; --hl:#56432a; --rule2:#8a8276; --edge:#423e38;
+    --a-accent:#eeeae2; --a-accent-soft:#252420; --b-accent:#d9a86f; --b-accent-soft:#252420; --c-accent:#eeeae2; --c-accent-soft:#252420; --d-accent:#eeeae2; --d-accent-soft:#252420; --green-accent:#eeeae2; --green-soft:#252420;
+    --code-bg:#252321; --key-color:#e0957a; color-scheme:dark; }
 }
-:root[data-theme="dark"]{ --bg:#1c1b19; --ink:#e2ddd3; --head:#f4efe5; --muted:#b8b2a7; --line:#33312d; --soft:#252420; --hl:#56432a; --rule2:#4a463f; --edge:#2e2b27;
-  --a-accent:#e2ddd3; --a-accent-soft:#252420; --b-accent:#d9a86f; --b-accent-soft:#252420; --c-accent:#e2ddd3; --c-accent-soft:#252420; --d-accent:#e2ddd3; --d-accent-soft:#252420; --green-accent:#e2ddd3; --green-soft:#252420;
-  --code-bg:#242320; --key-color:#e0957a; color-scheme:dark; }
+:root[data-theme="dark"]{ --bg:#1c1b19; --ink:#eeeae2; --head:#faf6ee; --muted:#cdc7bc; --line:#4f4a43; --soft:#252420; --hl:#56432a; --rule2:#8a8276; --edge:#423e38;
+  --a-accent:#eeeae2; --a-accent-soft:#252420; --b-accent:#d9a86f; --b-accent-soft:#252420; --c-accent:#eeeae2; --c-accent-soft:#252420; --d-accent:#eeeae2; --d-accent-soft:#252420; --green-accent:#eeeae2; --green-soft:#252420;
+  --code-bg:#252321; --key-color:#e0957a; color-scheme:dark; }
 
 *{box-shadow:none !important;text-shadow:none !important}
 html,body{background:var(--bg) !important;color:var(--ink) !important}

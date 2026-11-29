@@ -47,7 +47,7 @@ function initToTop() {
   const btn = document.createElement("button");
   btn.className = "a-totop";
   btn.setAttribute("aria-label", "Back to top");
-  btn.textContent = "Top ↑";
+  btn.innerHTML = `Top<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3.5M3.5 7.5L8 3l4.5 4.5"/></svg>`;
   document.body.append(btn);
   addEventListener("scroll", () => btn.classList.toggle("show", document.documentElement.scrollTop > 600), { passive: true });
   btn.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
@@ -115,14 +115,16 @@ function initRail(scope) {
   update();
 }
 
-// "1. Foundations" under a "01" label reads twice; drop the leading number from the text.
+// "1. Foundations" under a "01" label reads twice, and "2.1 Definition" numbering on sub-headings
+// is replaced by the accent rule; drop the leading number from the text.
+const LEADING_NUMBER = /^\s*(?:\d+(?:\.\d+)+\.?|\d+[.)])\s+/;
 function stripLeadingNumber(el) {
   const node = [...el.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
-  if (node && /^\s*\d+[.)]\s+/.test(node.textContent)) node.textContent = node.textContent.replace(/^\s*\d+[.)]\s+/, "");
+  if (node && LEADING_NUMBER.test(node.textContent)) node.textContent = node.textContent.replace(LEADING_NUMBER, "");
 }
 
 function enhanceContent(scope) {
-  scope.querySelectorAll(".study-markdown__section-header h2, .study-outline__link span:last-child").forEach(stripLeadingNumber);
+  scope.querySelectorAll(".study-markdown__section-header h2, .study-outline__link span:last-child, .study-markdown h3").forEach(stripLeadingNumber);
   scope.querySelectorAll("pre").forEach((pre) => {
     const host = pre.closest(".study-code") || pre.parentElement;
     if (host.querySelector(":scope > .a-copy")) return;

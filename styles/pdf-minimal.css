@@ -1,15 +1,15 @@
 /* Minimal article look for the PDF reader pages: same tokens as styles/article.css, flat hairline controls. */
 :root{
-  --bg:#fbf8f0; --text:#26231e; --head:#26231e; --muted:#615a50; --rule:#e8e2d4; --soft:#f3eee2; --line:#cfc6b4; --edge:#e8e2d4; --paper-edge:#e1d9c8;
+  --bg:#fbf8f0; --text:#1c1915; --head:#1c1915; --muted:#4f483f; --rule:#cdc2ab; --soft:#f3eee2; --line:#8c806a; --edge:#cdc2ab; --paper-edge:#e1d9c8;
   --serif:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;
-  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,"Segoe UI",Helvetica,Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){ --bg:#1c1b19; --text:#e2ddd3; --head:#f4efe5; --muted:#b8b2a7; --rule:#33312d; --soft:#252420; --line:#4a463f; --edge:#2e2b27; --paper-edge:#2e2b27; color-scheme:dark; }
+  :root:not([data-theme="light"]){ --bg:#1c1b19; --text:#eeeae2; --head:#faf6ee; --muted:#cdc7bc; --rule:#4f4a43; --soft:#252420; --line:#8a8276; --edge:#423e38; --paper-edge:#423e38; color-scheme:dark; }
 }
-:root[data-theme="dark"]{ --bg:#1c1b19; --text:#e2ddd3; --head:#f4efe5; --muted:#b8b2a7; --rule:#33312d; --soft:#252420; --line:#4a463f; --edge:#2e2b27; --paper-edge:#2e2b27; color-scheme:dark; }
+:root[data-theme="dark"]{ --bg:#1c1b19; --text:#eeeae2; --head:#faf6ee; --muted:#cdc7bc; --rule:#4f4a43; --soft:#252420; --line:#8a8276; --edge:#423e38; --paper-edge:#423e38; color-scheme:dark; }
 
 html,body{background:var(--bg) !important;color:var(--text)}
 body .pdf-reader{background:var(--bg) !important;color:var(--text);font-family:var(--sans) !important}
