@@ -1,136 +1,91 @@
-# Tutor Notes
+# Notes
 
-A static, offline-friendly tutoring notes site. The site uses plain HTML, CSS, and JavaScript, plus a tiny Node build step that assembles shared HTML templates into the final pages.
+my tutoring notes, turned into a clean study site. one place for everything I teach and revise for exams: programming, algorithms, databases, data communication, HCI, software engineering and GDPR.
 
-The app is intentionally lightweight. Lesson pages fetch markdown at runtime, render it into study-friendly sections, and share a common visual system across the notes index and individual lessons.
+no framework, no backend. just plain HTML, CSS and JavaScript, with a tiny Node build step so every page matches the rest of the site.
 
-## Project Structure
+## the look
 
-```text
-.
-+-- index.html
-+-- catalog.json
-+-- package.json
-+-- manifest.webmanifest
-+-- sw.js
-+-- assets/
-|   +-- decorative/       Shared decorative images used by lesson pages
-|   +-- icons/            PWA icons, favicon, and UI icons
-|   +-- loading/          Loader artwork
-+-- content/
-|   +-- data-communication/
-|   |   +-- *.html        Lesson shell pages
-|   |   +-- *.md          Lesson source notes
-|   |   +-- *-images/     Lesson-specific diagrams
-|   +-- programming/
-|       +-- *.html
-|       +-- *.md
-+-- scripts/
-|   +-- build-pages.js    Generates HTML pages from shared templates
-|   +-- main.js           Module entrypoint for app features
-|   +-- modules/
-|   |   +-- catalog.js
-|   |   +-- markdown.js
-|   |   +-- shared.js
-|   |   +-- ui.js
-|   +-- page-transitions.js
-|   +-- interaction/
-|       +-- audio.js
-|       +-- trails.js
-+-- styles/
-    +-- main.css
-    +-- feedback.css
-+-- templates/
-   +-- layout.html
-   +-- pages.json
-   +-- partials/
-   |   +-- loader.html
-   +-- pages/
-      +-- index.html
-      +-- content/
-```
+everything follows the same minimal article style, the aesthetics matter here:
 
-## Naming Conventions
+- paper background in light, charcoal in dark, with a System / Light / Dark switch that every page shares
+- Fraunces for headings, Inter for text, JetBrains Mono for code
+- one readable column, a section rail on the side, back-to-top, copy buttons on code
+- no loaders, no sounds, no cursor trails, nothing that gets in the way of reading
 
-Use kebab-case for folders and files that are part of the public site URL:
+if a new page doesn't look like the rest, it's not done.
+
+## what's where
 
 ```text
-content/data-communication/ip-addressing.html
-content/data-communication/ip-addressing-complete-notes.md
-content/data-communication/ip-addressing-images/
+index.html               landing page: subject sidebar + a quote (generated, don't edit by hand)
+catalog.json             the list of every subject and page, the single source of truth
+vercel.json              clean URLs, so /content/x/page/ serves content/x/page.html
+content/<subject>/       the notes: markdown sources, generated pages, images, PDFs
+Databases/Website/       the databases site, its own pages but the same look
+templates/
+  landing.html           shell for index.html
+  article.html           shell for every markdown note page
+  pages.json             one entry per generated page
+  pages/                 the body of each generated page
+scripts/
+  build-landing.js       catalog.json -> index.html
+  build-articles.js      markdown note pages -> article style
+  build-pages.js         PDF reader pages
+  article.js             theme switch, section rail, back-to-top, copy buttons, MCQ reveal
+  modules/markdown.js    renders the markdown into the page
+styles/
+  article.css            the article style
+  pdf-minimal.css        the PDF reader, restyled to match
 ```
 
-Image filenames inside lesson image folders can keep their original descriptive names because markdown image references point to those exact filenames.
+some pages are standalone, one self-contained HTML file with their own styles, like the two SE3 pages in `content/software-engineering-3/`. they still use the same tokens and fonts so they don't look out of place.
 
-## How Pages Work
+## adding notes
 
-The lesson HTML files are generated from shared templates. Each page declares:
+**a markdown note**
 
-```html
-data-markdown-source="./lesson-notes.md"
-data-markdown-image-base="./lesson-images/"
-```
+1. put the `.md` file in its subject folder, e.g. `content/data-communication/new-topic-notes.md`. images go in a kebab-case folder next to it.
+2. add a body under `templates/pages/` and an entry in `templates/pages.json`.
+3. add the page to `catalog.json` so it shows up in the sidebar and search.
+4. add a clean URL to `vercel.json`.
+5. run the build.
 
-`scripts/main.js` fetches the markdown file, parses supported markdown blocks, renders the study page, builds the section outline, and updates the page stats.
+**a standalone page**
 
-The home page does not hard-code the subject tree anymore. It reads the root `catalog.json`, then renders the expandable subject list from that data.
+1. drop the `.html` into its subject folder.
+2. make it match: same colours, fonts, theme switch, and a brand link back to `/`.
+3. add it to `catalog.json` and `vercel.json`, then run the build.
 
-## Adding A Lesson
+keep file and folder names kebab-case, they end up in the URL.
 
-1. Create a markdown file in the right subject folder, for example:
-   `content/data-communication/new-topic-notes.md`
-2. Create a lesson body partial under `templates/pages/` that mirrors the content markup you want.
-3. Add a page entry to `templates/pages.json` with the metadata and body path.
-4. If the lesson has images, place them in a kebab-case image folder and set `data-markdown-image-base` in the body partial.
-5. Add the new lesson to `catalog.json` so it appears anywhere the shared catalog is rendered.
-6. Run the build to regenerate HTML pages.
-
-## Build
+## build
 
 ```powershell
 npm run build
 ```
 
-## Local Preview
+this runs all three build scripts. the generated files are committed, so a page you edit by hand will get overwritten. edit the template or `catalog.json` instead.
 
-Because lessons fetch markdown and JSON files, open the project through a local server rather than directly from the filesystem.
+## run it locally
+
+pages fetch markdown and JSON, so opening the files straight from disk won't fully work. serve the folder instead:
 
 ```powershell
-python -m http.server 8000
+npx serve .
 ```
 
-Then visit:
+then open the URL it prints.
 
-```text
-http://localhost:8000/
-```
+## deploy
 
-## Vercel Deployment
+it's on Vercel:
 
-Set the Vercel project settings to:
+- build command: `npm run build`
+- output directory: `.`
 
-- Build Command: `npm run build`
-- Output Directory: `.`
+## things to keep in mind
 
-## Architecture Notes / TODO
-
-This project uses a tiny static build step to keep the HTML templates centralized:
-
-- Lesson HTML files share the same shell by convention rather than through a template system.
-- `scripts/main.js` contains several independent features in one file.
-- A small amount of cross-script state still lives on `window`, especially for cursor and audio interaction controls.
-
-Recommended next refactor, after the public cleanup:
-
-1. Replace remaining `window.__tutor...` state with explicit module APIs once scripts are loaded through a module entrypoint.
-2. Keep `catalog.json` as the source of truth for the home page and generated navigation.
-
-## Refactor History
-
-- Moved lesson content into `content/` and renamed subject folders with URL-safe kebab-case names.
-- Moved styles into `styles/` and scripts into `scripts/`.
-- Grouped shared assets into `assets/decorative/`, `assets/icons/`, and `assets/loading/`.
-- Renamed lesson pages, markdown files, and image folders to a consistent kebab-case convention.
-- Extracted the notes tree into root-level `catalog.json`.
-- Updated PWA paths in `manifest.webmanifest`, `sw.js`, and `scripts/main.js`.
-- Removed the light-mode toggle path; the public UI is now dark-only.
+- `catalog.json` decides what appears on the landing page. if a page isn't there, nobody finds it.
+- check every change on phone too. diagrams, tables and code blocks are where the ui breaks first.
+- the landing sidebar keeps space for its scrollbar so opening a subject doesn't shift anything. keep it that way.
