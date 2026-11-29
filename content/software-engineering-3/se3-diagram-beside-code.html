@@ -256,7 +256,8 @@
   }
   @media (max-width:560px){
     .dscroll{overflow-x:auto;margin:0 -4px;padding:0 4px}
-    .dscroll .diagram{min-width:470px}
+    /* the script below crops each diagram to its drawing and sizes it, so it only scrolls when it truly can't fit */
+    .dscroll .diagram{margin:0 auto}
   }
   .dia-wide{display:block} .dia-narrow{display:none}
   @media (max-width:560px){ .dia-wide{display:none} .dia-narrow{display:block;max-width:380px;margin:0 auto} .dia-narrow .diagram{min-width:0} }
@@ -824,6 +825,30 @@
 <nav class="rail" id="rail" aria-label="Sections"></nav>
 <button class="totop" id="totop" aria-label="Back to top">Top ↑</button>
 <script>
+  // phones: crop diagrams to their drawing (they're laid out on a wide, mostly empty canvas),
+  // keep text readable, and only fall back to sideways scrolling when the drawing is wider than the screen
+  (function(){
+    const mq = matchMedia('(max-width:560px)');
+    const svgs = [...document.querySelectorAll('.dscroll svg.diagram')].filter(s => !s.closest('.dia-narrow'));
+    svgs.forEach(s => s.dataset.vb = s.getAttribute('viewBox'));
+    function fit(){
+      svgs.forEach(s => {
+        s.setAttribute('viewBox', s.dataset.vb);
+        s.style.minWidth = s.style.maxWidth = '';
+        if (!mq.matches || !s.getClientRects().length) return;
+        let b; try { b = s.getBBox(); } catch (e) { return; }
+        if (!b.width) return;
+        const pad = 8, w = b.width + pad * 2;
+        s.setAttribute('viewBox', [b.x - pad, b.y - pad, w, b.height + pad * 2].map(n => +n.toFixed(1)).join(' '));
+        s.style.minWidth = Math.round(w * 0.8) + 'px';  // text never shrinks below ~80%
+        s.style.maxWidth = Math.round(w * 1.15) + 'px'; // small diagrams don't balloon
+      });
+    }
+    fit();
+    mq.addEventListener('change', fit);
+    document.fonts && document.fonts.ready.then(fit);
+  })();
+
   // back-to-top
   const toTopBtn = document.getElementById("totop");
   addEventListener('scroll', () => {
