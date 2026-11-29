@@ -169,6 +169,11 @@
   .theme-opt .ck{margin-left:auto;font-size:13px;color:var(--text);opacity:0}
   .theme-opt[aria-checked="true"] .ck{opacity:1}
   @media (max-width:640px){ .settings{left:14px;bottom:14px} }
+  /* way back to the notes index: arrow on the brand, plus a pinned link on phones where the header scrolls away */
+  .brand .arr{display:inline-block;margin-right:8px;color:var(--muted);font-family:var(--sans);font-size:15px;transition:transform .2s}
+  .brand:hover .arr{transform:translateX(-3px);color:var(--text)}
+  .back{display:none}
+  @media (max-width:640px){ .back{display:block;position:fixed;left:54px;bottom:14px;z-index:6;height:34px;line-height:34px;padding:0 6px;font-family:var(--sans);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none} .back:hover{color:var(--text)} .totop{right:14px;bottom:14px;height:34px} }
 
   /* dark theme depth (no glow) */
   @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")} }
@@ -229,10 +234,15 @@
 .d-bad{stroke:#b5523a;stroke-width:1.2} .d-bad-t{fill:#b5523a}
 
   /* ---------- lesson layout: diagram left, code right ---------- */
-  main{max-width:1320px !important}
+  main{max-width:1200px !important}
   .prose{max-width:680px}
-  header.top{max-width:1320px !important}
-  footer{max-width:1320px !important}
+  header.top{max-width:1200px !important}
+  footer{max-width:1200px !important}
+  /* breathing room at both edges, growing with the screen */
+  @media (min-width:641px){
+    main, header.top{padding-left:clamp(32px,6vw,96px);padding-right:clamp(32px,6vw,96px)}
+    footer{padding-left:clamp(32px,6vw,96px);padding-right:clamp(32px,6vw,96px)}
+  }
   .step{margin:72px 0 0}
   .step-head{max-width:680px}
   .step-head h3{margin:0 0 10px}
@@ -289,7 +299,7 @@
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="/" aria-label="Back to all notes">SE3 Notes</a>
+  <a class="brand" href="/" aria-label="Back to all notes"><span class="arr" aria-hidden="true">←</span>SE3 Notes</a>
   <a href="#s7">Full feature →</a>
 </header>
 <main>
@@ -824,6 +834,7 @@
 </div>
 <nav class="rail" id="rail" aria-label="Sections"></nav>
 <button class="totop" id="totop" aria-label="Back to top">Top ↑</button>
+<a class="back" href="/">← Notes</a>
 <script>
   // phones: crop diagrams to their drawing (they're laid out on a wide, mostly empty canvas),
   // keep text readable, and only fall back to sideways scrolling when the drawing is wider than the screen
