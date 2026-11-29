@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagram Beside Code: A Layered Java Web Application</title>
+<meta name="description" content="Worked examples placing each SE3 design diagram beside the Java it becomes, from a business class to a complete layered feature.">
+<meta name="theme-color" content="#fbf8f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1b19" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<style>
+  :root{
+    --bg:#fbf8f0; --text:#26231e; --muted:#615a50; --rule:#e8e2d4; --soft:#f3eee2;
+    --accent:#8a5a2b; --hl:#f3e3b5; --line:#cfc6b4; --arrow:#9a938a; --code-bg:#f3eee2; --code-text:#2e2a24;
+    --serif:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  :root{color-scheme:light}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ --bg:#1c1b19; --text:#e2ddd3; --head:#f4efe5; --muted:#b8b2a7; --rule:#34312c; --soft:#262420;
+      --accent:#d9a86f; --hl:#56432a; --line:#4d4840; --arrow:#8f887d; --code-bg:#232220; --code-text:#e6e1d6; --edge:#2e2b27; color-scheme:dark; }
+  }
+  :root[data-theme="dark"]{ --bg:#1c1b19; --text:#e2ddd3; --head:#f4efe5; --muted:#b8b2a7; --rule:#34312c; --soft:#262420;
+      --accent:#d9a86f; --hl:#56432a; --line:#4d4840; --arrow:#8f887d; --code-bg:#232220; --code-text:#e6e1d6; --edge:#2e2b27; color-scheme:dark; }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scrollbar-gutter:stable}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"cv11","ss01"}
+  ::selection{background:var(--rule)}
+  a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-decoration-thickness:1px;text-underline-offset:4px}
+  a:hover{text-decoration-color:var(--text)}
+
+  header.top{max-width:640px;margin:0 auto;padding:40px 24px 0;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;letter-spacing:.02em;color:var(--muted)}
+  header.top a{text-decoration:none}
+  header.top a:hover{color:var(--text)}
+  .brand{font-family:var(--serif);font-size:17px;color:var(--text);font-weight:500}
+
+  main{max-width:640px;margin:0 auto;padding:112px 24px 160px;overflow-x:hidden}
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,7vw,60px);line-height:1.06;letter-spacing:-.02em;margin:20px 0 28px;font-variation-settings:"opsz" 144}
+  .subtitle{font-family:var(--serif);font-style:italic;font-weight:400;font-size:22px;line-height:1.5;color:var(--muted);margin:0 0 40px}
+  .byline{font-size:13px;color:var(--muted);letter-spacing:.02em;padding-bottom:56px;border-bottom:1px solid var(--rule)}
+
+  h2{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.2;letter-spacing:-.015em;margin:128px 0 24px;scroll-margin-top:40px;font-variation-settings:"opsz" 96}
+  h2 .num{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:var(--muted);margin-bottom:14px;font-weight:500}
+  h3{font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:-.005em;margin:64px 0 14px;scroll-margin-top:40px}
+  p{margin:0 0 24px}
+  .lead{font-size:19px;line-height:1.7;color:var(--text)}
+  ul,ol{padding-left:22px;margin:0 0 28px}
+  li{margin:8px 0;padding-left:4px}
+  li::marker{color:var(--muted)}
+  strong{font-weight:600}
+  em{font-family:var(--serif);font-style:italic}
+
+  code{font-family:var(--mono);font-size:.84em;color:var(--code-text);overflow-wrap:anywhere}
+  p code,li code,.callout code,.ans code,summary code{background:var(--code-bg);padding:1px 5px;border-radius:3px}
+  pre{position:relative;background:var(--code-bg);color:var(--code-text);border-radius:4px;padding:24px 24px;overflow-x:auto;font-size:13.5px;line-height:1.7;margin:8px 0 36px}
+  pre code{font-size:inherit;overflow-wrap:normal}
+  .copy{position:absolute;top:10px;right:12px;font-family:var(--sans);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:0;background:none;color:var(--muted);cursor:pointer;padding:4px}
+  .copy:hover{color:var(--text)}
+  .c{color:var(--muted);font-style:italic} .k{color:#9b4d2e} .s{color:#5b7a3a} .t{color:#6b5590}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .k{color:#e0957a} :root:not([data-theme="light"]) .s{color:#a8c487} :root:not([data-theme="light"]) .t{color:#b9a3db} }
+  :root[data-theme="dark"] .k{color:#e0957a} :root[data-theme="dark"] .s{color:#a8c487} :root[data-theme="dark"] .t{color:#b9a3db}
+
+  .table-wrap{overflow-x:auto;margin:8px 0 40px}
+  table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.55}
+  th,td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);border-bottom:1px solid var(--text)}
+  td code{font-size:.86em;white-space:nowrap;overflow-wrap:normal}
+  @media (max-width:640px){table{min-width:540px} .figure svg{min-width:600px}}
+  *{scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+  ::-webkit-scrollbar{height:6px;width:6px} ::-webkit-scrollbar-thumb{background:var(--rule);border-radius:3px} ::-webkit-scrollbar-track{background:transparent}
+
+  .callout{border-left:1px solid var(--text);padding:2px 0 2px 24px;margin:40px 0}
+  .callout p{font-family:var(--serif);font-size:20px;line-height:1.6;font-weight:400}
+  .callout p:last-child{margin:0}
+  .callout strong{font-weight:500}
+  .pull{font-family:var(--serif);font-weight:400;font-style:italic;font-size:30px;line-height:1.35;text-align:center;margin:64px 0;color:var(--text)}
+
+  .toc{margin:72px 0 0;font-size:15px}
+  .toc b{display:block;margin-bottom:20px;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+  .toc ol{margin:0;padding-left:0;list-style:none;counter-reset:t}
+  .toc li{counter-increment:t;margin:0;padding:10px 0;border-bottom:1px solid var(--rule);display:flex;gap:20px}
+  .toc li::before{content:counter(t,decimal-leading-zero);color:var(--muted);font-size:12px;padding-top:3px;font-variant-numeric:tabular-nums}
+  .toc a{text-decoration:none}
+  .toc a:hover{text-decoration:underline;text-decoration-color:var(--muted)}
+
+  .figure{margin:56px 0}
+  .fig-scroll{overflow-x:auto}
+  .figure svg{width:100%;height:auto;display:block;color:var(--text)}
+  .figure svg .box{stroke:var(--rule)} .figure svg .key{stroke:var(--text)} .figure svg .line{stroke:var(--muted)} .figure svg .lab{fill:var(--muted)} .figure svg .arrowhead{fill:var(--muted)}
+  .figcap{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--muted);text-align:center;margin-top:16px}
+
+  .checklist{list-style:none;padding-left:0}
+  .checklist li{padding:10px 0 10px 34px;position:relative;margin:0;border-bottom:1px solid var(--rule)}
+  .checklist input{position:absolute;left:0;top:16px;width:16px;height:16px;accent-color:var(--text)}
+
+  details{border-bottom:1px solid var(--rule)}
+  details:first-of-type{border-top:1px solid var(--rule)}
+  h3 + details{border-top:1px solid var(--rule)}
+  summary{cursor:pointer;padding:18px 0;font-size:16px;font-weight:500;list-style:none;display:flex;gap:20px;align-items:baseline}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";margin-left:auto;color:var(--muted);font-weight:300;font-size:20px;line-height:1}
+  details[open] summary::after{content:"–"}
+  summary .q{color:var(--muted);font-size:12px;font-weight:400;min-width:22px;font-variant-numeric:tabular-nums}
+  details .ans{padding:0 0 22px 42px;color:var(--text);font-family:var(--serif);font-size:18px;font-weight:400}
+
+  .tag{display:block;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:8px;font-family:var(--sans)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin:16px 0 40px}
+  @media (max-width:640px){.grid2{grid-template-columns:1fr;gap:28px}}
+  .card{border-top:1px solid var(--text);padding-top:16px;font-size:15px;line-height:1.65}
+  .card h4{margin:0 0 8px;font-family:var(--serif);font-weight:500;font-size:19px}
+
+  hr.sep{border:0;text-align:center;margin:120px 0 0}
+  hr.sep::after{content:"∗";font-family:var(--serif);color:var(--muted);font-size:22px}
+  footer{max-width:640px;margin:0 auto;padding:40px 24px 64px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted);text-align:center}
+  .totop{position:fixed;right:24px;bottom:24px;border:0;background:none;color:var(--muted);font-family:var(--sans);font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+  .totop:hover{color:var(--text)}
+  .totop.show{opacity:1;pointer-events:auto}
+  @media (max-width:640px){ body{font-size:16.5px} main{padding:72px 22px 120px} h2{margin-top:96px;font-size:30px} header.top{padding-top:28px} }
+
+  /* subtle highlighter */
+  mark{background:linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%);color:inherit;padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .callout mark{background:linear-gradient(transparent 62%, var(--hl) 62%, var(--hl) 94%, transparent 94%)}
+
+  .flow-note{font-family:var(--serif);font-style:italic;font-weight:400;font-size:16px;color:var(--muted);margin:28px 0 56px;padding-top:20px;border-top:1px solid var(--rule)}
+
+  /* floating section rail */
+  .rail{position:fixed;right:36px;top:50%;transform:translateY(-50%);z-index:5;display:none;transition:opacity .3s;flex-direction:column;align-items:flex-end;gap:2px;font-family:var(--sans)}
+  @media (min-width:1180px){ .rail{display:flex} }
+  .rail a{display:flex;align-items:center;justify-content:flex-end;gap:14px;text-decoration:none;padding:5px 0;cursor:pointer}
+  .rail .lbl{font-size:12px;letter-spacing:.01em;color:var(--muted);white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateX(6px);transition:opacity .25s ease,transform .25s ease,color .2s}
+  .rail .bar{display:block;height:2px;width:14px;border-radius:2px;background:var(--line);transition:width .35s cubic-bezier(.2,.7,.2,1),background .25s}
+  .rail .sec.active > a .bar{width:34px;background:var(--text)}
+  .rail .sec.active > a .lbl{opacity:1;transform:none;color:var(--text);font-weight:500}
+  .rail .sec{display:flex;flex-direction:column;align-items:flex-end}
+  .rail .subs{display:flex;flex-direction:column;align-items:flex-end;max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.7,.2,1)}
+  .rail .sec.active .subs{max-height:420px}
+  .rail .subs a{padding:3px 0}
+  .rail .subs .bar{width:8px;height:1.5px}
+  .rail .subs .lbl{font-size:11.5px}
+  .rail .subs a.on .bar{width:20px;background:var(--muted)}
+  .rail .subs a.on .lbl{opacity:1;transform:none}
+  .rail:hover .lbl{opacity:1;transform:none}
+  .rail a:hover .lbl{color:var(--text)}
+  .rail a:hover .bar{background:var(--muted)}
+
+  /* theme settings */
+  .settings{position:fixed;left:24px;bottom:24px;z-index:6;font-family:var(--sans)}
+  .gear{width:34px;height:34px;display:grid;place-items:center;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:50%;padding:0;transition:color .2s,transform .4s cubic-bezier(.2,.7,.2,1)}
+  .gear:hover,.settings.open .gear{color:var(--text)}
+  .settings.open .gear{transform:rotate(60deg)}
+  .gear svg{width:17px;height:17px;display:block}
+  .gear:focus-visible,.theme-opt:focus-visible{outline:1px solid var(--text);outline-offset:2px}
+  .panel{position:absolute;left:0;bottom:44px;width:200px;background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:14px 8px 8px;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+  .settings.open .panel{opacity:1;transform:none;pointer-events:auto}
+  .panel-title{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:0 10px 8px}
+  .theme-opt{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:var(--text);font:inherit;font-size:14px;padding:8px 10px;border-radius:6px;cursor:pointer;text-align:left}
+  .theme-opt:hover{background:var(--soft)}
+  .theme-opt .sw{width:14px;height:14px;border-radius:50%;border:1px solid var(--line);flex:none}
+  .theme-opt .sw.sys{background:linear-gradient(135deg,#fbf8f0 50%,#1c1b19 50%)}
+  .theme-opt .sw.lt{background:#fbf8f0} .theme-opt .sw.dk{background:#1c1b19}
+  .theme-opt .ck{margin-left:auto;font-size:13px;color:var(--text);opacity:0}
+  .theme-opt[aria-checked="true"] .ck{opacity:1}
+  @media (max-width:640px){ .settings{left:14px;bottom:14px} }
+
+  /* dark theme depth (no glow) */
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")} }
+  :root[data-theme="dark"] body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) h1, :root:not([data-theme="light"]) h2, :root:not([data-theme="light"]) h3, :root:not([data-theme="light"]) .card h4, :root:not([data-theme="light"]) .brand, :root:not([data-theme="light"]) .flow-title{color:var(--head)} }
+  :root[data-theme="dark"] h1, :root[data-theme="dark"] h2, :root[data-theme="dark"] h3, :root[data-theme="dark"] .card h4, :root[data-theme="dark"] .brand, :root[data-theme="dark"] .flow-title{color:var(--head)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) h2 .num, :root:not([data-theme="light"]) .kicker{color:var(--accent)} }
+  :root[data-theme="dark"] h2 .num, :root[data-theme="dark"] .kicker{color:var(--accent)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .toc li::before{color:var(--accent);opacity:.8} }
+  :root[data-theme="dark"] .toc li::before{color:var(--accent);opacity:.8}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) pre{border:1px solid var(--edge)} }
+  :root[data-theme="dark"] pre{border:1px solid var(--edge)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) p code, :root:not([data-theme="light"]) li code, :root:not([data-theme="light"]) .callout code, :root:not([data-theme="light"]) .ans code, :root:not([data-theme="light"]) summary code{border:1px solid var(--edge)} }
+  :root[data-theme="dark"] p code, :root[data-theme="dark"] li code, :root[data-theme="dark"] .callout code, :root[data-theme="dark"] .ans code, :root[data-theme="dark"] summary code{border:1px solid var(--edge)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .callout{border-left-color:var(--accent)} }
+  :root[data-theme="dark"] .callout{border-left-color:var(--accent)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) th{border-bottom-color:var(--line)} }
+  :root[data-theme="dark"] th{border-bottom-color:var(--line)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .card{border-top-color:var(--accent)} }
+  :root[data-theme="dark"] .card{border-top-color:var(--accent)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .rail .sec.active > a .bar{background:var(--accent)} }
+  :root[data-theme="dark"] .rail .sec.active > a .bar{background:var(--accent)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .rail .sec.active > a .lbl{color:var(--head)} }
+  :root[data-theme="dark"] .rail .sec.active > a .lbl{color:var(--head)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) summary .q{color:var(--accent);opacity:.85} }
+  :root[data-theme="dark"] summary .q{color:var(--accent);opacity:.85}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .panel{background:var(--soft);border-color:var(--edge)} }
+  :root[data-theme="dark"] .panel{background:var(--soft);border-color:var(--edge)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .theme-opt:hover{background:#2e2c27} }
+  :root[data-theme="dark"] .theme-opt:hover{background:#2e2c27}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .d-box{fill:#211f1d} }
+  :root[data-theme="dark"] .d-box{fill:#211f1d}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .d-box.db{fill:var(--soft)} }
+  :root[data-theme="dark"] .d-box.db{fill:var(--soft)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .d-box.key{stroke:var(--accent);fill:var(--hl)} }
+  :root[data-theme="dark"] .d-box.key{stroke:var(--accent);fill:var(--hl)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) ::selection{background:#4b3c27} }
+  :root[data-theme="dark"] ::selection{background:#4b3c27}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) main, :root:not([data-theme="light"]) header.top, :root:not([data-theme="light"]) footer{position:relative;z-index:1} }
+  :root[data-theme="dark"] main, :root[data-theme="dark"] header.top, :root[data-theme="dark"] footer{position:relative;z-index:1}
+
+  /* diagram classes */
+.diagram{display:block;width:100%;height:auto;overflow:visible}
+.d-box{fill:var(--dbox,#fbf8f0);stroke:var(--line,#cfc6b4);stroke-width:1}
+.d-box.key{stroke:var(--text,#26231e);fill:var(--hl,#f3e3b5);stroke-width:1.2}
+.d-sep{stroke:var(--line,#cfc6b4);stroke-width:1;fill:none}
+.d-line{stroke:var(--arrow,#9a938a);stroke-width:1.2}
+.d-ret{stroke:var(--arrow,#9a938a);stroke-width:1.1}
+.d-headf,.d-headt{fill:var(--arrow,#9a938a)}
+.d-headt{fill:var(--bg,#fbf8f0);stroke:var(--arrow,#9a938a);stroke-width:1.2}
+.d-heado{stroke:var(--arrow,#9a938a);stroke-width:1.3}
+.d-life{stroke:var(--line,#cfc6b4);stroke-width:1;fill:none}
+.d-frame{fill:none;stroke:var(--line,#cfc6b4);stroke-width:1}
+.d-frame-tab{fill:var(--soft,#f3eee2);stroke:var(--line,#cfc6b4);stroke-width:1}
+.d-ftag{fill:var(--text,#26231e)} .d-guard{fill:var(--muted,#615a50)}
+.d-title{fill:var(--text,#26231e)} .d-sub,.d-label,.d-rlabel,.d-step{fill:var(--muted,#615a50)}
+.d-mem{fill:var(--text,#26231e)} .d-rlabel{font-style:italic}
+.d-bad{stroke:#b5523a;stroke-width:1.2} .d-bad-t{fill:#b5523a}
+
+  /* ---------- lesson layout: diagram left, code right ---------- */
+  main{max-width:1320px !important}
+  .prose{max-width:680px}
+  header.top{max-width:1320px !important}
+  footer{max-width:1320px !important}
+  .step{margin:72px 0 0}
+  .step-head{max-width:680px}
+  .step-head h3{margin:0 0 10px}
+  .step-head h3 .sn{font-family:var(--sans);font-size:12px;letter-spacing:.12em;color:var(--muted);font-weight:500;margin-right:12px;vertical-align:3px}
+  .step-head p{margin:0 0 28px}
+  .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.28fr);gap:44px;align-items:start}
+  .pair .code pre{font-size:13px;line-height:1.65;padding:38px 22px 20px}
+  .pair .fig{position:sticky;top:28px}
+  .pair .fig .cap{font-size:13px;color:var(--muted);margin:14px 0 0;line-height:1.6}
+  .fig + .fig{margin-top:28px}
+  .figstack .one + .one{margin-top:32px}
+  .pair .code pre{margin:0 0 20px}
+  .pair .code p{font-size:15.5px;line-height:1.7}
+  .pair .code ul{font-size:15.5px;line-height:1.7}
+  .side-note{border-left:1px solid var(--line);padding:2px 0 2px 18px;font-size:15px;color:var(--text);margin:0 0 20px}
+  .side-note b{font-weight:600}
+  .label-l, .label-r{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:500}
+  @media (max-width:980px){
+    .pair{grid-template-columns:minmax(0,1fr);gap:28px}
+    .pair .fig{position:static}
+  }
+  @media (max-width:560px){
+    .dscroll{overflow-x:auto;margin:0 -4px;padding:0 4px}
+    .dscroll .diagram{min-width:470px}
+  }
+  .dia-wide{display:block} .dia-narrow{display:none}
+  @media (max-width:560px){ .dia-wide{display:none} .dia-narrow{display:block;max-width:380px;margin:0 auto} .dia-narrow .diagram{min-width:0} }
+  .diagram-key{font-size:13px;color:var(--muted);margin:14px 0 0;line-height:1.6}
+  /* exercises */
+  details.ex{margin:56px 0 0;border:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  details.ex > summary{padding:20px 0;font-size:16px}
+  details.ex > summary .q{color:var(--accent,var(--muted));letter-spacing:.12em;font-size:11px;text-transform:uppercase;min-width:auto}
+  details.ex .ex-body{padding:4px 0 28px}
+  details.ans{margin:20px 0 0;border:0}
+  details.ans > summary{padding:10px 0;font-size:14px;font-weight:500;color:var(--muted);border:0}
+  details.ans > summary::after{content:"show"; font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  details.ans[open] > summary::after{content:"hide"}
+  details.ex > summary::after{font-size:20px}
+  .files{list-style:none;padding:0;margin:0 0 20px;counter-reset:f}
+  .files li{counter-increment:f;display:grid;grid-template-columns:28px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--rule);margin:0;font-size:15px}
+  .files li::before{content:counter(f,decimal-leading-zero);color:var(--muted);font-size:12px;padding-top:3px}
+  .files li b{font-weight:600}
+  .files li span{color:var(--muted);display:block;font-size:14px}
+  /* diagram theming */
+  :root{--dbox:#fdfbf6}
+  .d-head{fill:var(--arrow)}
+  .d-box.db{fill:var(--soft)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--dbox:#232120} :root:not([data-theme="light"]) .d-bad{stroke:#e2876c} :root:not([data-theme="light"]) .d-bad-t{fill:#e2876c} :root:not([data-theme="light"]) .d-box.key{stroke:var(--accent)} }
+  :root[data-theme="dark"]{--dbox:#232120} :root[data-theme="dark"] .d-bad{stroke:#e2876c} :root[data-theme="dark"] .d-bad-t{fill:#e2876c} :root[data-theme="dark"] .d-box.key{stroke:var(--accent)}
+  @media (min-width:1180px) and (max-width:1799px){ .rail{display:none} }
+  @media (min-width:1800px){ .rail{display:flex} }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/" aria-label="Back to all notes">SE3 Notes</a>
+  <a href="#s7">Full feature →</a>
+</header>
+<main>
+<div class="prose">
+  <div class="kicker">Software Engineering III</div>
+  <h1>Diagram Beside Code: A Layered Java Web Application</h1>
+  <p class="subtitle">Each step places a design diagram next to the Java it becomes, from a single business class to a complete feature running through every layer.</p>
+  <div class="byline">Worked examples &nbsp;·&nbsp; CMPU3038 &nbsp;·&nbsp; 40 min</div>
+  <nav class="toc"><b>Contents</b><ol>
+    <li><a href="#s1">The business class</a></li>
+    <li><a href="#s2">The data access object</a></li>
+    <li><a href="#s3">The service</a></li>
+    <li><a href="#s4">The command</a></li>
+    <li><a href="#s5">The views and the factory rule</a></li>
+    <li><a href="#s6">Associations</a></li>
+    <li><a href="#s7">A complete feature</a></li>
+  </ol></nav>
+</div>
+<div class="prose"><h2 id="s1"><span class="num">01</span>The business class</h2>
+<p class="lead">A business class holds the data of one thing in the domain, such as a student or a module. It is the simplest class to write, because its class box already lists every field and method it needs.</p></div>
+<section class="step"><div class="step-head"><h3 id="st-1-1"><span class="sn">1.1</span>From a class box to a class</h3><p>Each line of the box becomes one line of Java. A minus sign means <code>private</code>, a plus sign means <code>public</code>, and the UML form <code>name : Type</code> is written the other way round in Java, as <code>Type name</code>.</p></div><div class="pair"><div class="fig figstack"><span class="label-l">Diagram</span><div class="one dscroll"><svg class="diagram" viewBox="0 0 520 203" role="img" aria-label="Class box for Student" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="c1-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-headf" d="M1 1.5L9 5L1 8.5z"/></marker><marker id="c1-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-heado" d="M1 1.5L9 5L1 8.5" fill="none"/></marker><marker id="c1-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="d-headt" d="M1 1L11 6L1 11z"/></marker></defs><rect class="d-box key" x="150.7" y="14.0" width="218.7" height="173.0" rx="5"/><path class="d-sep" d="M150.7 44.0H369.3"/><path class="d-sep" d="M150.7 107.0H369.3"/><text class="d-title" x="260.0" y="34.0" font-size="12.5" text-anchor="middle" font-weight="600">Student</text><text class="d-mem" x="162.7" y="63.0" font-size="11.5" text-anchor="start">- id : int</text><text class="d-mem" x="162.7" y="80.0" font-size="11.5" text-anchor="start">- firstName : String</text><text class="d-mem" x="162.7" y="97.0" font-size="11.5" text-anchor="start">- email : String</text><text class="d-mem" x="162.7" y="126.0" font-size="11.5" text-anchor="start">+ Student(id, firstName, email)</text><text class="d-mem" x="162.7" y="143.0" font-size="11.5" text-anchor="start">+ getId() : int</text><text class="d-mem" x="162.7" y="160.0" font-size="11.5" text-anchor="start">+ getFirstName() : String</text><text class="d-mem" x="162.7" y="177.0" font-size="11.5" text-anchor="start">+ getEmail() : String</text></svg></div><p class="cap">Attributes sit in the middle compartment, operations in the bottom one.</p></div><div class="code"><span class="label-r">Code</span><pre><code><span class="k">package</span> com.example.business;
+
+<span class="k">import</span> java.io.Serializable;
+
+<span class="k">public</span> <span class="k">class</span> Student <span class="k">implements</span> Serializable {  <span class="c">// stored in the session</span>
+
+    <span class="k">private</span> <span class="k">static</span> <span class="k">final</span> long serialVersionUID = 1L;
+
+    <span class="k">private</span> <span class="k">int</span> id;  <span class="c">// - id : int</span>
+    <span class="k">private</span> String firstName;  <span class="c">// - firstName : String</span>
+    <span class="k">private</span> String email;  <span class="c">// - email : String</span>
+
+    <span class="k">public</span> Student(<span class="k">int</span> id, String firstName, String email) {
+        <span class="k">this</span>.id = id;
+        <span class="k">this</span>.firstName = firstName;
+        <span class="k">this</span>.email = email;
+    }
+
+    <span class="k">public</span> <span class="k">int</span> getId() { <span class="k">return</span> id; }  <span class="c">// + getId() : int</span>
+    <span class="k">public</span> String getFirstName() { <span class="k">return</span> firstName; }
+    <span class="k">public</span> String getEmail() { <span class="k">return</span> email; }
+}</code></pre><div class="side-note">A constructor is not public automatically. Without a modifier it is <b>package-private</b>, so the <code>+</code> in the box means <code>public</code> must be written out.</div></div></div></section>
+<details class="ex"><summary><span class="q">Exercise</span>Write the Module class from its box</summary><div class="ex-body"><div class="pair"><div class="fig figstack"><span class="label-l">Diagram</span><div class="one dscroll"><svg class="diagram" viewBox="0 0 520 220" role="img" aria-label="Class box for Module" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="x1-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-headf" d="M1 1.5L9 5L1 8.5z"/></marker><marker id="x1-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-heado" d="M1 1.5L9 5L1 8.5" fill="none"/></marker><marker id="x1-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="d-headt" d="M1 1L11 6L1 11z"/></marker></defs><rect class="d-box key" x="141.4" y="14.0" width="237.1" height="190.0" rx="5"/><path class="d-sep" d="M141.4 44.0H378.6"/><path class="d-sep" d="M141.4 107.0H378.6"/><text class="d-title" x="260.0" y="34.0" font-size="12.5" text-anchor="middle" font-weight="600">Module</text><text class="d-mem" x="153.4" y="63.0" font-size="11.5" text-anchor="start">- code : String</text><text class="d-mem" x="153.4" y="80.0" font-size="11.5" text-anchor="start">- title : String</text><text class="d-mem" x="153.4" y="97.0" font-size="11.5" text-anchor="start">- credits : int</text><text class="d-mem" x="153.4" y="126.0" font-size="11.5" text-anchor="start">+ Module(code, title, credits)</text><text class="d-mem" x="153.4" y="143.0" font-size="11.5" text-anchor="start">+ getCode() : String</text><text class="d-mem" x="153.4" y="160.0" font-size="11.5" text-anchor="start">+ getTitle() : String</text><text class="d-mem" x="153.4" y="177.0" font-size="11.5" text-anchor="start">+ getCredits() : int</text><text class="d-mem" x="153.4" y="194.0" font-size="11.5" text-anchor="start">+ setCredits(credits : int) : void</text></svg></div></div><div class="code"><span class="label-r">Task</span><p>Write <code>Module</code> exactly as the box describes it, including the setter, which returns <code>void</code>.</p><details class="ans"><summary>Answer</summary><pre><code><span class="k">public</span> <span class="k">class</span> Module <span class="k">implements</span> Serializable {
+    <span class="k">private</span> <span class="k">static</span> <span class="k">final</span> long serialVersionUID = 1L;
+
+    <span class="k">private</span> String code;
+    <span class="k">private</span> String title;
+    <span class="k">private</span> <span class="k">int</span> credits;
+
+    <span class="k">public</span> Module(String code, String title, <span class="k">int</span> credits) {
+        <span class="k">this</span>.code = code;
+        <span class="k">this</span>.title = title;
+        <span class="k">this</span>.credits = credits;
+    }
+
+    <span class="k">public</span> String getCode() { <span class="k">return</span> code; }
+    <span class="k">public</span> String getTitle() { <span class="k">return</span> title; }
+    <span class="k">public</span> <span class="k">int</span> getCredits() { <span class="k">return</span> credits; }
+    <span class="k">public</span> <span class="k">void</span> setCredits(<span class="k">int</span> credits) { <span class="k">this</span>.credits = credits; }
+}</code></pre></details></div></div></div></details>
+<div class="prose"><h2 id="s2"><span class="num">02</span>The data access object</h2>
+<p class="lead">The DAO is the only class that talks to the database. Every DAO method follows the same five steps, <mark>connect, prepare, execute, loop, close</mark>, so learning one method well means knowing them all.</p></div>
+<section class="step"><div class="step-head"><h3 id="st-2-1"><span class="sn">2.1</span>Extending the Dao base class</h3><p>The class diagram shows <code>StudentDao</code> inheriting from <code>Dao</code>, the base class that is normally provided. Inheritance is what gives the DAO its <code>getConnection()</code> and <code>freeConnection()</code> methods.</p></div><div class="pair"><div class="fig figstack"><span class="label-l">Diagram</span><div class="one dscroll"><svg class="diagram" viewBox="0 0 520 149" role="img" aria-label="StudentDao extends Dao" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="c2-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-headf" d="M1 1.5L9 5L1 8.5z"/></marker><marker id="c2-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-heado" d="M1 1.5L9 5L1 8.5" fill="none"/></marker><marker id="c2-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="d-headt" d="M1 1L11 6L1 11z"/></marker></defs><path class="d-line" d="M257.2 68.0 L338.0 68.0" fill="none" marker-end="url(#c2-tri)"/><rect class="d-box key" x="14.0" y="40.0" width="243.2" height="93.0" rx="5"/><path class="d-sep" d="M14.0 70.0H257.2"/><rect class="d-box" x="338.0" y="40.0" width="168.0" height="93.0" rx="5"/><path class="d-sep" d="M338.0 87.0H506.0"/><text class="d-title" x="135.6" y="60.0" font-size="12.5" text-anchor="middle" font-weight="600">StudentDao</text><text class="d-mem" x="26.0" y="89.0" font-size="11.5" text-anchor="start">+ findAllStudents() : List&lt;Student&gt;</text><text class="d-mem" x="26.0" y="106.0" font-size="11.5" text-anchor="start">+ findStudentById(id) : Student</text><text class="d-mem" x="26.0" y="123.0" font-size="11.5" text-anchor="start">+ addStudent(s) : boolean</text><text class="d-title" x="422.0" y="60.0" font-size="12.5" text-anchor="middle" font-weight="600">Dao</text><text class="d-sub" x="422.0" y="77.0" font-size="11" text-anchor="middle">given to you</text><text class="d-mem" x="350.0" y="106.0" font-size="11.5" text-anchor="start">+ getConnection()</text><text class="d-mem" x="350.0" y="123.0" font-size="11.5" text-anchor="start">+ freeConnection(con)</text><text class="d-label" x="297.6" y="60.0" font-size="11.5" text-anchor="middle">extends</text></svg></div><p class="cap">A hollow triangle means inheritance, written as <code>extends</code>.</p></div><div class="code"><span class="label-r">Code</span><pre><code><span class="k">package</span> com.example.dao;
+
+<span class="k">import</span> java.sql.Connection;
+<span class="k">import</span> java.sql.PreparedStatement;
+<span class="k">import</span> java.sql.ResultSet;
+<span class="k">import</span> java.sql.SQLException;
+<span class="k">import</span> java.util.ArrayList;
+<span class="k">import</span> java.util.List;
+
+<span class="k">import</span> com.example.business.Student;
+<span class="k">import</span> com.example.exceptions.DaoException;
+
+<span class="k">public</span> <span class="k">class</span> StudentDao <span class="k">extends</span> Dao {
+    <span class="c">// one method per database message in the sequence diagram</span>
+}</code></pre><div class="side-note">The three JDBC types always appear in the same order: <b>Connection</b>, <b>PreparedStatement</b>, <b>ResultSet</b>, usually named <code>con</code>, <code>ps</code> and <code>rs</code>.</div></div></div></section>
+<section class="step"><div class="step-head"><h3 id="st-2-2"><span class="sn">2.2</span>Reading every row</h3><p>The sequence diagram shows the service asking for all students, the DAO running a SELECT, and a loop that builds one <code>Student</code> for each row before the list travels back. The code follows the same order.</p></div><div class="pair"><div class="fig figstack"><span class="label-l">Diagram</span><div class="one dscroll"><svg class="diagram" viewBox="0 0 520 308" role="img" aria-label="How findAllStudents runs" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="q1-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-headf" d="M1 1.5L9 5L1 8.5z"/></marker><marker id="q1-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-heado" d="M1 1.5L9 5L1 8.5" fill="none"/></marker><marker id="q1-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="d-headt" d="M1 1L11 6L1 11z"/></marker></defs><path class="d-life" d="M450 60V298" stroke-dasharray="3 4"/><path class="d-life" d="M260 60V298" stroke-dasharray="3 4"/><path class="d-life" d="M70 60V298" stroke-dasharray="3 4"/><path class="d-line" d="M70.0 116.0 L259.0 116.0" fill="none" marker-end="url(#q1-call)"/><path class="d-line" d="M260.0 150.0 L449.0 150.0" fill="none" marker-end="url(#q1-call)"/><path class="d-ret" d="M450.0 184.0 L261.0 184.0" fill="none" stroke-dasharray="5 4" marker-end="url(#q1-open)"/><path class="d-line" d="M260.0 214.0 L294.0 214.0 L294.0 230.0 L262.0 230.0" fill="none" marker-end="url(#q1-call)"/><rect class="d-frame" x="110.0" y="196.0" width="310.0" height="52.0" rx="3"/><path class="d-frame-tab" d="M110 196H152.4V208L146.4 214H110Z"/><path class="d-ret" d="M260.0 272.0 L71.0 272.0" fill="none" stroke-dasharray="5 4" marker-end="url(#q1-open)"/><rect class="d-box" x="8.0" y="14.0" width="124.0" height="46.0" rx="5"/><rect class="d-box" x="198.0" y="14.0" width="124.0" height="46.0" rx="5"/><rect class="d-box" x="388.0" y="14.0" width="124.0" height="46.0" rx="5"/><text class="d-title" x="70.0" y="41.0" font-size="11.5" text-anchor="middle" font-weight="600">StudentService</text><text class="d-title" x="260.0" y="41.0" font-size="11.5" text-anchor="middle" font-weight="600">StudentDao</text><text class="d-title" x="450.0" y="33.0" font-size="11.5" text-anchor="middle" font-weight="600">MySQL</text><text class="d-title" x="450.0" y="50.0" font-size="11.5" text-anchor="middle" font-weight="600">database</text><text class="d-label" x="78.0" y="109.0" font-size="11.5" text-anchor="start">findAllStudents()</text><text class="d-label" x="268.0" y="143.0" font-size="11.5" text-anchor="start">SELECT * FROM STUDENT</text><text class="d-rlabel" x="442.0" y="177.0" font-size="11.5" text-anchor="end">rows (ResultSet)</text><text class="d-label" x="302.0" y="224.0" font-size="11.5" text-anchor="start">new Student(…)</text><text class="d-ftag" x="116.0" y="209.0" font-size="10.5" text-anchor="start" font-weight="600">loop</text><text class="d-guard" x="162.0" y="209.0" font-size="10.5" text-anchor="start">[each row]</text><text class="d-rlabel" x="252.0" y="265.0" font-size="11.5" text-anchor="end">List&lt;Student&gt;</text></svg></div><p class="cap">Solid arrows are calls; dashed arrows are the values coming back.</p></div><div class="code"><span class="label-r">Code</span><pre><code><span class="k">public</span> List&lt;Student&gt; findAllStudents() <span class="k">throws</span> DaoException {
+    Connection con = <span class="k">null</span>;  <span class="c">// declared outside try,</span>
+    PreparedStatement ps = <span class="k">null</span>;  <span class="c">// so finally can see them</span>
+    ResultSet rs = <span class="k">null</span>;
+    List&lt;Student&gt; students = <span class="k">new</span> ArrayList&lt;Student&gt;();
+
+    <span class="k">try</span> {
+        con = <span class="k">this</span>.getConnection();  <span class="c">// 1 connect</span>
+        ps = con.prepareStatement(<span class="s">&quot;SELECT * FROM STUDENT&quot;</span>);  <span class="c">// 2 prepare</span>
+        rs = ps.executeQuery();  <span class="c">// 3 execute</span>
+        <span class="k">while</span> (rs.next()) {  <span class="c">// 4 loop</span>
+            students.add(<span class="k">new</span> Student(rs.getInt(<span class="s">&quot;ID&quot;</span>),
+                    rs.getString(<span class="s">&quot;FIRST_NAME&quot;</span>), rs.getString(<span class="s">&quot;EMAIL&quot;</span>)));
+        }
+    } <span class="k">catch</span> (SQLException e) {
+        <span class="k">throw</span> <span class="k">new</span> DaoException(<span class="s">&quot;findAllStudents() &quot;</span> + e.getMessage());
+    } <span class="k">finally</span> {  <span class="c">// 5 close</span>
+        <span class="k">try</span> {
+            <span class="k">if</span> (rs != <span class="k">null</span>) rs.close();
+            <span class="k">if</span> (ps != <span class="k">null</span>) ps.close();
+            <span class="k">if</span> (con != <span class="k">null</span>) freeConnection(con);
+        } <span class="k">catch</span> (SQLException e) {
+            <span class="k">throw</span> <span class="k">new</span> DaoException(<span class="s">&quot;findAllStudents() &quot;</span> + e.getMessage());
+        }
+    }
+    <span class="k">return</span> students;
+}</code></pre><div class="side-note">The strings in <code>rs.getString("FIRST_NAME")</code> are <b>column names from the table</b>, not field names from the Java class.</div></div></div></section>
+<section class="step"><div class="step-head"><h3 id="st-2-3"><span class="sn">2.3</span>Finding a single row</h3><p>Looking up one student by ID changes only three things: a <code>?</code> placeholder in the SQL, a call that fills it, and an <code>if</code> in place of the <code>while</code>, because at most one row can match.</p></div><div class="pair"><div class="fig"><span class="label-l">What changes</span><div class="table-wrap"><table><tr><th>Read all</th><th>Read one</th></tr><tr><td><code>SELECT * FROM STUDENT</code></td><td><code>... WHERE ID = ?</code></td></tr><tr><td>no parameters</td><td><code>ps.setInt(1, id)</code></td></tr><tr><td><code>while (rs.next())</code></td><td><code>if (rs.next())</code></td></tr><tr><td>returns a list</td><td>returns one object or <code>null</code></td></tr></table></div><p class="cap">Placeholders are numbered from 1, not 0.</p></div><div class="code"><span class="label-r">Code</span><pre><code><span class="k">public</span> Student findStudentById(<span class="k">int</span> id) <span class="k">throws</span> DaoException {
+    Connection con = <span class="k">null</span>;
+    PreparedStatement ps = <span class="k">null</span>;
+    ResultSet rs = <span class="k">null</span>;
+    Student student = <span class="k">null</span>;
+    <span class="k">try</span> {
+        con = <span class="k">this</span>.getConnection();
+        ps = con.prepareStatement(<span class="s">&quot;SELECT * FROM STUDENT WHERE ID = ?&quot;</span>);
+        ps.setInt(1, id);  <span class="c">// fill the first ?</span>
+        rs = ps.executeQuery();
+        <span class="k">if</span> (rs.next()) {  <span class="c">// at most one row</span>
+            student = <span class="k">new</span> Student(rs.getInt(<span class="s">&quot;ID&quot;</span>),
+                    rs.getString(<span class="s">&quot;FIRST_NAME&quot;</span>), rs.getString(<span class="s">&quot;EMAIL&quot;</span>));
+        }
+    } <span class="k">catch</span> (SQLException e) {
+        <span class="k">throw</span> <span class="k">new</span> DaoException(<span class="s">&quot;findStudentById() &quot;</span> + e.getMessage());
+    } <span class="k">finally</span> {
+        <span class="c">// same closing block as findAllStudents()</span>
+    }
+    <span class="k">return</span> student;  <span class="c">// null if not found</span>
+}</code></pre></div></div></section>
+<section class="step"><div class="step-head"><h3 id="st-2-4"><span class="sn">2.4</span>Inserting a row</h3><p>An INSERT sends data the other way. The object arrives as a parameter, its values fill the placeholders, and <code>executeUpdate()</code> reports how many rows changed, which becomes a simple <code>true</code> or <code>false</code>.</p></div><div class="pair"><div class="fig figstack"><span class="label-l">Diagram</span><div class="one dscroll"><svg class="diagram" viewBox="0 0 520 254" role="img" aria-label="How addStudent inserts a row" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="q2-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-headf" d="M1 1.5L9 5L1 8.5z"/></marker><marker id="q2-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-heado" d="M1 1.5L9 5L1 8.5" fill="none"/></marker><marker id="q2-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="d-headt" d="M1 1L11 6L1 11z"/></marker></defs><path class="d-life" d="M450 60V244" stroke-dasharray="3 4"/><path class="d-life" d="M260 60V244" stroke-dasharray="3 4"/><path class="d-life" d="M70 60V244" stroke-dasharray="3 4"/><path class="d-line" d="M70.0 116.0 L259.0 116.0" fill="none" marker-end="url(#q2-call)"/><path class="d-line" d="M260.0 150.0 L449.0 150.0" fill="none" marker-end="url(#q2-call)"/><path class="d-ret" d="M450.0 184.0 L261.0 184.0" fill="none" stroke-dasharray="5 4" marker-end="url(#q2-open)"/><path class="d-ret" d="M260.0 218.0 L71.0 218.0" fill="none" stroke-dasharray="5 4" marker-end="url(#q2-open)"/><rect class="d-box" x="8.0" y="14.0" width="124.0" height="46.0" rx="5"/><rect class="d-box" x="198.0" y="14.0" width="124.0" height="46.0" rx="5"/><rect class="d-box" x="388.0" y="14.0" width="124.0" height="46.0" rx="5"/><text class="d-title" x="70.0" y="41.0" font-size="11.5" text-anchor="middle" font-weight="600">StudentService</text><text class="d-title" x="260.0" y="41.0" font-size="11.5" text-anchor="middle" font-weight="600">StudentDao</text><text class="d-title" x="450.0" y="33.0" font-size="11.5" text-anchor="middle" font-weight="600">MySQL</text><text class="d-title" x="450.0" y="50.0" font-size="11.5" text-anchor="middle" font-weight="600">database</text><text class="d-label" x="78.0" y="109.0" font-size="11.5" text-anchor="start">addStudent(student)</text><text class="d-label" x="268.0" y="143.0" font-size="11.5" text-anchor="start">INSERT INTO STUDENT …</text><text class="d-rlabel" x="442.0" y="177.0" font-size="11.5" text-anchor="end">1 row changed</text><text class="d-rlabel" x="252.0" y="211.0" font-size="11.5" text-anchor="end">true</text></svg></div><p class="cap">SELECT uses <code>executeQuery()</code>; INSERT, UPDATE and DELETE use <code>executeUpdate()</code>.</p></div><div class="code"><span class="label-r">Code</span><pre><code><span class="k">public</span> <span class="k">boolean</span> addStudent(Student s) <span class="k">throws</span> DaoException {
+    Connection con = <span class="k">null</span>;
+    PreparedStatement ps = <span class="k">null</span>;
+    <span class="k">int</span> rows = 0;
+    <span class="k">try</span> {
+        con = <span class="k">this</span>.getConnection();
+        ps = con.prepareStatement(
+            <span class="s">&quot;INSERT INTO STUDENT (FIRST_NAME, EMAIL) VALUES (?, ?)&quot;</span>);
+        ps.setString(1, s.getFirstName());
+        ps.setString(2, s.getEmail());
+        rows = ps.executeUpdate();  <span class="c">// number of rows changed</span>
+    } <span class="k">catch</span> (SQLException e) {
+        <span class="k">throw</span> <span class="k">new</span> DaoException(<span class="s">&quot;addStudent() &quot;</span> + e.getMessage());
+    } <span class="k">finally</span> {
+        <span class="k">try</span> {
+            <span class="k">if</span> (ps != <span class="k">null</span>) ps.close();  <span class="c">// no ResultSet here</span>
+            <span class="k">if</span> (con != <span class="k">null</span>) freeConnection(con);
+        } <span class="k">catch</span> (SQLException e) {
+            <span class="k">throw</span> <span class="k">new</span> DaoException(<span class="s">&quot;addStudent() &quot;</span> + e.getMessage());
+        }
+    }
+    <span class="k">return</span> rows &gt; 0;
+}</code></pre><div class="side-note">The ID column is left out of the INSERT because the database fills it with <code>AUTO_INCREMENT</code>.</div></div></div></section>
+<details class="ex"><summary><span class="q">Exercise</span>Write ModuleDao.findAllModules()</summary><div class="ex-body"><div class="pair"><div class="fig figstack"><span class="label-l">Diagram</span><div class="one dscroll"><svg class="diagram" viewBox="0 0 520 308" role="img" aria-label="How findAllModules runs" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="x2-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-headf" d="M1 1.5L9 5L1 8.5z"/></marker><marker id="x2-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-heado" d="M1 1.5L9 5L1 8.5" fill="none"/></marker><marker id="x2-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="d-headt" d="M1 1L11 6L1 11z"/></marker></defs><path class="d-life" d="M450 60V298" stroke-dasharray="3 4"/><path class="d-life" d="M260 60V298" stroke-dasharray="3 4"/><path class="d-life" d="M70 60V298" stroke-dasharray="3 4"/><path class="d-line" d="M70.0 116.0 L259.0 116.0" fill="none" marker-end="url(#x2-call)"/><path class="d-line" d="M260.0 150.0 L449.0 150.0" fill="none" marker-end="url(#x2-call)"/><path class="d-ret" d="M450.0 184.0 L261.0 184.0" fill="none" stroke-dasharray="5 4" marker-end="url(#x2-open)"/><path class="d-line" d="M260.0 214.0 L294.0 214.0 L294.0 230.0 L262.0 230.0" fill="none" marker-end="url(#x2-call)"/><rect class="d-frame" x="110.0" y="196.0" width="310.0" height="52.0" rx="3"/><path class="d-frame-tab" d="M110 196H152.4V208L146.4 214H110Z"/><path class="d-ret" d="M260.0 272.0 L71.0 272.0" fill="none" stroke-dasharray="5 4" marker-end="url(#x2-open)"/><rect class="d-box" x="8.0" y="14.0" width="124.0" height="46.0" rx="5"/><rect class="d-box" x="198.0" y="14.0" width="124.0" height="46.0" rx="5"/><rect class="d-box" x="388.0" y="14.0" width="124.0" height="46.0" rx="5"/><text class="d-title" x="70.0" y="41.0" font-size="11.5" text-anchor="middle" font-weight="600">ModuleService</text><text class="d-title" x="260.0" y="41.0" font-size="11.5" text-anchor="middle" font-weight="600">ModuleDao</text><text class="d-title" x="450.0" y="33.0" font-size="11.5" text-anchor="middle" font-weight="600">MySQL</text><text class="d-title" x="450.0" y="50.0" font-size="11.5" text-anchor="middle" font-weight="600">database</text><text class="d-label" x="78.0" y="109.0" font-size="11.5" text-anchor="start">findAllModules()</text><text class="d-label" x="268.0" y="143.0" font-size="11.5" text-anchor="start">SELECT * FROM MODULE</text><text class="d-rlabel" x="442.0" y="177.0" font-size="11.5" text-anchor="end">rows (ResultSet)</text><text class="d-label" x="302.0" y="224.0" font-size="11.5" text-anchor="start">new Module(…)</text><text class="d-ftag" x="116.0" y="209.0" font-size="10.5" text-anchor="start" font-weight="600">loop</text><text class="d-guard" x="162.0" y="209.0" font-size="10.5" text-anchor="start">[each row]</text><text class="d-rlabel" x="252.0" y="265.0" font-size="11.5" text-anchor="end">List&lt;Module&gt;</text></svg></div></div><div class="code"><span class="label-r">Task</span><p>Write the whole <code>ModuleDao</code> class with <code>findAllModules()</code>. The table has the columns <code>CODE</code>, <code>TITLE</code> and <code>CREDITS</code>. Common slips are a missing <code>throws DaoException</code>, the wrong table name and closing in the wrong order.</p><details class="ans"><summary>Answer</summary><pre><code><span class="k">public</span> <span class="k">class</span> ModuleDao <span class="k">extends</span> Dao {
+
+    <span class="k">public</span> List&lt;Module&gt; findAllModules() <span class="k">throws</span> DaoException {
+        Connection con = <span class="k">null</span>;
+        PreparedStatement ps = <span class="k">null</span>;
+        ResultSet rs = <span class="k">null</span>;
+        List&lt;Module&gt; modules = <span class="k">new</span> ArrayList&lt;Module&gt;();
+        <span class="k">try</span> {
+            con = <span class="k">this</span>.getConnection();
+            ps = con.prepareStatement(<span class="s">&quot;SELECT * FROM MODULE&quot;</span>);
+            rs = ps.executeQuery();
+            <span class="k">while</span> (rs.next()) {
+                modules.add(<span class="k">new</span> Module(rs.getString(<span class="s">&quot;CODE&quot;</span>),
+                        rs.getString(<span class="s">&quot;TITLE&quot;</span>), rs.getInt(<span class="s">&quot;CREDITS&quot;</span>)));
+            }
+        } <span class="k">catch</span> (SQLException e) {
+            <span class="k">throw</span> <span class="k">new</span> DaoException(<span class="s">&quot;findAllModules() &quot;</span> + e.getMessage());
+        } <span class="k">finally</span> {
+            <span class="k">try</span> {
+                <span class="k">if</span> (rs != <span class="k">null</span>) rs.close();
+                <span class="k">if</span> (ps != <span class="k">null</span>) ps.close();
+                <span class="k">if</span> (con != <span class="k">null</span>) freeConnection(con);
+            } <span class="k">catch</span> (SQLException e) {
+                <span class="k">throw</span> <span class="k">new</span> DaoException(<span class="s">&quot;findAllModules() &quot;</span>
+                        + e.getMessage());
+            }
+        }
+        <span class="k">return</span> modules;
+    }
+}</code></pre></details></div></div></div></details>
+<div class="prose"><h2 id="s3"><span class="num">03</span>The service</h2>
+<p class="lead">A service carries out one application operation by calling the DAO and absorbing any database error, so the command above it never has to deal with one. Every service method has the same shape: <mark>declare outside, call inside, return outside</mark>.</p></div>
+<section class="step"><div class="step-head"><h3 id="st-3-1"><span class="sn">3.1</span>A service that holds a DAO</h3><p>The association arrow labelled <code>dao</code> becomes a field, and each arrow from the service to the DAO in the sequence diagram becomes one call inside a <code>try</code> block.</p></div><div class="pair"><div class="fig figstack"><span class="label-l">Diagram</span><div class="one dscroll"><svg class="diagram" viewBox="0 0 520 135" role="img" aria-label="StudentService holds a StudentDao" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="c3-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-headf" d="M1 1.5L9 5L1 8.5z"/></marker><marker id="c3-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-heado" d="M1 1.5L9 5L1 8.5" fill="none"/></marker><marker id="c3-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="d-headt" d="M1 1L11 6L1 11z"/></marker></defs><path class="d-line" d="M300.3 29.0 L356.0 29.0" fill="none" marker-end="url(#c3-open)"/><rect class="d-box key" x="14.0" y="14.0" width="286.3" height="105.0" rx="5"/><path class="d-sep" d="M14.0 44.0H300.3"/><path class="d-sep" d="M14.0 73.0H300.3"/><rect class="d-box" x="356.0" y="14.0" width="150.0" height="30.0" rx="5"/><text class="d-title" x="157.2" y="34.0" font-size="12.5" text-anchor="middle" font-weight="600">StudentService</text><text class="d-mem" x="26.0" y="63.0" font-size="11.5" text-anchor="start">- dao : StudentDao</text><text class="d-mem" x="26.0" y="92.0" font-size="11.5" text-anchor="start">+ getAllStudents() : List&lt;Student&gt;</text><text class="d-mem" x="26.0" y="109.0" font-size="11.5" text-anchor="start">+ addStudent(first, last, email) : boolean</text><text class="d-title" x="431.0" y="34.0" font-size="12.5" text-anchor="middle" font-weight="600">StudentDao</text><text class="d-label" x="328.1" y="21.0" font-size="11.5" text-anchor="middle">dao</text><text class="d-label" x="348.0" y="47.0" font-size="11.5" text-anchor="end">1</text></svg></div><div class="one dscroll"><svg class="diagram" viewBox="0 0 520 254" role="img" aria-label="The service passes the call to the DAO" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="q3-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-headf" d="M1 1.5L9 5L1 8.5z"/></marker><marker id="q3-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-heado" d="M1 1.5L9 5L1 8.5" fill="none"/></marker><marker id="q3-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="d-headt" d="M1 1L11 6L1 11z"/></marker></defs><path class="d-life" d="M450 60V244" stroke-dasharray="3 4"/><path class="d-life" d="M260 60V244" stroke-dasharray="3 4"/><path class="d-life" d="M70 60V244" stroke-dasharray="3 4"/><path class="d-line" d="M70.0 116.0 L259.0 116.0" fill="none" marker-end="url(#q3-call)"/><path class="d-line" d="M260.0 150.0 L449.0 150.0" fill="none" marker-end="url(#q3-call)"/><path class="d-ret" d="M450.0 184.0 L261.0 184.0" fill="none" stroke-dasharray="5 4" marker-end="url(#q3-open)"/><path class="d-ret" d="M260.0 218.0 L71.0 218.0" fill="none" stroke-dasharray="5 4" marker-end="url(#q3-open)"/><rect class="d-box" x="8.0" y="14.0" width="124.0" height="46.0" rx="5"/><rect class="d-box" x="198.0" y="14.0" width="124.0" height="46.0" rx="5"/><rect class="d-box" x="388.0" y="14.0" width="124.0" height="46.0" rx="5"/><text class="d-title" x="70.0" y="33.0" font-size="11.5" text-anchor="middle" font-weight="600">ListStudents</text><text class="d-title" x="70.0" y="50.0" font-size="11.5" text-anchor="middle" font-weight="600">Command</text><text class="d-title" x="260.0" y="41.0" font-size="11.5" text-anchor="middle" font-weight="600">StudentService</text><text class="d-title" x="450.0" y="41.0" font-size="11.5" text-anchor="middle" font-weight="600">StudentDao</text><text class="d-label" x="78.0" y="109.0" font-size="11.5" text-anchor="start">getAllStudents()</text><text class="d-label" x="268.0" y="143.0" font-size="11.5" text-anchor="start">findAllStudents()</text><text class="d-rlabel" x="442.0" y="177.0" font-size="11.5" text-anchor="end">List&lt;Student&gt;</text><text class="d-rlabel" x="252.0" y="211.0" font-size="11.5" text-anchor="end">List&lt;Student&gt; (or null)</text></svg></div><p class="cap">Returning <code>null</code> on failure lets the command tell an error apart from an empty list.</p></div><div class="code"><span class="label-r">Code</span><pre><code><span class="k">package</span> com.example.service;
+
+<span class="k">import</span> java.util.List;
+<span class="k">import</span> com.example.business.Student;
+<span class="k">import</span> com.example.dao.StudentDao;
+<span class="k">import</span> com.example.exceptions.DaoException;
+
+<span class="k">public</span> <span class="k">class</span> StudentService {
+
+    <span class="k">private</span> StudentDao dao = <span class="k">new</span> StudentDao();  <span class="c">// the &quot;dao&quot; arrow</span>
+
+    <span class="k">public</span> List&lt;Student&gt; getAllStudents() {
+        List&lt;Student&gt; students = <span class="k">null</span>;  <span class="c">// declare OUTSIDE try</span>
+        <span class="k">try</span> {
+            students = dao.findAllStudents();  <span class="c">// risky call INSIDE</span>
+        } <span class="k">catch</span> (DaoException e) {
+            e.printStackTrace();
+        }
+        <span class="k">return</span> students;  <span class="c">// return OUTSIDE</span>
+    }
+
+    <span class="k">public</span> <span class="k">boolean</span> addStudent(String firstName, String email) {
+        <span class="c">// the service builds the object, then hands it to the DAO</span>
+        Student s = <span class="k">new</span> Student(0, firstName, email);
+        <span class="k">try</span> {
+            <span class="k">return</span> dao.addStudent(s);
+        } <span class="k">catch</span> (DaoException e) {
+            e.printStackTrace();
+            <span class="k">return</span> <span class="k">false</span>;
+        }
+    }
+}</code></pre><div class="side-note">A variable only exists inside the braces where it is declared. Declared inside <code>try</code>, it would be invisible to the <code>return</code> below it.</div></div></div></section>
+<details class="ex"><summary><span class="q">Exercise</span>Write ModuleService.getAllModules()</summary><div class="ex-body"><div class="pair"><div class="fig figstack"><span class="label-l">Diagram</span><div class="one dscroll"><svg class="diagram" viewBox="0 0 520 254" role="img" aria-label="ModuleService passes the call to ModuleDao" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="x3-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-headf" d="M1 1.5L9 5L1 8.5z"/></marker><marker id="x3-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-heado" d="M1 1.5L9 5L1 8.5" fill="none"/></marker><marker id="x3-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="d-headt" d="M1 1L11 6L1 11z"/></marker></defs><path class="d-life" d="M450 60V244" stroke-dasharray="3 4"/><path class="d-life" d="M260 60V244" stroke-dasharray="3 4"/><path class="d-life" d="M70 60V244" stroke-dasharray="3 4"/><path class="d-line" d="M70.0 116.0 L259.0 116.0" fill="none" marker-end="url(#x3-call)"/><path class="d-line" d="M260.0 150.0 L449.0 150.0" fill="none" marker-end="url(#x3-call)"/><path class="d-ret" d="M450.0 184.0 L261.0 184.0" fill="none" stroke-dasharray="5 4" marker-end="url(#x3-open)"/><path class="d-ret" d="M260.0 218.0 L71.0 218.0" fill="none" stroke-dasharray="5 4" marker-end="url(#x3-open)"/><rect class="d-box" x="8.0" y="14.0" width="124.0" height="46.0" rx="5"/><rect class="d-box" x="198.0" y="14.0" width="124.0" height="46.0" rx="5"/><rect class="d-box" x="388.0" y="14.0" width="124.0" height="46.0" rx="5"/><text class="d-title" x="70.0" y="33.0" font-size="11.5" text-anchor="middle" font-weight="600">ListModules</text><text class="d-title" x="70.0" y="50.0" font-size="11.5" text-anchor="middle" font-weight="600">Command</text><text class="d-title" x="260.0" y="41.0" font-size="11.5" text-anchor="middle" font-weight="600">ModuleService</text><text class="d-title" x="450.0" y="41.0" font-size="11.5" text-anchor="middle" font-weight="600">ModuleDao</text><text class="d-label" x="78.0" y="109.0" font-size="11.5" text-anchor="start">getAllModules()</text><text class="d-label" x="268.0" y="143.0" font-size="11.5" text-anchor="start">findAllModules()</text><text class="d-rlabel" x="442.0" y="177.0" font-size="11.5" text-anchor="end">List&lt;Module&gt;</text><text class="d-rlabel" x="252.0" y="211.0" font-size="11.5" text-anchor="end">List&lt;Module&gt; (or null)</text></svg></div></div><div class="code"><span class="label-r">Task</span><p>Write <code>ModuleService</code> with a private <code>ModuleDao</code> field and a <code>getAllModules()</code> method that follows the diagram.</p><details class="ans"><summary>Answer</summary><pre><code><span class="k">public</span> <span class="k">class</span> ModuleService {
+
+    <span class="k">private</span> ModuleDao dao = <span class="k">new</span> ModuleDao();
+
+    <span class="k">public</span> List&lt;Module&gt; getAllModules() {
+        List&lt;Module&gt; modules = <span class="k">null</span>;
+        <span class="k">try</span> {
+            modules = dao.findAllModules();
+        } <span class="k">catch</span> (DaoException e) {
+            e.printStackTrace();
+        }
+        <span class="k">return</span> modules;
+    }
+}</code></pre></details></div></div></div></details>
+<div class="prose"><h2 id="s4"><span class="num">04</span>The command</h2>
+<p class="lead">A command handles one kind of request. It reads what the user sent, asks a service to do the work, leaves the result in the session, and returns the name of the page to show. It never forwards anywhere itself.</p></div>
+<section class="step"><div class="step-head"><h3 id="st-4-1"><span class="sn">4.1</span>Implementing the Command interface</h3><p>Every command implements the same interface, which is usually provided. Its single method has a fixed signature that is copied exactly into every command.</p></div><div class="pair"><div class="fig figstack"><span class="label-l">Diagram</span><div class="one dscroll"><svg class="diagram" viewBox="0 0 520 234" role="img" aria-label="Command interface and ListStudentsCommand" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="c4-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-headf" d="M1 1.5L9 5L1 8.5z"/></marker><marker id="c4-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-heado" d="M1 1.5L9 5L1 8.5" fill="none"/></marker><marker id="c4-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="d-headt" d="M1 1L11 6L1 11z"/></marker></defs><path class="d-line" d="M114.0 159.0 L114.0 90.0" fill="none" stroke-dasharray="5 4" marker-end="url(#c4-tri)"/><path class="d-line" d="M214.0 174.0 L336.0 174.0" fill="none" stroke-dasharray="5 4" marker-end="url(#c4-open)"/><rect class="d-box" x="14.0" y="14.0" width="270.0" height="75.0" rx="5"/><path class="d-sep" d="M14.0 60.0H284.0"/><rect class="d-box key" x="14.0" y="159.0" width="200.0" height="59.0" rx="5"/><path class="d-sep" d="M14.0 189.0H214.0"/><rect class="d-box" x="336.0" y="159.0" width="170.0" height="30.0" rx="5"/><text class="d-sub" x="149.0" y="33.0" font-size="10.5" text-anchor="middle" font-style="italic">«interface»</text><text class="d-title" x="149.0" y="51.0" font-size="12.5" text-anchor="middle" font-weight="600">Command</text><text class="d-mem" x="26.0" y="79.0" font-size="11.5" text-anchor="start">+ execute(request, response) : String</text><text class="d-title" x="114.0" y="179.0" font-size="12.5" text-anchor="middle" font-weight="600">ListStudentsCommand</text><text class="d-mem" x="26.0" y="208.0" font-size="11.5" text-anchor="start">+ execute(…) : String</text><text class="d-title" x="421.0" y="179.0" font-size="12.5" text-anchor="middle" font-weight="600">StudentService</text><text class="d-label" x="124.0" y="128.0" font-size="11.5" text-anchor="start">implements</text><text class="d-label" x="275.0" y="166.0" font-size="11.5" text-anchor="middle">uses</text></svg></div><p class="cap">A dashed line with a hollow triangle means <code>implements</code>; a dashed open arrow means the class uses another one.</p></div><div class="code"><span class="label-r">Code</span><pre><code><span class="c">// Provided: the interface every command implements</span>
+<span class="k">public</span> <span class="k">interface</span> Command {
+    String execute(HttpServletRequest request,
+                   HttpServletResponse response);
+}
+
+<span class="c">// Yours: the class name is the action value plus &quot;Command&quot;</span>
+<span class="k">public</span> <span class="k">class</span> ListStudentsCommand <span class="k">implements</span> Command {
+
+    <span class="t">@Override</span>
+    <span class="k">public</span> String execute(HttpServletRequest request,
+                          HttpServletResponse response) {
+        <span class="c">// the body follows the sequence diagram</span>
+    }
+}</code></pre><div class="side-note">The factory finds commands by name, so the form value <code>ListStudents</code> requires a class called exactly <code>ListStudentsCommand</code>.</div></div></div></section>
+<section class="step"><div class="step-head"><h3 id="st-4-2"><span class="sn">4.2</span>A command that lists</h3><p>In the sequence diagram the controller calls <code>execute</code>, the command asks the service, and an <code>alt</code> frame splits the outcome into an error branch and a success branch. The frame becomes an <code>if</code> and its <code>else</code>.</p></div><div class="pair"><div class="fig figstack"><span class="label-l">Diagram</span><div class="one dscroll"><svg class="diagram" viewBox="0 0 520 354" role="img" aria-label="How ListStudentsCommand runs" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="q4-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-headf" d="M1 1.5L9 5L1 8.5z"/></marker><marker id="q4-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-heado" d="M1 1.5L9 5L1 8.5" fill="none"/></marker><marker id="q4-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="d-headt" d="M1 1L11 6L1 11z"/></marker></defs><path class="d-life" d="M464 60V344" stroke-dasharray="3 4"/><path class="d-life" d="M352 60V344" stroke-dasharray="3 4"/><path class="d-life" d="M180 60V344" stroke-dasharray="3 4"/><path class="d-life" d="M56 60V344" stroke-dasharray="3 4"/><path class="d-line" d="M56.0 116.0 L179.0 116.0" fill="none" marker-end="url(#q4-call)"/><path class="d-line" d="M180.0 150.0 L463.0 150.0" fill="none" marker-end="url(#q4-call)"/><path class="d-ret" d="M464.0 184.0 L181.0 184.0" fill="none" stroke-dasharray="5 4" marker-end="url(#q4-open)"/><path class="d-ret" d="M180.0 238.0 L57.0 238.0" fill="none" stroke-dasharray="5 4" marker-end="url(#q4-open)"/><path class="d-line" d="M180.0 290.0 L351.0 290.0" fill="none" marker-end="url(#q4-call)"/><path class="d-ret" d="M180.0 324.0 L57.0 324.0" fill="none" stroke-dasharray="5 4" marker-end="url(#q4-open)"/><rect class="d-frame" x="8.0" y="198.0" width="504.0" height="140.0" rx="3"/><path class="d-frame-tab" d="M8 198H43.8V210L37.8 216H8Z"/><path class="d-frame" d="M8 252H512" stroke-dasharray="4 4" fill="none"/><rect class="d-box" x="4.0" y="14.0" width="104.0" height="46.0" rx="5"/><rect class="d-box" x="128.0" y="14.0" width="104.0" height="46.0" rx="5"/><rect class="d-box" x="300.0" y="14.0" width="104.0" height="46.0" rx="5"/><rect class="d-box" x="412.0" y="14.0" width="104.0" height="46.0" rx="5"/><text class="d-title" x="56.0" y="33.0" font-size="11.5" text-anchor="middle" font-weight="600">Front</text><text class="d-title" x="56.0" y="50.0" font-size="11.5" text-anchor="middle" font-weight="600">Controller</text><text class="d-title" x="180.0" y="33.0" font-size="11.5" text-anchor="middle" font-weight="600">ListStudents</text><text class="d-title" x="180.0" y="50.0" font-size="11.5" text-anchor="middle" font-weight="600">Command</text><text class="d-title" x="352.0" y="41.0" font-size="11.5" text-anchor="middle" font-weight="600">HttpSession</text><text class="d-title" x="464.0" y="33.0" font-size="11.5" text-anchor="middle" font-weight="600">Student</text><text class="d-title" x="464.0" y="50.0" font-size="11.5" text-anchor="middle" font-weight="600">Service</text><text class="d-label" x="64.0" y="109.0" font-size="11.5" text-anchor="start">execute(req, resp)</text><text class="d-label" x="188.0" y="143.0" font-size="11.5" text-anchor="start">getAllStudents()</text><text class="d-rlabel" x="456.0" y="177.0" font-size="11.5" text-anchor="end">students</text><text class="d-rlabel" x="172.0" y="231.0" font-size="11.5" text-anchor="end">&quot;/errorPage.jsp&quot;</text><text class="d-label" x="188.0" y="283.0" font-size="11.5" text-anchor="start">setAttribute(&quot;students&quot;, …)</text><text class="d-rlabel" x="172.0" y="317.0" font-size="11.5" text-anchor="end">&quot;/listStudents.jsp&quot;</text><text class="d-ftag" x="14.0" y="211.0" font-size="10.5" text-anchor="start" font-weight="600">alt</text><text class="d-guard" x="192.0" y="211.0" font-size="10.5" text-anchor="start">[students == null]</text><text class="d-guard" x="192.0" y="266.0" font-size="10.5" text-anchor="start">[else]</text></svg></div><p class="cap">The command returns a page name; the controller performs the forward.</p></div><div class="code"><span class="label-r">Code</span><pre><code><span class="k">package</span> com.example.command;
+
+<span class="k">import</span> java.util.List;
+<span class="k">import</span> javax.servlet.http.HttpServletRequest;
+<span class="k">import</span> javax.servlet.http.HttpServletResponse;
+<span class="k">import</span> com.example.business.Student;
+<span class="k">import</span> com.example.service.StudentService;
+
+<span class="k">public</span> <span class="k">class</span> ListStudentsCommand <span class="k">implements</span> Command {
+
+    <span class="t">@Override</span>
+    <span class="k">public</span> String execute(HttpServletRequest request,
+                          HttpServletResponse response) {
+        StudentService studentService = <span class="k">new</span> StudentService();
+
+        List&lt;Student&gt; students = studentService.getAllStudents();
+
+        <span class="k">if</span> (students == <span class="k">null</span>) {  <span class="c">// alt [students == null]</span>
+            <span class="k">return</span> <span class="s">&quot;/errorPage.jsp&quot;</span>;
+        }
+        request.getSession().setAttribute(<span class="s">&quot;students&quot;</span>, students);  <span class="c">// [else]</span>
+        <span class="k">return</span> <span class="s">&quot;/listStudents.jsp&quot;</span>;
+    }
+}</code></pre><div class="side-note">The key <code>"students"</code> is a contract: the JSP must read it back with exactly the same string.</div></div></div></section>
+<section class="step"><div class="step-head"><h3 id="st-4-3"><span class="sn">4.3</span>A command that reads a form</h3><p>Adding a student starts with reading the submitted fields. Each <code>getParameter</code> call names an input from the form, and the value always arrives as a <code>String</code>.</p></div><div class="pair"><div class="fig figstack"><span class="label-l">Diagram</span><div class="one dscroll"><svg class="diagram" viewBox="0 0 520 394" role="img" aria-label="How AddStudentCommand runs" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="q5-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-headf" d="M1 1.5L9 5L1 8.5z"/></marker><marker id="q5-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-heado" d="M1 1.5L9 5L1 8.5" fill="none"/></marker><marker id="q5-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="d-headt" d="M1 1L11 6L1 11z"/></marker></defs><path class="d-life" d="M458 60V384" stroke-dasharray="3 4"/><path class="d-life" d="M316 60V384" stroke-dasharray="3 4"/><path class="d-life" d="M186 60V384" stroke-dasharray="3 4"/><path class="d-life" d="M56 60V384" stroke-dasharray="3 4"/><path class="d-line" d="M186.0 116.0 L315.0 116.0" fill="none" marker-end="url(#q5-call)"/><path class="d-line" d="M316.0 154.0 L57.0 154.0" fill="none" marker-end="url(#q5-call)"/><path class="d-ret" d="M56.0 188.0 L315.0 188.0" fill="none" stroke-dasharray="5 4" marker-end="url(#q5-open)"/><path class="d-line" d="M316.0 226.0 L457.0 226.0" fill="none" marker-end="url(#q5-call)"/><path class="d-ret" d="M458.0 260.0 L317.0 260.0" fill="none" stroke-dasharray="5 4" marker-end="url(#q5-open)"/><path class="d-ret" d="M316.0 312.0 L187.0 312.0" fill="none" stroke-dasharray="5 4" marker-end="url(#q5-open)"/><path class="d-ret" d="M316.0 364.0 L187.0 364.0" fill="none" stroke-dasharray="5 4" marker-end="url(#q5-open)"/><rect class="d-frame" x="128.0" y="274.0" width="384.0" height="104.0" rx="3"/><path class="d-frame-tab" d="M128 274H163.8V286L157.8 292H128Z"/><path class="d-frame" d="M128 326H512" stroke-dasharray="4 4" fill="none"/><rect class="d-box" x="4.0" y="14.0" width="104.0" height="46.0" rx="5"/><rect class="d-box" x="134.0" y="14.0" width="104.0" height="46.0" rx="5"/><rect class="d-box" x="264.0" y="14.0" width="104.0" height="46.0" rx="5"/><rect class="d-box" x="406.0" y="14.0" width="104.0" height="46.0" rx="5"/><text class="d-title" x="56.0" y="41.0" font-size="11.5" text-anchor="middle" font-weight="600">request</text><text class="d-title" x="186.0" y="33.0" font-size="11.5" text-anchor="middle" font-weight="600">Front</text><text class="d-title" x="186.0" y="50.0" font-size="11.5" text-anchor="middle" font-weight="600">Controller</text><text class="d-title" x="316.0" y="33.0" font-size="11.5" text-anchor="middle" font-weight="600">AddStudent</text><text class="d-title" x="316.0" y="50.0" font-size="11.5" text-anchor="middle" font-weight="600">Command</text><text class="d-title" x="458.0" y="33.0" font-size="11.5" text-anchor="middle" font-weight="600">Student</text><text class="d-title" x="458.0" y="50.0" font-size="11.5" text-anchor="middle" font-weight="600">Service</text><text class="d-label" x="194.0" y="109.0" font-size="11.5" text-anchor="start">execute(req, resp)</text><text class="d-label" x="308.0" y="147.0" font-size="11.5" text-anchor="end">getParameter(…) ×3</text><text class="d-rlabel" x="64.0" y="181.0" font-size="11.5" text-anchor="start">first, last, email</text><text class="d-label" x="324.0" y="219.0" font-size="11.5" text-anchor="start">addStudent(…)</text><text class="d-rlabel" x="450.0" y="253.0" font-size="11.5" text-anchor="end">added</text><text class="d-rlabel" x="308.0" y="305.0" font-size="11.5" text-anchor="end">&quot;/listStudents.jsp&quot;</text><text class="d-rlabel" x="308.0" y="357.0" font-size="11.5" text-anchor="end">&quot;/errorPage.jsp&quot;</text><text class="d-ftag" x="134.0" y="287.0" font-size="10.5" text-anchor="start" font-weight="600">alt</text><text class="d-guard" x="330.0" y="287.0" font-size="10.5" text-anchor="start">[added == true]</text><text class="d-guard" x="330.0" y="340.0" font-size="10.5" text-anchor="start">[else]</text></svg></div><p class="cap">Numbers must be converted explicitly, for example with <code>Integer.parseInt(...)</code>.</p></div><div class="code"><span class="label-r">Code</span><pre><code><span class="k">public</span> <span class="k">class</span> AddStudentCommand <span class="k">implements</span> Command {
+
+    <span class="t">@Override</span>
+    <span class="k">public</span> String execute(HttpServletRequest request,
+                          HttpServletResponse response) {
+        StudentService studentService = <span class="k">new</span> StudentService();
+
+        <span class="c">// each name matches an &lt;input name=&quot;...&quot;&gt; in the form</span>
+        String firstName = request.getParameter(<span class="s">&quot;firstName&quot;</span>);
+        String email = request.getParameter(<span class="s">&quot;email&quot;</span>);
+
+        <span class="k">if</span> (firstName == <span class="k">null</span> || firstName.isEmpty()) {
+            <span class="k">return</span> <span class="s">&quot;/addStudent.jsp&quot;</span>;  <span class="c">// back to the form</span>
+        }
+
+        <span class="k">boolean</span> added = studentService.addStudent(firstName, email);
+
+        <span class="k">if</span> (added) {  <span class="c">// alt [added == true]</span>
+            request.getSession().setAttribute(<span class="s">&quot;students&quot;</span>,
+                    studentService.getAllStudents());
+            <span class="k">return</span> <span class="s">&quot;/listStudents.jsp&quot;</span>;
+        }
+        <span class="k">return</span> <span class="s">&quot;/errorPage.jsp&quot;</span>;  <span class="c">// [else]</span>
+    }
+}
+
+<span class="c">// a numeric field, guarded against bad input</span>
+<span class="k">int</span> credits;
+<span class="k">try</span> {
+    credits = Integer.parseInt(request.getParameter(<span class="s">&quot;credits&quot;</span>));
+} <span class="k">catch</span> (NumberFormatException e) {
+    <span class="k">return</span> <span class="s">&quot;/errorPage.jsp&quot;</span>;
+}</code></pre></div></div></section>
+<details class="ex"><summary><span class="q">Exercise</span>Write ListModulesCommand</summary><div class="ex-body"><div class="pair"><div class="fig figstack"><span class="label-l">Diagram</span><div class="one dscroll"><svg class="diagram" viewBox="0 0 520 354" role="img" aria-label="How ListModulesCommand runs" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="x4-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-headf" d="M1 1.5L9 5L1 8.5z"/></marker><marker id="x4-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-heado" d="M1 1.5L9 5L1 8.5" fill="none"/></marker><marker id="x4-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="d-headt" d="M1 1L11 6L1 11z"/></marker></defs><path class="d-life" d="M464 60V344" stroke-dasharray="3 4"/><path class="d-life" d="M352 60V344" stroke-dasharray="3 4"/><path class="d-life" d="M180 60V344" stroke-dasharray="3 4"/><path class="d-life" d="M56 60V344" stroke-dasharray="3 4"/><path class="d-line" d="M56.0 116.0 L179.0 116.0" fill="none" marker-end="url(#x4-call)"/><path class="d-line" d="M180.0 150.0 L463.0 150.0" fill="none" marker-end="url(#x4-call)"/><path class="d-ret" d="M464.0 184.0 L181.0 184.0" fill="none" stroke-dasharray="5 4" marker-end="url(#x4-open)"/><path class="d-ret" d="M180.0 238.0 L57.0 238.0" fill="none" stroke-dasharray="5 4" marker-end="url(#x4-open)"/><path class="d-line" d="M180.0 290.0 L351.0 290.0" fill="none" marker-end="url(#x4-call)"/><path class="d-ret" d="M180.0 324.0 L57.0 324.0" fill="none" stroke-dasharray="5 4" marker-end="url(#x4-open)"/><rect class="d-frame" x="8.0" y="198.0" width="504.0" height="140.0" rx="3"/><path class="d-frame-tab" d="M8 198H43.8V210L37.8 216H8Z"/><path class="d-frame" d="M8 252H512" stroke-dasharray="4 4" fill="none"/><rect class="d-box" x="4.0" y="14.0" width="104.0" height="46.0" rx="5"/><rect class="d-box" x="128.0" y="14.0" width="104.0" height="46.0" rx="5"/><rect class="d-box" x="300.0" y="14.0" width="104.0" height="46.0" rx="5"/><rect class="d-box" x="412.0" y="14.0" width="104.0" height="46.0" rx="5"/><text class="d-title" x="56.0" y="33.0" font-size="11.5" text-anchor="middle" font-weight="600">Front</text><text class="d-title" x="56.0" y="50.0" font-size="11.5" text-anchor="middle" font-weight="600">Controller</text><text class="d-title" x="180.0" y="33.0" font-size="11.5" text-anchor="middle" font-weight="600">ListModules</text><text class="d-title" x="180.0" y="50.0" font-size="11.5" text-anchor="middle" font-weight="600">Command</text><text class="d-title" x="352.0" y="41.0" font-size="11.5" text-anchor="middle" font-weight="600">HttpSession</text><text class="d-title" x="464.0" y="33.0" font-size="11.5" text-anchor="middle" font-weight="600">Module</text><text class="d-title" x="464.0" y="50.0" font-size="11.5" text-anchor="middle" font-weight="600">Service</text><text class="d-label" x="64.0" y="109.0" font-size="11.5" text-anchor="start">execute(req, resp)</text><text class="d-label" x="188.0" y="143.0" font-size="11.5" text-anchor="start">getAllModules()</text><text class="d-rlabel" x="456.0" y="177.0" font-size="11.5" text-anchor="end">modules</text><text class="d-rlabel" x="172.0" y="231.0" font-size="11.5" text-anchor="end">&quot;/errorPage.jsp&quot;</text><text class="d-label" x="188.0" y="283.0" font-size="11.5" text-anchor="start">setAttribute(&quot;modules&quot;, …)</text><text class="d-rlabel" x="172.0" y="317.0" font-size="11.5" text-anchor="end">&quot;/listModules.jsp&quot;</text><text class="d-ftag" x="14.0" y="211.0" font-size="10.5" text-anchor="start" font-weight="600">alt</text><text class="d-guard" x="192.0" y="211.0" font-size="10.5" text-anchor="start">[modules == null]</text><text class="d-guard" x="192.0" y="266.0" font-size="10.5" text-anchor="start">[else]</text></svg></div></div><div class="code"><span class="label-r">Task</span><p>Write <code>ListModulesCommand</code> so that it follows the diagram, including both branches of the <code>alt</code> frame.</p><details class="ans"><summary>Answer</summary><pre><code><span class="k">public</span> <span class="k">class</span> ListModulesCommand <span class="k">implements</span> Command {
+
+    <span class="t">@Override</span>
+    <span class="k">public</span> String execute(HttpServletRequest request,
+                          HttpServletResponse response) {
+        ModuleService moduleService = <span class="k">new</span> ModuleService();
+        List&lt;Module&gt; modules = moduleService.getAllModules();
+
+        <span class="k">if</span> (modules == <span class="k">null</span>) {
+            <span class="k">return</span> <span class="s">&quot;/errorPage.jsp&quot;</span>;
+        }
+        request.getSession().setAttribute(<span class="s">&quot;modules&quot;</span>, modules);
+        <span class="k">return</span> <span class="s">&quot;/listModules.jsp&quot;</span>;
+    }
+}</code></pre></details></div></div></div></details>
+<div class="prose"><h2 id="s5"><span class="num">05</span>The views and the factory rule</h2>
+<p class="lead">The JSPs sit at both ends of a request: a form starts it and a page shows its result. They connect to the Java through plain strings, and <mark>a single mismatched letter in any of them breaks the feature</mark>.</p></div>
+<section class="step"><div class="step-head"><h3 id="st-5-1"><span class="sn">5.1</span>Forms and result pages</h3><p>The form posts to <code>FrontController</code>, its hidden <code>action</code> field names the command, and each input name is read back by <code>getParameter</code>. The result page then reads whatever the command left in the session.</p></div><div class="pair"><div class="fig figstack"><span class="label-l">Diagram</span><div class="one dscroll"><svg class="diagram" viewBox="0 0 520 367.0" role="img" aria-label="Strings that must match between files" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="f1-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-headf" d="M1 1.5L9 5L1 8.5z"/></marker><marker id="f1-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-heado" d="M1 1.5L9 5L1 8.5" fill="none"/></marker><marker id="f1-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="d-headt" d="M1 1L11 6L1 11z"/></marker></defs><path class="d-line" d="M132.0 71.0 L132.0 157.0" fill="none" marker-end="url(#f1-call)"/><path class="d-line" d="M132.0 211.0 L132.0 297.0" fill="none" marker-end="url(#f1-call)"/><rect class="d-box" x="14.0" y="17.0" width="236.0" height="54.0" rx="5"/><rect class="d-box key" x="14.0" y="157.0" width="236.0" height="54.0" rx="5"/><rect class="d-box" x="14.0" y="297.0" width="236.0" height="54.0" rx="5"/><text class="d-title" x="132.0" y="41.0" font-size="12.5" text-anchor="middle" font-weight="600">addStudent.jsp</text><text class="d-sub" x="132.0" y="58.0" font-size="11" text-anchor="middle">the form</text><text class="d-title" x="132.0" y="181.0" font-size="12.5" text-anchor="middle" font-weight="600">AddStudentCommand</text><text class="d-sub" x="132.0" y="198.0" font-size="11" text-anchor="middle">reads the form</text><text class="d-title" x="132.0" y="321.0" font-size="12.5" text-anchor="middle" font-weight="600">listStudents.jsp</text><text class="d-sub" x="132.0" y="338.0" font-size="11" text-anchor="middle">shows the list</text><text class="d-label" x="146.0" y="91.0" font-size="11.5" text-anchor="start">action value  AddStudent</text><text class="d-mem" x="146.0" y="108.0" font-size="11.5" text-anchor="start">→ class AddStudentCommand</text><text class="d-label" x="146.0" y="130.0" font-size="11.5" text-anchor="start">input name  firstName</text><text class="d-mem" x="146.0" y="147.0" font-size="11.5" text-anchor="start">→ getParameter(&quot;firstName&quot;)</text><text class="d-label" x="146.0" y="244.0" font-size="11.5" text-anchor="start">setAttribute(&quot;students&quot;, …)</text><text class="d-mem" x="146.0" y="261.0" font-size="11.5" text-anchor="start">→ getAttribute(&quot;students&quot;)</text></svg></div><p class="cap">Three string contracts join the files together.</p></div><div class="code"><span class="label-r">Code</span><pre><code><span class="c">&lt;!-- addStudent.jsp --&gt;</span>
+&lt;form action=<span class="s">&quot;FrontController&quot;</span> method=<span class="s">&quot;post&quot;</span>&gt;
+    First name: &lt;input type=<span class="s">&quot;text&quot;</span> name=<span class="s">&quot;firstName&quot;</span> /&gt;
+    Email: &lt;input type=<span class="s">&quot;text&quot;</span> name=<span class="s">&quot;email&quot;</span> /&gt;
+    &lt;input type=<span class="s">&quot;hidden&quot;</span> name=<span class="s">&quot;action&quot;</span> value=<span class="s">&quot;AddStudent&quot;</span> /&gt;
+    &lt;input type=<span class="s">&quot;submit&quot;</span> value=<span class="s">&quot;Add student&quot;</span> /&gt;
+&lt;/form&gt;
+
+<span class="c">&lt;!-- a link can start a request too --&gt;</span>
+&lt;a href=<span class="s">&quot;FrontController?action=ListStudents&quot;</span>&gt;All students&lt;/a&gt;</code></pre><pre><code><span class="k">&lt;%@</span> page import=<span class="s">&quot;java.util.List&quot;</span> <span class="k">%&gt;</span>
+<span class="k">&lt;%@</span> page import=<span class="s">&quot;com.example.business.Student&quot;</span> <span class="k">%&gt;</span>
+
+&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Email&lt;/th&gt;&lt;/tr&gt;
+<span class="k">&lt;%</span>
+    List&lt;Student&gt; students = (List&lt;Student&gt;) session.getAttribute(<span class="s">&quot;students&quot;</span>);
+    if (students != null) {
+        for (Student s : students) {
+<span class="k">%&gt;</span>
+  &lt;tr&gt;&lt;td&gt;<span class="k">&lt;%=</span> s.getFirstName() <span class="k">%&gt;</span>&lt;/td&gt;&lt;td&gt;<span class="k">&lt;%=</span> s.getEmail() <span class="k">%&gt;</span>&lt;/td&gt;&lt;/tr&gt;
+<span class="k">&lt;%</span>
+        }
+    }
+<span class="k">%&gt;</span>
+&lt;/table&gt;</code></pre><div class="table-wrap"><table><tr><th>Tag</th><th>Purpose</th></tr><tr><td><code>&lt;%@ page import %&gt;</code></td><td>imports a class</td></tr><tr><td><code>&lt;% ... %&gt;</code></td><td>runs Java, prints nothing</td></tr><tr><td><code>&lt;%= ... %&gt;</code></td><td>prints a value, no semicolon</td></tr></table></div></div></div></section>
+<section class="step"><div class="step-head"><h3 id="st-5-2"><span class="sn">5.2</span>How the factory finds a command</h3><p>The command factory is normally provided and never edited. It builds a full class name from the action value and loads that class, which is why the naming rule matters so much.</p></div><div class="pair"><div class="fig figstack"><span class="label-l">Diagram</span><div class="one dscroll"><svg class="diagram" viewBox="0 0 520 303.0" role="img" aria-label="How the factory turns an action into a class" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="f2-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-headf" d="M1 1.5L9 5L1 8.5z"/></marker><marker id="f2-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-heado" d="M1 1.5L9 5L1 8.5" fill="none"/></marker><marker id="f2-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="d-headt" d="M1 1L11 6L1 11z"/></marker></defs><path class="d-line" d="M132.0 65.0 L132.0 123.0" fill="none" marker-end="url(#f2-call)"/><path class="d-ret" d="M132.0 177.0 L132.0 237.0" fill="none" stroke-dasharray="5 4" marker-end="url(#f2-open)"/><rect class="d-box" x="14.0" y="15.0" width="236.0" height="50.0" rx="5"/><rect class="d-box key" x="14.0" y="123.0" width="236.0" height="54.0" rx="5"/><rect class="d-box" x="14.0" y="237.0" width="236.0" height="50.0" rx="5"/><text class="d-title" x="132.0" y="44.5" font-size="12.5" text-anchor="middle" font-weight="600">action = &quot;ListModules&quot;</text><text class="d-title" x="132.0" y="147.0" font-size="12.5" text-anchor="middle" font-weight="600">CommandFactory</text><text class="d-sub" x="132.0" y="164.0" font-size="11" text-anchor="middle">adds package and suffix</text><text class="d-title" x="132.0" y="266.5" font-size="12.5" text-anchor="middle" font-weight="600">ListModulesCommand</text><text class="d-label" x="146.0" y="100.0" font-size="11.5" text-anchor="start">createCommand(action)</text><text class="d-mem" x="146.0" y="202.0" font-size="11.5" text-anchor="start">creates &quot;com.example.command.&quot;</text><text class="d-mem" x="146.0" y="219.0" font-size="11.5" text-anchor="start">+ action + &quot;Command&quot;</text></svg></div><p class="cap">The class must be public, in <code>com.example.command</code>, with a no-argument constructor.</p></div><div class="code"><span class="label-r">Code</span><pre><code><span class="c">// inside the provided CommandFactory</span>
+<span class="k">public</span> synchronized Command createCommand(String commandStr)
+        <span class="k">throws</span> CommandCreationException {
+    <span class="k">try</span> {
+        Class theClass =
+            Class.forName(<span class="s">&quot;com.example.command.&quot;</span> + commandStr + <span class="s">&quot;Command&quot;</span>);
+        Object theObject = theClass.getDeclaredConstructor().newInstance();
+        <span class="k">return</span> (Command) theObject;
+    } <span class="k">catch</span> (Exception e) {
+        <span class="k">throw</span> <span class="k">new</span> CommandCreationException(<span class="s">&quot;Factory: &quot;</span> + e.getMessage());
+    }
+}</code></pre><div class="side-note">A wildcard import such as <code>com.example.business.*</code> clashes with Java's own <code>java.lang.Module</code>. <b>Import Module by its full name.</b></div></div></div></section>
+<details class="ex"><summary><span class="q">Exercise</span>Write a menu button and the module table</summary><div class="ex-body"><div class="pair"><div class="fig figstack"><span class="label-l">Diagram</span><div class="one dscroll"><svg class="diagram" viewBox="0 0 520 303.0" role="img" aria-label="How the factory turns an action into a class" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="f2-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-headf" d="M1 1.5L9 5L1 8.5z"/></marker><marker id="f2-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-heado" d="M1 1.5L9 5L1 8.5" fill="none"/></marker><marker id="f2-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="d-headt" d="M1 1L11 6L1 11z"/></marker></defs><path class="d-line" d="M132.0 65.0 L132.0 123.0" fill="none" marker-end="url(#f2-call)"/><path class="d-ret" d="M132.0 177.0 L132.0 237.0" fill="none" stroke-dasharray="5 4" marker-end="url(#f2-open)"/><rect class="d-box" x="14.0" y="15.0" width="236.0" height="50.0" rx="5"/><rect class="d-box key" x="14.0" y="123.0" width="236.0" height="54.0" rx="5"/><rect class="d-box" x="14.0" y="237.0" width="236.0" height="50.0" rx="5"/><text class="d-title" x="132.0" y="44.5" font-size="12.5" text-anchor="middle" font-weight="600">action = &quot;ListModules&quot;</text><text class="d-title" x="132.0" y="147.0" font-size="12.5" text-anchor="middle" font-weight="600">CommandFactory</text><text class="d-sub" x="132.0" y="164.0" font-size="11" text-anchor="middle">adds package and suffix</text><text class="d-title" x="132.0" y="266.5" font-size="12.5" text-anchor="middle" font-weight="600">ListModulesCommand</text><text class="d-label" x="146.0" y="100.0" font-size="11.5" text-anchor="start">createCommand(action)</text><text class="d-mem" x="146.0" y="202.0" font-size="11.5" text-anchor="start">creates &quot;com.example.command.&quot;</text><text class="d-mem" x="146.0" y="219.0" font-size="11.5" text-anchor="start">+ action + &quot;Command&quot;</text></svg></div></div><div class="code"><span class="label-r">Task</span><p>Write a form button that triggers <code>ListModulesCommand</code>, then the loop for <code>listModules.jsp</code> that prints one row per module showing its title and credits.</p><details class="ans"><summary>Answer</summary><pre><code>&lt;form action=<span class="s">&quot;FrontController&quot;</span> method=<span class="s">&quot;post&quot;</span>&gt;
+    &lt;input type=<span class="s">&quot;hidden&quot;</span> name=<span class="s">&quot;action&quot;</span> value=<span class="s">&quot;ListModules&quot;</span> /&gt;
+    &lt;input type=<span class="s">&quot;submit&quot;</span> value=<span class="s">&quot;Show all modules&quot;</span> /&gt;
+&lt;/form&gt;</code></pre><pre><code><span class="k">&lt;%@</span> page import=<span class="s">&quot;java.util.List&quot;</span> <span class="k">%&gt;</span>
+<span class="k">&lt;%@</span> page import=<span class="s">&quot;com.example.business.Module&quot;</span> <span class="k">%&gt;</span>
+<span class="k">&lt;%</span>
+    List&lt;Module&gt; modules = (List&lt;Module&gt;) session.getAttribute(<span class="s">&quot;modules&quot;</span>);
+    if (modules != null) {
+        for (Module m : modules) {
+<span class="k">%&gt;</span>
+  &lt;tr&gt;&lt;td&gt;<span class="k">&lt;%=</span> m.getTitle() <span class="k">%&gt;</span>&lt;/td&gt;&lt;td&gt;<span class="k">&lt;%=</span> m.getCredits() <span class="k">%&gt;</span>&lt;/td&gt;&lt;/tr&gt;
+<span class="k">&lt;%</span>
+        }
+    }
+<span class="k">%&gt;</span></code></pre></details></div></div></div></details>
+<div class="prose"><h2 id="s6"><span class="num">06</span>Associations</h2>
+<p class="lead">An association is a field that refers to other objects. When the multiplicity is <code>0..*</code>, the field is a list, and the class gains small methods to add to it and read from it.</p></div>
+<section class="step"><div class="step-head"><h3 id="st-6-1"><span class="sn">6.1</span>A one-to-many association</h3><p>The arrow from <code>Student</code> to <code>Module</code>, labelled <code>modules</code> with multiplicity <code>0..*</code>, becomes a list field initialised straight away, so it is never <code>null</code>.</p></div><div class="pair"><div class="fig figstack"><span class="label-l">Diagram</span><div class="one dscroll"><svg class="diagram" viewBox="0 0 520 186" role="img" aria-label="Student has zero or more Modules" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="c6-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-headf" d="M1 1.5L9 5L1 8.5z"/></marker><marker id="c6-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-heado" d="M1 1.5L9 5L1 8.5" fill="none"/></marker><marker id="c6-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="d-headt" d="M1 1L11 6L1 11z"/></marker></defs><path class="d-line" d="M220.4 64.0 L338.0 64.0" fill="none" marker-end="url(#c6-open)"/><rect class="d-box key" x="14.0" y="14.0" width="206.4" height="156.0" rx="5"/><path class="d-sep" d="M14.0 44.0H220.4"/><path class="d-sep" d="M14.0 107.0H220.4"/><rect class="d-box" x="338.0" y="14.0" width="168.0" height="105.0" rx="5"/><path class="d-sep" d="M338.0 44.0H506.0"/><path class="d-sep" d="M338.0 90.0H506.0"/><text class="d-title" x="117.2" y="34.0" font-size="12.5" text-anchor="middle" font-weight="600">Student</text><text class="d-mem" x="26.0" y="63.0" font-size="11.5" text-anchor="start">- id : int</text><text class="d-mem" x="26.0" y="80.0" font-size="11.5" text-anchor="start">- firstName : String</text><text class="d-mem" x="26.0" y="97.0" font-size="11.5" text-anchor="start">- modules : List&lt;Module&gt;</text><text class="d-mem" x="26.0" y="126.0" font-size="11.5" text-anchor="start">+ addModule(m : Module)</text><text class="d-mem" x="26.0" y="143.0" font-size="11.5" text-anchor="start">+ getModules() : List&lt;Module&gt;</text><text class="d-mem" x="26.0" y="160.0" font-size="11.5" text-anchor="start">+ getTotalCredits() : int</text><text class="d-title" x="422.0" y="34.0" font-size="12.5" text-anchor="middle" font-weight="600">Module</text><text class="d-mem" x="350.0" y="63.0" font-size="11.5" text-anchor="start">- code : String</text><text class="d-mem" x="350.0" y="80.0" font-size="11.5" text-anchor="start">- credits : int</text><text class="d-mem" x="350.0" y="109.0" font-size="11.5" text-anchor="start">+ getCredits() : int</text><text class="d-label" x="228.4" y="56.0" font-size="11.5" text-anchor="start">modules</text><text class="d-label" x="330.0" y="82.0" font-size="11.5" text-anchor="end">0..*</text></svg></div><p class="cap">The role name on the arrow, <code>modules</code>, becomes the field name.</p></div><div class="code"><span class="label-r">Code</span><pre><code><span class="k">public</span> <span class="k">class</span> Student <span class="k">implements</span> Serializable {
+
+    <span class="k">private</span> <span class="k">int</span> id;
+    <span class="k">private</span> String firstName;
+    <span class="c">// the 0..* association</span>
+    <span class="k">private</span> List&lt;Module&gt; modules = <span class="k">new</span> ArrayList&lt;Module&gt;();
+
+    <span class="k">public</span> <span class="k">void</span> addModule(Module m) {
+        <span class="k">if</span> (m != <span class="k">null</span> &amp;&amp; !modules.contains(m)) {  <span class="c">// no duplicates</span>
+            modules.add(m);
+        }
+    }
+
+    <span class="k">public</span> List&lt;Module&gt; getModules() {
+        <span class="k">return</span> modules;
+    }
+
+    <span class="k">public</span> <span class="k">int</span> getTotalCredits() {  <span class="c">// a question the student answers itself</span>
+        <span class="k">int</span> total = 0;
+        <span class="k">for</span> (Module m : modules) {
+            total += m.getCredits();
+        }
+        <span class="k">return</span> total;
+    }
+}</code></pre></div></div></section>
+<section class="step"><div class="step-head"><h3 id="st-6-2"><span class="sn">6.2</span>Linking objects at runtime</h3><p>The database stores the link in a join table, so the service fetches the student, fetches their modules with a JOIN, and connects them with <code>addModule</code> inside a loop.</p></div><div class="pair"><div class="fig figstack"><span class="label-l">Diagram</span><div class="one dscroll"><svg class="diagram" viewBox="0 0 520 382" role="img" aria-label="How the service links modules to a student" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="q6-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-headf" d="M1 1.5L9 5L1 8.5z"/></marker><marker id="q6-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-heado" d="M1 1.5L9 5L1 8.5" fill="none"/></marker><marker id="q6-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="d-headt" d="M1 1L11 6L1 11z"/></marker></defs><path class="d-life" d="M470 60V372" stroke-dasharray="3 4"/><path class="d-life" d="M368 60V372" stroke-dasharray="3 4"/><path class="d-life" d="M196 60V372" stroke-dasharray="3 4"/><path class="d-line" d="M6.0 116.0 L195.0 116.0" fill="none" marker-end="url(#q6-call)"/><path class="d-line" d="M196.0 154.0 L367.0 154.0" fill="none" marker-end="url(#q6-call)"/><path class="d-ret" d="M368.0 188.0 L197.0 188.0" fill="none" stroke-dasharray="5 4" marker-end="url(#q6-open)"/><path class="d-line" d="M196.0 226.0 L367.0 226.0" fill="none" marker-end="url(#q6-call)"/><path class="d-ret" d="M368.0 260.0 L197.0 260.0" fill="none" stroke-dasharray="5 4" marker-end="url(#q6-open)"/><path class="d-line" d="M196.0 312.0 L469.0 312.0" fill="none" marker-end="url(#q6-call)"/><rect class="d-frame" x="150.0" y="274.0" width="362.0" height="52.0" rx="3"/><path class="d-frame-tab" d="M150 274H192.4V286L186.4 292H150Z"/><path class="d-ret" d="M196.0 352.0 L7.0 352.0" fill="none" stroke-dasharray="5 4" marker-end="url(#q6-open)"/><rect class="d-box" x="134.0" y="14.0" width="124.0" height="46.0" rx="5"/><rect class="d-box" x="318.0" y="14.0" width="100.0" height="46.0" rx="5"/><rect class="d-box" x="430.0" y="14.0" width="80.0" height="46.0" rx="5"/><text class="d-title" x="196.0" y="41.0" font-size="11.5" text-anchor="middle" font-weight="600">StudentService</text><text class="d-title" x="368.0" y="41.0" font-size="11.5" text-anchor="middle" font-weight="600">StudentDao</text><text class="d-title" x="470.0" y="41.0" font-size="11.5" text-anchor="middle" font-weight="600">student</text><text class="d-label" x="14.0" y="109.0" font-size="11.5" text-anchor="start">getStudentWithModules(id)</text><text class="d-label" x="204.0" y="147.0" font-size="11.5" text-anchor="start">findStudentById(id)</text><text class="d-rlabel" x="360.0" y="181.0" font-size="11.5" text-anchor="end">student</text><text class="d-label" x="204.0" y="219.0" font-size="11.5" text-anchor="start">findModulesForStudent(id)</text><text class="d-rlabel" x="360.0" y="253.0" font-size="11.5" text-anchor="end">modules</text><text class="d-label" x="204.0" y="305.0" font-size="11.5" text-anchor="start">addModule(m)</text><text class="d-ftag" x="156.0" y="287.0" font-size="10.5" text-anchor="start" font-weight="600">loop</text><text class="d-guard" x="222.0" y="287.0" font-size="10.5" text-anchor="start">[each m in modules]</text><text class="d-rlabel" x="188.0" y="345.0" font-size="11.5" text-anchor="end">student</text></svg></div><p class="cap">The <code>loop</code> frame becomes a <code>for</code> loop.</p></div><div class="code"><span class="label-r">Code</span><pre><code><span class="c">// StudentService</span>
+<span class="k">public</span> Student getStudentWithModules(<span class="k">int</span> id) {
+    Student student = <span class="k">null</span>;
+    <span class="k">try</span> {
+        student = dao.findStudentById(id);
+        <span class="k">if</span> (student != <span class="k">null</span>) {
+            List&lt;Module&gt; modules = dao.findModulesForStudent(id);
+            <span class="k">for</span> (Module m : modules) {  <span class="c">// loop [each m in modules]</span>
+                student.addModule(m);
+            }
+        }
+    } <span class="k">catch</span> (DaoException e) {
+        e.printStackTrace();
+    }
+    <span class="k">return</span> student;
+}</code></pre><pre><code><span class="c">-- StudentDao.findModulesForStudent(id) runs this query</span>
+<span class="k">SELECT</span> M.CODE, M.TITLE, M.CREDITS
+<span class="k">FROM</span> MODULE M
+<span class="k">JOIN</span> ENROLMENT E <span class="k">ON</span> E.MODULE_CODE = M.CODE
+<span class="k">WHERE</span> E.STUDENT_ID = ?</code></pre></div></div></section>
+<section class="step"><div class="step-head"><h3 id="st-6-3"><span class="sn">6.3</span>Talking only to neighbours</h3><p>The Law of Demeter says an object should only call methods on itself, its parameters, objects it creates and its own fields. A letting company that reaches past its properties to the apartments breaks the rule, so each property adds up its own rent instead.</p></div><div class="pair"><div class="fig figstack"><span class="label-l">Diagram</span><div class="one dscroll"><svg class="diagram" viewBox="0 0 520 280" role="img" aria-label="Each class only talks to its neighbour" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="c7-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-headf" d="M1 1.5L9 5L1 8.5z"/></marker><marker id="c7-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-heado" d="M1 1.5L9 5L1 8.5" fill="none"/></marker><marker id="c7-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="d-headt" d="M1 1L11 6L1 11z"/></marker></defs><path class="d-line" d="M240.0 66.0 L280.0 66.0" fill="none" marker-end="url(#c7-open)"/><path class="d-line" d="M393.0 102.0 L393.0 188.0" fill="none" marker-end="url(#c7-open)"/><path class="d-bad" d="M127.0 102.0 L127.0 226.0 L280.0 226.0" fill="none" stroke-dasharray="5 4" marker-end="url(#c7-open)"/><rect class="d-box" x="14.0" y="14.0" width="226.0" height="88.0" rx="5"/><path class="d-sep" d="M14.0 44.0H240.0"/><path class="d-sep" d="M14.0 73.0H240.0"/><rect class="d-box key" x="280.0" y="14.0" width="226.0" height="88.0" rx="5"/><path class="d-sep" d="M280.0 44.0H506.0"/><path class="d-sep" d="M280.0 73.0H506.0"/><rect class="d-box" x="280.0" y="188.0" width="226.0" height="76.0" rx="5"/><path class="d-sep" d="M280.0 218.0H506.0"/><text class="d-title" x="127.0" y="34.0" font-size="12.5" text-anchor="middle" font-weight="600">LettingCompany</text><text class="d-mem" x="26.0" y="63.0" font-size="11.5" text-anchor="start">- properties : List&lt;Property&gt;</text><text class="d-mem" x="26.0" y="92.0" font-size="11.5" text-anchor="start">+ computeTotalMonthlyRent()</text><text class="d-title" x="393.0" y="34.0" font-size="12.5" text-anchor="middle" font-weight="600">Property</text><text class="d-mem" x="292.0" y="63.0" font-size="11.5" text-anchor="start">- apartments : List&lt;Apartment&gt;</text><text class="d-mem" x="292.0" y="92.0" font-size="11.5" text-anchor="start">+ computeMonthlyRent()</text><text class="d-title" x="393.0" y="208.0" font-size="12.5" text-anchor="middle" font-weight="600">Apartment</text><text class="d-mem" x="292.0" y="237.0" font-size="11.5" text-anchor="start">+ isOccupied() : boolean</text><text class="d-mem" x="292.0" y="254.0" font-size="11.5" text-anchor="start">+ getMonthlyRent() : double</text><text class="d-label" x="260.0" y="58.0" font-size="11.5" text-anchor="middle">0..*</text><text class="d-label" x="403.0" y="149.0" font-size="11.5" text-anchor="start">0..*</text><text class="d-bad-t" x="137.0" y="166.0" font-size="11.5" text-anchor="start">no direct call</text></svg></div><p class="cap">A message between two classes needs an association between them.</p></div><div class="code"><span class="label-r">Code</span><pre><code><span class="c">// LettingCompany asks only its neighbour, Property</span>
+<span class="k">public</span> <span class="k">double</span> computeTotalMonthlyRent() {
+    <span class="k">double</span> total = 0;
+    <span class="k">for</span> (Property p : properties) {
+        total += p.computeMonthlyRent();
+    }
+    <span class="k">return</span> total;
+}
+
+<span class="c">// Property does the work on its own apartments</span>
+<span class="k">public</span> <span class="k">double</span> computeMonthlyRent() {
+    <span class="k">double</span> total = 0;
+    <span class="k">for</span> (Apartment a : apartments) {
+        <span class="k">if</span> (a.isOccupied()) {
+            total += a.getMonthlyRent();
+        }
+    }
+    <span class="k">return</span> total;
+}</code></pre></div></div></section>
+<div class="prose"><h2 id="s7"><span class="num">07</span>A complete feature</h2>
+<p class="lead">A whole feature touches every layer once. Building it from the bottom up means each class is written against code that already exists, and <mark>running one feature end to end before starting the next</mark> catches mismatched names early.</p></div>
+<section class="step"><div class="step-head"><h3 id="st-7-1"><span class="sn">7.1</span>Adding a student, layer by layer</h3><p>The diagram follows one request through the whole application. The list beside it gives the order in which the files are written, from the database up to the page.</p></div><div class="pair"><div class="fig"><span class="label-l">Diagram</span><div class="dia-wide"><svg class="diagram" viewBox="0 0 640 540" role="img" aria-label="How the Add Student request travels through the application" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="full-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M1 1.5L9 5L1 8.5z"/></marker></defs><path class="d-line" d="M150 79.0 L150 135.0" fill="none" stroke-width="1.2" marker-end="url(#full-d)"/><path class="d-line" d="M268.0 174 L352.0 174" fill="none" stroke-width="1.2" marker-end="url(#full-d)"/><path class="d-line" d="M268.0 150 L310.0 150 L310.0 52 L352.0 52" fill="none" stroke-width="1.2" marker-end="url(#full-d)"/><path class="d-line" d="M470 189.0 L470 272 L268.0 272" fill="none" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#full-d)"/><path class="d-line" d="M150 189.0 L150 245.0" fill="none" stroke-width="1.2" marker-end="url(#full-d)"/><path class="d-line" d="M150 299.0 L150 355.0" fill="none" stroke-width="1.2" marker-end="url(#full-d)"/><path class="d-line" d="M150 409.0 L150 465.0" fill="none" stroke-width="1.2" marker-end="url(#full-d)"/><path class="d-line" d="M268.0 492 L352.0 492" fill="none" stroke-width="1.2" marker-end="url(#full-d)"/><rect class="d-box" x="32.0" y="25.0" width="236" height="54" rx="6"/><text class="d-step" x="46.0" y="49" font-size="11">1</text><text class="d-title" x="150" y="49" text-anchor="middle" font-size="13.5" font-weight="600">addStudent.jsp</text><text class="d-sub" x="150" y="67" text-anchor="middle" font-size="11.5">User submits the form</text><rect class="d-box" x="352.0" y="25.0" width="236" height="54" rx="6"/><text class="d-step" x="366.0" y="49" font-size="11">7</text><text class="d-title" x="470" y="49" text-anchor="middle" font-size="13.5" font-weight="600">listStudents.jsp</text><text class="d-sub" x="470" y="67" text-anchor="middle" font-size="11.5">Shows the updated list</text><rect class="d-box key" x="32.0" y="135.0" width="236" height="54" rx="6"/><text class="d-step" x="46.0" y="159" font-size="11">2</text><text class="d-title" x="150" y="159" text-anchor="middle" font-size="13.5" font-weight="600">FrontController</text><text class="d-sub" x="150" y="177" text-anchor="middle" font-size="11.5">Receives every request</text><rect class="d-box" x="352.0" y="135.0" width="236" height="54" rx="6"/><text class="d-step" x="366.0" y="159" font-size="11">3</text><text class="d-title" x="470" y="159" text-anchor="middle" font-size="13.5" font-weight="600">CommandFactory</text><text class="d-sub" x="470" y="177" text-anchor="middle" font-size="11.5">Picks the right command</text><rect class="d-box" x="32.0" y="245.0" width="236" height="54" rx="6"/><text class="d-step" x="46.0" y="269" font-size="11">4</text><text class="d-title" x="150" y="269" text-anchor="middle" font-size="13.5" font-weight="600">AddStudentCommand</text><text class="d-sub" x="150" y="287" text-anchor="middle" font-size="11.5">Reads the form fields</text><rect class="d-box" x="32.0" y="355.0" width="236" height="54" rx="6"/><text class="d-step" x="46.0" y="379" font-size="11">5</text><text class="d-title" x="150" y="379" text-anchor="middle" font-size="13.5" font-weight="600">StudentService</text><text class="d-sub" x="150" y="397" text-anchor="middle" font-size="11.5">Creates the Student object</text><rect class="d-box" x="32.0" y="465.0" width="236" height="54" rx="6"/><text class="d-step" x="46.0" y="489" font-size="11">6</text><text class="d-title" x="150" y="489" text-anchor="middle" font-size="13.5" font-weight="600">StudentDao</text><text class="d-sub" x="150" y="507" text-anchor="middle" font-size="11.5">Inserts the new row</text><rect class="d-box db" x="352.0" y="465.0" width="236" height="54" rx="6"/><text class="d-title" x="470" y="489" text-anchor="middle" font-size="13.5" font-weight="600">MySQL database</text><text class="d-sub" x="470" y="507" text-anchor="middle" font-size="11.5">Stores the student table</text><text class="d-label" x="162" y="111.0" text-anchor="start" font-size="11.5">sends the request</text><text class="d-label" x="318.0" y="192" text-anchor="middle" font-size="11.5">asks</text><text class="d-label" x="320.0" y="111.0" text-anchor="start" font-size="11.5">shows the page</text><text class="d-label" x="482" y="234.5" text-anchor="start" font-size="11.5">creates</text><text class="d-label" x="162" y="221.0" text-anchor="start" font-size="11.5">runs it</text><text class="d-label" x="162" y="331.0" text-anchor="start" font-size="11.5">addStudent(first, last, email)</text><text class="d-label" x="162" y="441.0" text-anchor="start" font-size="11.5">addStudent(student)</text><text class="d-label" x="310.0" y="484" text-anchor="middle" font-size="11.5">SQL</text></svg></div><div class="dia-narrow"><svg class="diagram" viewBox="0 0 360 799.0" role="img" aria-label="How the Add Student request travels through the application" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="full-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M1 1.5L9 5L1 8.5z"/></marker></defs><path class="d-line" d="M148 67.0 L148 113.0" fill="none" stroke-width="1.2" marker-end="url(#full-m)"/><path class="d-line" d="M148 167.0 L148 213.0" fill="none" stroke-width="1.2" marker-end="url(#full-m)"/><path class="d-line" d="M148 267.0 L148 313.0" fill="none" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#full-m)"/><path class="d-line" d="M148 367.0 L148 413.0" fill="none" stroke-width="1.2" marker-end="url(#full-m)"/><path class="d-line" d="M148 467.0 L148 513.0" fill="none" stroke-width="1.2" marker-end="url(#full-m)"/><path class="d-line" d="M148 567.0 L148 613.0" fill="none" stroke-width="1.2" marker-end="url(#full-m)"/><path class="d-line" d="M266.0 140 L306.0 140 L306.0 756 L266.0 756" fill="none" stroke-width="1.2" marker-end="url(#full-m)"/><rect class="d-box" x="30.0" y="13.0" width="236" height="54" rx="6"/><text class="d-step" x="44.0" y="37" font-size="11">1</text><text class="d-title" x="148" y="37" text-anchor="middle" font-size="13.5" font-weight="600">addStudent.jsp</text><text class="d-sub" x="148" y="55" text-anchor="middle" font-size="11.5">User submits the form</text><rect class="d-box key" x="30.0" y="113.0" width="236" height="54" rx="6"/><text class="d-step" x="44.0" y="137" font-size="11">2</text><text class="d-title" x="148" y="137" text-anchor="middle" font-size="13.5" font-weight="600">FrontController</text><text class="d-sub" x="148" y="155" text-anchor="middle" font-size="11.5">Receives every request</text><rect class="d-box" x="30.0" y="213.0" width="236" height="54" rx="6"/><text class="d-step" x="44.0" y="237" font-size="11">3</text><text class="d-title" x="148" y="237" text-anchor="middle" font-size="13.5" font-weight="600">CommandFactory</text><text class="d-sub" x="148" y="255" text-anchor="middle" font-size="11.5">Picks the right command</text><rect class="d-box" x="30.0" y="313.0" width="236" height="54" rx="6"/><text class="d-step" x="44.0" y="337" font-size="11">4</text><text class="d-title" x="148" y="337" text-anchor="middle" font-size="13.5" font-weight="600">AddStudentCommand</text><text class="d-sub" x="148" y="355" text-anchor="middle" font-size="11.5">Reads the form fields</text><rect class="d-box" x="30.0" y="413.0" width="236" height="54" rx="6"/><text class="d-step" x="44.0" y="437" font-size="11">5</text><text class="d-title" x="148" y="437" text-anchor="middle" font-size="13.5" font-weight="600">StudentService</text><text class="d-sub" x="148" y="455" text-anchor="middle" font-size="11.5">Creates the Student object</text><rect class="d-box" x="30.0" y="513.0" width="236" height="54" rx="6"/><text class="d-step" x="44.0" y="537" font-size="11">6</text><text class="d-title" x="148" y="537" text-anchor="middle" font-size="13.5" font-weight="600">StudentDao</text><text class="d-sub" x="148" y="555" text-anchor="middle" font-size="11.5">Inserts the new row</text><rect class="d-box db" x="30.0" y="613.0" width="236" height="54" rx="6"/><text class="d-title" x="148" y="637" text-anchor="middle" font-size="13.5" font-weight="600">MySQL database</text><text class="d-sub" x="148" y="655" text-anchor="middle" font-size="11.5">Stores the student table</text><rect class="d-box" x="30.0" y="729.0" width="236" height="54" rx="6"/><text class="d-step" x="44.0" y="753" font-size="11">7</text><text class="d-title" x="148" y="753" text-anchor="middle" font-size="13.5" font-weight="600">listStudents.jsp</text><text class="d-sub" x="148" y="771" text-anchor="middle" font-size="11.5">Shows the updated list</text><text class="d-label" x="160" y="94.0" text-anchor="start" font-size="11.5">sends the request</text><text class="d-label" x="160" y="194.0" text-anchor="start" font-size="11.5">asks for a command</text><text class="d-label" x="160" y="286.0" text-anchor="start" font-size="11.5">creates it, and the</text><text class="d-label" x="160" y="303.0" text-anchor="start" font-size="11.5">controller runs it</text><text class="d-label" x="160" y="394.0" text-anchor="start" font-size="11.5">addStudent(…)</text><text class="d-label" x="160" y="494.0" text-anchor="start" font-size="11.5">addStudent(student)</text><text class="d-label" x="160" y="594.0" text-anchor="start" font-size="11.5">SQL</text><text class="d-label" x="298.0" y="717.0" text-anchor="end" font-size="11.5">shows the page</text></svg></div><p class="diagram-key">Numbers show the order of events. A solid arrow means one class calls another; the dashed arrow means a new object is created.</p></div><div class="code"><span class="label-r">Code</span><ol class="files">
+  <li><div><b>SQL table</b><span>CREATE TABLE student with ID, FIRST_NAME, EMAIL</span></div></li>
+  <li><div><b>Student.java</b><span>fields, constructor, getters, Serializable</span></div></li>
+  <li><div><b>StudentDao.addStudent(s)</b><span>INSERT with executeUpdate, returns boolean</span></div></li>
+  <li><div><b>StudentService.addStudent(…)</b><span>builds the Student, calls the DAO, catches DaoException</span></div></li>
+  <li><div><b>AddStudentCommand</b><span>getParameter for each field, calls the service, returns a page name</span></div></li>
+  <li><div><b>addStudent.jsp</b><span>form posting to FrontController with action=AddStudent</span></div></li>
+  <li><div><b>listStudents.jsp</b><span>reads "students" from the session and loops</span></div></li>
+  <li><div><b>Menu link</b><span>a button on loginSuccess.jsp so the feature can be reached</span></div></li>
+</ol><pre><code><span class="k">CREATE TABLE</span> student (
+  ID int(11) <span class="k">NOT NULL</span> <span class="k">AUTO_INCREMENT</span>,
+  FIRST_NAME varchar(50) <span class="k">NOT NULL</span>,
+  EMAIL varchar(100) <span class="k">NOT NULL</span>,
+  <span class="k">PRIMARY KEY</span> (ID)
+);
+<span class="k">INSERT INTO</span> student <span class="k">VALUES</span> (null, &#x27;Aoife&#x27;, &#x27;aoife@tud.ie&#x27;);</code></pre></div></div></section>
+<details class="ex"><summary><span class="q">Exercise</span>Build "Add Module" through every layer</summary><div class="ex-body"><div class="pair"><div class="fig figstack"><span class="label-l">Diagram</span><div class="one dscroll"><svg class="diagram" viewBox="0 0 520 394" role="img" aria-label="How AddModuleCommand runs" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="x5-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-headf" d="M1 1.5L9 5L1 8.5z"/></marker><marker id="x5-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-heado" d="M1 1.5L9 5L1 8.5" fill="none"/></marker><marker id="x5-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="d-headt" d="M1 1L11 6L1 11z"/></marker></defs><path class="d-life" d="M458 60V384" stroke-dasharray="3 4"/><path class="d-life" d="M316 60V384" stroke-dasharray="3 4"/><path class="d-life" d="M186 60V384" stroke-dasharray="3 4"/><path class="d-life" d="M56 60V384" stroke-dasharray="3 4"/><path class="d-line" d="M186.0 116.0 L315.0 116.0" fill="none" marker-end="url(#x5-call)"/><path class="d-line" d="M316.0 154.0 L57.0 154.0" fill="none" marker-end="url(#x5-call)"/><path class="d-ret" d="M56.0 188.0 L315.0 188.0" fill="none" stroke-dasharray="5 4" marker-end="url(#x5-open)"/><path class="d-line" d="M316.0 226.0 L457.0 226.0" fill="none" marker-end="url(#x5-call)"/><path class="d-ret" d="M458.0 260.0 L317.0 260.0" fill="none" stroke-dasharray="5 4" marker-end="url(#x5-open)"/><path class="d-ret" d="M316.0 312.0 L187.0 312.0" fill="none" stroke-dasharray="5 4" marker-end="url(#x5-open)"/><path class="d-ret" d="M316.0 364.0 L187.0 364.0" fill="none" stroke-dasharray="5 4" marker-end="url(#x5-open)"/><rect class="d-frame" x="128.0" y="274.0" width="384.0" height="104.0" rx="3"/><path class="d-frame-tab" d="M128 274H163.8V286L157.8 292H128Z"/><path class="d-frame" d="M128 326H512" stroke-dasharray="4 4" fill="none"/><rect class="d-box" x="4.0" y="14.0" width="104.0" height="46.0" rx="5"/><rect class="d-box" x="134.0" y="14.0" width="104.0" height="46.0" rx="5"/><rect class="d-box" x="264.0" y="14.0" width="104.0" height="46.0" rx="5"/><rect class="d-box" x="406.0" y="14.0" width="104.0" height="46.0" rx="5"/><text class="d-title" x="56.0" y="41.0" font-size="11.5" text-anchor="middle" font-weight="600">request</text><text class="d-title" x="186.0" y="33.0" font-size="11.5" text-anchor="middle" font-weight="600">Front</text><text class="d-title" x="186.0" y="50.0" font-size="11.5" text-anchor="middle" font-weight="600">Controller</text><text class="d-title" x="316.0" y="33.0" font-size="11.5" text-anchor="middle" font-weight="600">AddModule</text><text class="d-title" x="316.0" y="50.0" font-size="11.5" text-anchor="middle" font-weight="600">Command</text><text class="d-title" x="458.0" y="33.0" font-size="11.5" text-anchor="middle" font-weight="600">Module</text><text class="d-title" x="458.0" y="50.0" font-size="11.5" text-anchor="middle" font-weight="600">Service</text><text class="d-label" x="194.0" y="109.0" font-size="11.5" text-anchor="start">execute(req, resp)</text><text class="d-label" x="308.0" y="147.0" font-size="11.5" text-anchor="end">getParameter(…) ×3</text><text class="d-rlabel" x="64.0" y="181.0" font-size="11.5" text-anchor="start">code, title, credits</text><text class="d-label" x="324.0" y="219.0" font-size="11.5" text-anchor="start">addModule(…)</text><text class="d-rlabel" x="450.0" y="253.0" font-size="11.5" text-anchor="end">added</text><text class="d-rlabel" x="308.0" y="305.0" font-size="11.5" text-anchor="end">&quot;/listModules.jsp&quot;</text><text class="d-rlabel" x="308.0" y="357.0" font-size="11.5" text-anchor="end">&quot;/errorPage.jsp&quot;</text><text class="d-ftag" x="134.0" y="287.0" font-size="10.5" text-anchor="start" font-weight="600">alt</text><text class="d-guard" x="330.0" y="287.0" font-size="10.5" text-anchor="start">[added == true]</text><text class="d-guard" x="330.0" y="340.0" font-size="10.5" text-anchor="start">[else]</text></svg></div></div><div class="code"><span class="label-r">Task</span><p>Using only the diagram, write the four pieces of the feature: <code>ModuleDao.addModule(m)</code>, <code>ModuleService.addModule(code, title, credits)</code>, <code>AddModuleCommand</code>, and the form in <code>addModule.jsp</code>. A good target is twenty minutes.</p><details class="ans"><summary>Answer</summary><pre><code><span class="c">// ModuleDao</span>
+<span class="k">public</span> <span class="k">boolean</span> addModule(Module m) <span class="k">throws</span> DaoException {
+    Connection con = <span class="k">null</span>;
+    PreparedStatement ps = <span class="k">null</span>;
+    <span class="k">int</span> rows = 0;
+    <span class="k">try</span> {
+        con = <span class="k">this</span>.getConnection();
+        ps = con.prepareStatement(
+            <span class="s">&quot;INSERT INTO MODULE (CODE, TITLE, CREDITS) VALUES (?, ?, ?)&quot;</span>);
+        ps.setString(1, m.getCode());
+        ps.setString(2, m.getTitle());
+        ps.setInt(3, m.getCredits());
+        rows = ps.executeUpdate();
+    } <span class="k">catch</span> (SQLException e) {
+        <span class="k">throw</span> <span class="k">new</span> DaoException(<span class="s">&quot;addModule() &quot;</span> + e.getMessage());
+    } <span class="k">finally</span> {
+        <span class="k">try</span> {
+            <span class="k">if</span> (ps != <span class="k">null</span>) ps.close();
+            <span class="k">if</span> (con != <span class="k">null</span>) freeConnection(con);
+        } <span class="k">catch</span> (SQLException e) {
+            <span class="k">throw</span> <span class="k">new</span> DaoException(<span class="s">&quot;addModule() &quot;</span> + e.getMessage());
+        }
+    }
+    <span class="k">return</span> rows &gt; 0;
+}
+
+<span class="c">// ModuleService</span>
+<span class="k">public</span> <span class="k">boolean</span> addModule(String code, String title, <span class="k">int</span> credits) {
+    Module m = <span class="k">new</span> Module(code, title, credits);
+    <span class="k">try</span> {
+        <span class="k">return</span> dao.addModule(m);
+    } <span class="k">catch</span> (DaoException e) {
+        e.printStackTrace();
+        <span class="k">return</span> <span class="k">false</span>;
+    }
+}
+
+<span class="c">// AddModuleCommand</span>
+<span class="k">public</span> <span class="k">class</span> AddModuleCommand <span class="k">implements</span> Command {
+    <span class="t">@Override</span>
+    <span class="k">public</span> String execute(HttpServletRequest request,
+                          HttpServletResponse response) {
+        ModuleService moduleService = <span class="k">new</span> ModuleService();
+        String code = request.getParameter(<span class="s">&quot;code&quot;</span>);
+        String title = request.getParameter(<span class="s">&quot;title&quot;</span>);
+        <span class="k">int</span> credits;
+        <span class="k">try</span> {
+            credits = Integer.parseInt(request.getParameter(<span class="s">&quot;credits&quot;</span>));
+        } <span class="k">catch</span> (NumberFormatException e) {
+            <span class="k">return</span> <span class="s">&quot;/errorPage.jsp&quot;</span>;
+        }
+        <span class="k">if</span> (moduleService.addModule(code, title, credits)) {
+            request.getSession().setAttribute(<span class="s">&quot;modules&quot;</span>,
+                    moduleService.getAllModules());
+            <span class="k">return</span> <span class="s">&quot;/listModules.jsp&quot;</span>;
+        }
+        <span class="k">return</span> <span class="s">&quot;/errorPage.jsp&quot;</span>;
+    }
+}</code></pre><pre><code><span class="c">&lt;!-- addModule.jsp --&gt;</span>
+&lt;form action=<span class="s">&quot;FrontController&quot;</span> method=<span class="s">&quot;post&quot;</span>&gt;
+    Code: &lt;input type=<span class="s">&quot;text&quot;</span> name=<span class="s">&quot;code&quot;</span> /&gt;
+    Title: &lt;input type=<span class="s">&quot;text&quot;</span> name=<span class="s">&quot;title&quot;</span> /&gt;
+    Credits: &lt;input type=<span class="s">&quot;text&quot;</span> name=<span class="s">&quot;credits&quot;</span> /&gt;
+    &lt;input type=<span class="s">&quot;hidden&quot;</span> name=<span class="s">&quot;action&quot;</span> value=<span class="s">&quot;AddModule&quot;</span> /&gt;
+    &lt;input type=<span class="s">&quot;submit&quot;</span> value=<span class="s">&quot;Add module&quot;</span> /&gt;
+&lt;/form&gt;</code></pre></details></div></div></div></details>
+</main>
+<footer>Software Engineering III &nbsp;·&nbsp; CMPU3038</footer>
+<div class="settings" id="settings">
+  <div class="panel" id="themePanel" role="radiogroup" aria-label="Theme">
+    <div class="panel-title">Theme</div>
+    <button class="theme-opt" role="radio" data-theme="system"><span class="sw sys"></span>System<span class="ck">✓</span></button>
+    <button class="theme-opt" role="radio" data-theme="light"><span class="sw lt"></span>Light<span class="ck">✓</span></button>
+    <button class="theme-opt" role="radio" data-theme="dark"><span class="sw dk"></span>Dark<span class="ck">✓</span></button>
+  </div>
+  <button class="gear" id="gear" aria-label="Settings" aria-expanded="false" aria-controls="themePanel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+  </button>
+</div>
+<nav class="rail" id="rail" aria-label="Sections"></nav>
+<button class="totop" id="totop" aria-label="Back to top">Top ↑</button>
+<script>
+  // back-to-top
+  const toTopBtn = document.getElementById("totop");
+  addEventListener('scroll', () => {
+    const h = document.documentElement;
+    toTopBtn.classList.toggle('show', h.scrollTop > 600);
+  }, {passive:true});
+  toTopBtn.addEventListener('click', () => scrollTo({top:0, behavior:'smooth'}));
+  // copy buttons on code blocks
+  document.querySelectorAll('pre').forEach(pre => {
+    const b = document.createElement('button');
+    b.className = 'copy'; b.textContent = 'Copy';
+    b.addEventListener('click', () => {
+      navigator.clipboard.writeText(pre.querySelector('code').innerText).then(() => {
+        b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500);
+      }).catch(() => { b.textContent = 'Select & copy'; });
+    });
+    pre.appendChild(b);
+  });
+
+  // floating section rail with scroll-spy
+  (function(){
+    const rail=document.getElementById('rail'); if(!rail) return;
+    const short={s1:'Business class',s2:'DAO',s3:'Service',s4:'Command',s5:'Views & factory',s6:'Associations',s7:'Complete feature'};
+    const secs=[...document.querySelectorAll('main h2[id]')];
+    const all=[]; // {el, link, sec}
+    secs.forEach((h2,i)=>{
+      const sec=document.createElement('div'); sec.className='sec';
+      const a=document.createElement('a'); a.href='#'+h2.id;
+      a.innerHTML='<span class="lbl"></span><span class="bar"></span>';
+      a.querySelector('.lbl').textContent=short[h2.id]||h2.textContent.replace(/^\d+/,'').trim();
+      sec.appendChild(a);
+      const subs=document.createElement('div'); subs.className='subs';
+      let n=h2.nextElementSibling, k=0;
+      while(n && n.tagName!=='H2'){
+        if(n.tagName==='H3'){
+          if(!n.id) n.id=h2.id+'-'+(++k);
+          const sa=document.createElement('a'); sa.href='#'+n.id;
+          sa.innerHTML='<span class="lbl"></span><span class="bar"></span>';
+          sa.querySelector('.lbl').textContent=n.textContent;
+          subs.appendChild(sa); all.push({el:n,link:sa,sec,sub:true});
+        }
+        n=n.nextElementSibling;
+      }
+      if(subs.children.length) sec.appendChild(subs);
+      rail.appendChild(sec); all.push({el:h2,link:a,sec,sub:false});
+    });
+    const order=all.slice().sort((a,b)=>a.el.getBoundingClientRect().top-b.el.getBoundingClientRect().top);
+    let ticking=false;
+    function update(){
+      ticking=false;
+      const line=innerHeight*0.35;
+      let cur=null;
+      for(const it of order){ if(it.el.getBoundingClientRect().top<=line) cur=it; else break; }
+      rail.querySelectorAll('.sec.active').forEach(e=>e.classList.remove('active'));
+      rail.querySelectorAll('a.on').forEach(e=>e.classList.remove('on'));
+      if(!cur){ rail.style.opacity=.6; return; }
+      rail.style.opacity=1;
+      cur.sec.classList.add('active');
+      if(cur.sub) cur.link.classList.add('on');
+    }
+    addEventListener('scroll',()=>{ if(!ticking){ticking=true;requestAnimationFrame(update);} },{passive:true});
+    addEventListener('resize',update);
+    update();
+  })();
+
+  // theme settings
+  (function(){
+    const box=document.getElementById('settings'), gear=document.getElementById('gear'), root=document.documentElement;
+    const opts=[...box.querySelectorAll('.theme-opt')];
+    function current(){ return root.getAttribute('data-theme')||'system'; }
+    function mark(){ const c=current(); opts.forEach(o=>o.setAttribute('aria-checked', String(o.dataset.theme===c))); }
+    function apply(t){
+      if(t==='system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme',t);
+      try{ if(t==='system') localStorage.removeItem('theme'); else localStorage.setItem('theme',t); }catch(e){}
+      mark();
+    }
+    function toggle(open){ box.classList.toggle('open',open); gear.setAttribute('aria-expanded',String(open)); }
+    gear.addEventListener('click',e=>{ e.stopPropagation(); toggle(!box.classList.contains('open')); });
+    opts.forEach(o=>o.addEventListener('click',e=>{ e.stopPropagation(); apply(o.dataset.theme); }));
+    document.addEventListener('click',e=>{ if(!box.contains(e.target)) toggle(false); });
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape') toggle(false); });
+    mark();
+  })();
+</script>
+</body>
+</html>

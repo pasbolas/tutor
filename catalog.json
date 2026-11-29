@@ -430,6 +430,12 @@
           "type": "file",
           "href": "content/software-engineering-3/se3-study-guide/",
           "meta": "SE3 01"
+        },
+        {
+          "name": "Diagram Beside Code: A Layered Java Web Application",
+          "type": "file",
+          "href": "content/software-engineering-3/se3-diagram-beside-code/",
+          "meta": "SE3 02"
         }
       ]
     }

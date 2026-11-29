@@ -132,6 +132,10 @@
     {
       "source": "/content/software-engineering-3/se3-study-guide/",
       "destination": "/content/software-engineering-3/se3-study-guide.html"
+    },
+    {
+      "source": "/content/software-engineering-3/se3-diagram-beside-code/",
+      "destination": "/content/software-engineering-3/se3-diagram-beside-code.html"
     }
   ]
 }
