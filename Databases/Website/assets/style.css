@@ -51,10 +51,10 @@ img{max-width:100%;height:auto}
 .crumbs .current{color:var(--muted);font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* ---------- home ---------- */
-.issue-line{padding:96px 0 0;display:block;border:0;margin:0}
+.issue-line{padding:56px 0 0;display:block;border:0;margin:0}
 .issue-line h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,7vw,56px);line-height:1.06;letter-spacing:-.02em;margin:0 0 20px;text-transform:none;color:var(--head)}
-.issue-line span{display:block;font-size:13px;color:var(--muted);padding-bottom:48px;border-bottom:1px solid var(--rule)}
-.feature{display:block;padding:56px 0 48px;border-bottom:1px solid var(--rule)}
+.issue-line span{display:block;font-size:13px;color:var(--muted);padding-bottom:32px;border-bottom:1px solid var(--rule)}
+.feature{display:block;padding:36px 0 32px;border-bottom:1px solid var(--rule)}
 .feature-art{display:none}
 .feature .tag{display:block;font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0;text-transform:none;margin-bottom:10px}
 .feature h3{font-family:var(--serif);font-size:34px;line-height:1.2;margin:0 0 14px;font-weight:400;letter-spacing:-.015em;color:var(--head)}
@@ -62,7 +62,7 @@ img{max-width:100%;height:auto}
 .feature .cta{font-size:14px;font-weight:500;text-decoration:none;border:0;padding:0;color:var(--text)}
 .feature .cta:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 
-.index-grid{display:block;border:0;margin-top:56px}
+.index-grid{display:block;border:0;margin-top:36px}
 .index-item{display:grid;grid-template-columns:40px 1fr auto;column-gap:16px;align-items:baseline;padding:16px 0;border:0;border-bottom:1px solid var(--rule);min-height:0}
 .index-grid > .index-item:first-child{border-top:1px solid var(--rule)}
 .index-item .num{grid-column:1;grid-row:1 / span 2;font-family:var(--sans);font-size:12px;color:var(--muted);font-weight:400;letter-spacing:0;font-variant-numeric:tabular-nums}
@@ -76,12 +76,12 @@ a.index-item:hover h4{text-decoration:underline;text-decoration-color:var(--mute
 .status{font-size:12px;font-weight:400;color:var(--muted);padding:0;background:none;border:0;letter-spacing:0;text-transform:none}
 
 /* ---------- topic front ---------- */
-.toc-hero{padding:96px 0 48px;border-bottom:1px solid var(--rule)}
+.toc-hero{padding:56px 0 32px;border-bottom:1px solid var(--rule)}
 .toc-hero .tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
 .toc-hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,6.5vw,56px);line-height:1.08;letter-spacing:-.02em;margin:20px 0 20px;color:var(--head)}
 .toc-hero p{font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.5;color:var(--muted);margin:0}
 
-.contents-title{font-size:15px;font-weight:600;color:var(--head);text-transform:none;letter-spacing:0;margin:64px 0 14px}
+.contents-title{font-size:15px;font-weight:600;color:var(--head);text-transform:none;letter-spacing:0;margin:44px 0 12px}
 .contents{border-top:1px solid var(--rule)}
 .article-row{display:flex;align-items:baseline;gap:20px;padding:18px 0;border-bottom:1px solid var(--rule);flex-wrap:nowrap}
 .article-row .row-num{font-family:var(--sans);font-size:12px;color:var(--muted);font-weight:400;width:auto;min-width:22px;flex:none;font-variant-numeric:tabular-nums}
@@ -97,18 +97,18 @@ a.index-item:hover h4{text-decoration:underline;text-decoration-color:var(--mute
 .pill:hover{color:var(--text);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 
 /* ---------- article ---------- */
-.article-header{padding:96px 0 0;text-align:left;border:0}
+.article-header{padding:56px 0 0;text-align:left;border:0}
 .article-header .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
 .article-header h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,6.5vw,56px);line-height:1.08;letter-spacing:-.02em;margin:20px 0 28px;max-width:none;color:var(--head)}
 .article-header .dek{font-family:var(--serif);font-style:italic;font-weight:400;font-size:21px;line-height:1.5;color:var(--muted);max-width:none;margin:0 0 40px}
-.byline{display:flex;gap:6px 14px;flex-wrap:wrap;justify-content:flex-start;font-size:13px;color:var(--muted);padding-bottom:48px;border-bottom:1px solid var(--rule)}
+.byline{display:flex;gap:6px 14px;flex-wrap:wrap;justify-content:flex-start;font-size:13px;color:var(--muted);padding-bottom:32px;border-bottom:1px solid var(--rule)}
 .byline b{font-weight:400;color:var(--muted)}
 .byline span + span::before{content:"·";margin-right:14px;opacity:.7}
 .article-header .dl{display:inline-block;margin:-24px 0 0;font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;border:0;padding:0}
 .article-header .dl:hover{color:var(--text);text-decoration:underline;text-underline-offset:4px}
 
-.article-body{display:block;padding:0 0 160px}
-.side-toc{position:static;max-height:none;overflow:visible;padding:0;margin:64px 0 0;font-size:15px}
+.article-body{display:block;padding:0 0 96px}
+.side-toc{position:static;max-height:none;overflow:visible;padding:0;margin:40px 0 0;font-size:15px}
 .side-toc .contents-title{margin:0 0 14px;padding:0}
 .side-toc a{display:flex;gap:20px;align-items:baseline;padding:10px 0;margin:0;border-radius:0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.5;color:var(--text);text-decoration:none;background:none}
 .side-toc .contents-title + a{border-top:1px solid var(--rule)}
@@ -117,10 +117,10 @@ a.index-item:hover h4{text-decoration:underline;text-decoration-color:var(--mute
 .side-toc a:hover .toc-text{text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:4px}
 
 .prose{max-width:none}
-.prose section{padding:0;margin:128px 0 0;border:0;scroll-margin-top:40px}
+.prose section{padding:0;margin:80px 0 0;border:0;scroll-margin-top:40px}
 .prose h2{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.2;letter-spacing:-.015em;margin:0 0 24px;color:var(--head);scroll-margin-top:40px}
 .prose .section-no{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:var(--muted);margin-bottom:14px;font-weight:500}
-.prose h3{font-family:var(--serif);font-weight:500;font-size:22px;margin:64px 0 14px;color:var(--head)}
+.prose h3{font-family:var(--serif);font-weight:500;font-size:22px;margin:44px 0 12px;color:var(--head)}
 .prose p{font-size:17px;line-height:1.75;margin:0 0 24px;color:var(--text)}
 .prose ul,.prose ol{margin:0 0 28px;padding-left:22px}
 .prose li{font-size:17px;line-height:1.75;margin:8px 0;padding-left:4px}
@@ -132,7 +132,7 @@ a.index-item:hover h4{text-decoration:underline;text-decoration-color:var(--mute
 .prose strong{font-weight:600}
 .drop-cap:first-letter{font:inherit;float:none;padding:0;color:inherit}
 
-.prose figure.inline-image{margin:48px 0}
+.prose figure.inline-image{margin:32px 0}
 .prose figure.inline-image img{width:auto;max-width:100%;border:0;border-radius:3px;display:block;margin:0 auto}
 .prose figure.inline-image figcaption{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--muted);margin-top:14px;text-align:center}
 
@@ -198,8 +198,8 @@ footer:empty::before{content:"Databases"}
   .wrap,.wrap-narrow{padding:0 22px}
   .topbar-mini .wrap{padding:28px 22px 0;flex-wrap:wrap}
   .topbar-mini .crumbs{order:4;flex-basis:100%}
-  .issue-line,.toc-hero,.article-header{padding-top:64px}
-  .prose section{margin-top:96px}
+  .issue-line,.toc-hero,.article-header{padding-top:40px}
+  .prose section{margin-top:64px}
   .prose h2{font-size:29px}
   .index-item{grid-template-columns:32px 1fr}
   .index-item .meta-row{display:none}

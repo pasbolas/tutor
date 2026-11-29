@@ -32,17 +32,17 @@ img{max-width:100%;height:auto}
 .a-brand{font-family:var(--serif);font-size:17px;font-weight:500;color:var(--head)}
 
 /* article head */
-.a-main{max-width:640px;margin:0 auto;padding:112px 24px 160px;overflow-x:hidden}
+.a-main{max-width:640px;margin:0 auto;padding:64px 24px 96px;overflow-x:hidden}
 .a-kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
 .a-main h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,6.5vw,56px);line-height:1.08;letter-spacing:-.02em;margin:20px 0 28px;color:var(--head);font-variation-settings:"opsz" 144}
 .a-subtitle{font-family:var(--serif);font-style:italic;font-weight:400;font-size:21px;line-height:1.5;color:var(--muted);margin:0 0 40px}
-.a-byline{font-size:13px;color:var(--muted);letter-spacing:.02em;padding-bottom:56px;border-bottom:1px solid var(--rule)}
+.a-byline{font-size:13px;color:var(--muted);letter-spacing:.02em;padding-bottom:32px;border-bottom:1px solid var(--rule)}
 .a-byline a{text-decoration-color:var(--line)}
-.a-status{font-family:var(--serif);font-style:italic;color:var(--muted);margin:72px 0 0}
+.a-status{font-family:var(--serif);font-style:italic;color:var(--muted);margin:48px 0 0}
 .a-status:empty,.a-status:has(+ .study-markdown > *){display:none}
 
 /* contents */
-.a-toc{margin:72px 0 0;font-size:15px}
+.a-toc{margin:48px 0 0;font-size:15px}
 .a-toc:has(nav:empty){display:none}
 .a-toc > b{display:block;margin-bottom:16px;font-size:15px;font-weight:600;color:var(--head)}
 .a-toc nav{border-top:1px solid var(--rule)}
@@ -52,11 +52,11 @@ img{max-width:100%;height:auto}
 
 /* rendered notes */
 .study-markdown h2{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.2;letter-spacing:-.015em;margin:0 0 24px;color:var(--head);font-variation-settings:"opsz" 96}
-.study-markdown__section{margin-top:128px;scroll-margin-top:40px}
+.study-markdown__section{margin-top:80px;scroll-margin-top:40px}
 .study-markdown__section-header{display:block}
 .study-markdown__section-header .study-kicker{display:none}
 .study-markdown__section-index{display:block;font-size:12px;letter-spacing:.14em;color:var(--muted);margin-bottom:14px;font-weight:500;font-variant-numeric:tabular-nums}
-.study-markdown h3{font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:-.005em;line-height:1.3;margin:64px 0 14px;color:var(--head);scroll-margin-top:40px}
+.study-markdown h3{font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:-.005em;line-height:1.3;margin:44px 0 12px;color:var(--head);scroll-margin-top:40px}
 .study-markdown h4{font-size:16px;font-weight:600;margin:40px 0 10px;color:var(--head)}
 .study-markdown p{margin:0 0 24px}
 .study-markdown ul,.study-markdown ol{padding-left:22px;margin:0 0 28px}
@@ -64,7 +64,7 @@ img{max-width:100%;height:auto}
 .study-markdown li::marker{color:var(--muted)}
 .study-markdown strong{font-weight:600}
 .study-markdown em{font-family:var(--serif);font-style:italic}
-.study-markdown hr{border:0;text-align:center;margin:64px 0}
+.study-markdown hr{border:0;text-align:center;margin:40px 0}
 .study-markdown hr::after{content:"∗";font-family:var(--serif);color:var(--muted);font-size:22px}
 code{font-family:var(--mono);font-size:.84em;color:var(--code-text);overflow-wrap:anywhere}
 .study-markdown p code,.study-markdown li code,.study-markdown blockquote code,.study-qa code{background:var(--code-bg);padding:1px 5px;border-radius:3px}
@@ -83,7 +83,7 @@ code{font-family:var(--mono);font-size:.84em;color:var(--code-text);overflow-wra
 .a-copy:hover{color:var(--text)}
 
 /* figures */
-.study-image{margin:48px 0}
+.study-image{margin:32px 0}
 .study-image img{display:block;margin:0 auto;border-radius:3px}
 .study-image figcaption{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--muted);text-align:center;margin-top:14px}
 .study-image figcaption span:first-child{display:none}
@@ -187,8 +187,8 @@ mark{background:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 92%,tran
 @media (max-width:640px){
   body{font-size:16.5px}
   .a-top{padding:28px 22px 0}
-  .a-main{padding:72px 22px 120px}
-  .study-markdown__section{margin-top:96px}
+  .a-main{padding:44px 22px 80px}
+  .study-markdown__section{margin-top:64px}
   .study-markdown h2{font-size:29px}
   .a-subtitle{font-size:19px}
   .a-settings{left:14px;bottom:14px} .a-totop{right:14px;bottom:20px}
